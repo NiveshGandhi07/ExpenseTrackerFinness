@@ -49,29 +49,17 @@ cmake_ninja_workdir = C$:/Queen's/ELEC$ 376/Elec376_F25_group12/cmake-build-debu
 
 build cmake_object_order_depends_target_Elec376_F25_group12: phony || CMakeFiles/Elec376_F25_group12.dir
 
-build CMakeFiles/Elec376_F25_group12.dir/main.cpp.obj: CXX_COMPILER__Elec376_F25_group12_unscanned_Debug C$:/Queen's/ELEC$ 376/Elec376_F25_group12/main.cpp || cmake_object_order_depends_target_Elec376_F25_group12
-  DEP_FILE = CMakeFiles\Elec376_F25_group12.dir\main.cpp.obj.d
+build CMakeFiles/Elec376_F25_group12.dir/Backend/Model/main.cpp.obj: CXX_COMPILER__Elec376_F25_group12_unscanned_Debug C$:/Queen's/ELEC$ 376/Elec376_F25_group12/Backend/Model/main.cpp || cmake_object_order_depends_target_Elec376_F25_group12
+  DEP_FILE = CMakeFiles\Elec376_F25_group12.dir\Backend\Model\main.cpp.obj.d
   FLAGS = -g -std=gnu++14 -fdiagnostics-color=always
   OBJECT_DIR = CMakeFiles\Elec376_F25_group12.dir
-  OBJECT_FILE_DIR = CMakeFiles\Elec376_F25_group12.dir
+  OBJECT_FILE_DIR = CMakeFiles\Elec376_F25_group12.dir\Backend\Model
 
-build CMakeFiles/Elec376_F25_group12.dir/Expense.cpp.obj: CXX_COMPILER__Elec376_F25_group12_unscanned_Debug C$:/Queen's/ELEC$ 376/Elec376_F25_group12/Expense.cpp || cmake_object_order_depends_target_Elec376_F25_group12
-  DEP_FILE = CMakeFiles\Elec376_F25_group12.dir\Expense.cpp.obj.d
+build CMakeFiles/Elec376_F25_group12.dir/Backend/Model/Expense.cpp.obj: CXX_COMPILER__Elec376_F25_group12_unscanned_Debug C$:/Queen's/ELEC$ 376/Elec376_F25_group12/Backend/Model/Expense.cpp || cmake_object_order_depends_target_Elec376_F25_group12
+  DEP_FILE = CMakeFiles\Elec376_F25_group12.dir\Backend\Model\Expense.cpp.obj.d
   FLAGS = -g -std=gnu++14 -fdiagnostics-color=always
   OBJECT_DIR = CMakeFiles\Elec376_F25_group12.dir
-  OBJECT_FILE_DIR = CMakeFiles\Elec376_F25_group12.dir
-
-build CMakeFiles/Elec376_F25_group12.dir/OneTimeExpense.cpp.obj: CXX_COMPILER__Elec376_F25_group12_unscanned_Debug C$:/Queen's/ELEC$ 376/Elec376_F25_group12/OneTimeExpense.cpp || cmake_object_order_depends_target_Elec376_F25_group12
-  DEP_FILE = CMakeFiles\Elec376_F25_group12.dir\OneTimeExpense.cpp.obj.d
-  FLAGS = -g -std=gnu++14 -fdiagnostics-color=always
-  OBJECT_DIR = CMakeFiles\Elec376_F25_group12.dir
-  OBJECT_FILE_DIR = CMakeFiles\Elec376_F25_group12.dir
-
-build CMakeFiles/Elec376_F25_group12.dir/RecurringExpense.cpp.obj: CXX_COMPILER__Elec376_F25_group12_unscanned_Debug C$:/Queen's/ELEC$ 376/Elec376_F25_group12/RecurringExpense.cpp || cmake_object_order_depends_target_Elec376_F25_group12
-  DEP_FILE = CMakeFiles\Elec376_F25_group12.dir\RecurringExpense.cpp.obj.d
-  FLAGS = -g -std=gnu++14 -fdiagnostics-color=always
-  OBJECT_DIR = CMakeFiles\Elec376_F25_group12.dir
-  OBJECT_FILE_DIR = CMakeFiles\Elec376_F25_group12.dir
+  OBJECT_FILE_DIR = CMakeFiles\Elec376_F25_group12.dir\Backend\Model
 
 
 # =============================================================================
@@ -81,7 +69,7 @@ build CMakeFiles/Elec376_F25_group12.dir/RecurringExpense.cpp.obj: CXX_COMPILER_
 #############################################
 # Link the executable Elec376_F25_group12.exe
 
-build Elec376_F25_group12.exe: CXX_EXECUTABLE_LINKER__Elec376_F25_group12_Debug CMakeFiles/Elec376_F25_group12.dir/main.cpp.obj CMakeFiles/Elec376_F25_group12.dir/Expense.cpp.obj CMakeFiles/Elec376_F25_group12.dir/OneTimeExpense.cpp.obj CMakeFiles/Elec376_F25_group12.dir/RecurringExpense.cpp.obj
+build Elec376_F25_group12.exe: CXX_EXECUTABLE_LINKER__Elec376_F25_group12_Debug CMakeFiles/Elec376_F25_group12.dir/Backend/Model/main.cpp.obj CMakeFiles/Elec376_F25_group12.dir/Backend/Model/Expense.cpp.obj
   FLAGS = -g
   LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\Elec376_F25_group12.dir
