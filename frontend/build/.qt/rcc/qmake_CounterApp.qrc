@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/qt/qml/CounterApp">
+    <file alias="qmldir">/Users/mukitur/Desktop/projs/ELEC376-Finesse/frontend/build/CounterApp/qmldir</file>
+  </qresource>
+</RCC>
+

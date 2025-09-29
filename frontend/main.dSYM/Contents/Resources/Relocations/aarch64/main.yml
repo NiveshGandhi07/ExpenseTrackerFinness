@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/mukitur/Desktop/projs/ELEC376-Finesse/frontend/main'
+relocations:     []
+...

@@ -1,0 +1,2 @@
+set(__QT_DEPLOY_TARGET_appCounterApp_FILE /Users/mukitur/Desktop/projs/ELEC376-Finesse/frontend/build/appCounterApp)
+set(__QT_DEPLOY_TARGET_appCounterApp_TYPE EXECUTABLE)

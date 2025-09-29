@@ -1,0 +1,15 @@
+-rootPath
+/Users/mukitur/Desktop/projs/ELEC376-Finesse/frontend
+-cmake-output
+-output-file
+/Users/mukitur/Desktop/projs/ELEC376-Finesse/frontend/build/.qt/qml_imports/appCounterApp_conf.cmake
+-importPath
+/Users/mukitur/Desktop/projs/ELEC376-Finesse/frontend/build/CounterApp
+-importPath
+/Users/mukitur/Desktop/projs/ELEC376-Finesse/frontend/build
+-importPath
+/opt/homebrew/opt/qt/share/qt/qml
+-qrcFiles
+/Users/mukitur/Desktop/projs/ELEC376-Finesse/frontend/build/.qt/rcc/qmake_CounterApp.qrc
+/Users/mukitur/Desktop/projs/ELEC376-Finesse/frontend/build/.qt/rcc/appCounterApp_raw_qml_0.qrc
+/Users/mukitur/Desktop/projs/ELEC376-Finesse/frontend/build/.qt/rcc/appCounterApp_raw_qml_0_extra_qmldirs.qrc

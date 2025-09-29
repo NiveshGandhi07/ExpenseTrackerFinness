@@ -1,0 +1,195 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "CounterApp",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "all_aotstats::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_aotstats-Debug-95384bef9bccac6a12bb.json",
+					"name" : "all_aotstats",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmllint::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmllint-Debug-a449ac59cc2c02abbe82.json",
+					"name" : "all_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmllint_json::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmllint_json-Debug-0e41a272a5f0c1a8373a.json",
+					"name" : "all_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmllint_module::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmllint_module-Debug-128bfed5dcce4a7d90ff.json",
+					"name" : "all_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmltyperegistrations::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmltyperegistrations-Debug-1fd8f480438467d93658.json",
+					"name" : "all_qmltyperegistrations",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appCounterApp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appCounterApp-Debug-8355fe45ad3aa523e17a.json",
+					"name" : "appCounterApp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appCounterApp_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appCounterApp_autogen-Debug-4621965efda8ac6e41d9.json",
+					"name" : "appCounterApp_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appCounterApp_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appCounterApp_autogen_timestamp_deps-Debug-ea12f62f96f70d8ab70b.json",
+					"name" : "appCounterApp_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appCounterApp_copy_qml::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appCounterApp_copy_qml-Debug-23fe488023530742c3ba.json",
+					"name" : "appCounterApp_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appCounterApp_copy_res::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appCounterApp_copy_res-Debug-5363800a18d9743856d4.json",
+					"name" : "appCounterApp_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appCounterApp_qmlimportscan::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appCounterApp_qmlimportscan-Debug-80adfaeebc3f766e6d90.json",
+					"name" : "appCounterApp_qmlimportscan",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appCounterApp_qmllint::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appCounterApp_qmllint-Debug-e011f578b3bb8efa4522.json",
+					"name" : "appCounterApp_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appCounterApp_qmllint_json::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appCounterApp_qmllint_json-Debug-2c74955bc1755b222536.json",
+					"name" : "appCounterApp_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appCounterApp_qmllint_module::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appCounterApp_qmllint_module-Debug-f3f2727c25e06fd7d540.json",
+					"name" : "appCounterApp_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appCounterApp_qmltyperegistration::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appCounterApp_qmltyperegistration-Debug-34a093659c29f9ba7c5d.json",
+					"name" : "appCounterApp_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "module_appCounterApp_aotstats_target::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-module_appCounterApp_aotstats_target-Debug-95e1b81800acd5157f7c.json",
+					"name" : "module_appCounterApp_aotstats_target",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/Users/mukitur/Desktop/projs/ELEC376-Finesse/frontend/build",
+		"source" : "/Users/mukitur/Desktop/projs/ELEC376-Finesse/frontend"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}
