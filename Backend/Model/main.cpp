@@ -16,7 +16,7 @@ bool compareByPriority(Expense* a, Expense* b);
 
 int main() {
 
-    addExpense("Concert Ticket", "Live concert event", 150.0, 120, 377, 2, "Monthly");
+    addExpense("Concert Ticket", "Live concert event", 150.0, 120, 344, 2, "Monthly");
     addExpense("Netflix", "Streaming subscription", 14.99, 45, 76, 3, "Weekly");
     addExpense("Gym Membership", "Weekly gym fee", 10.0, 300, 0, 1, "Once");
 
@@ -108,5 +108,5 @@ void sortExpenses()
 
 bool compareByPriority(Expense* a, Expense* b)
 {
-    return a->getPriority() > b->getPriority();  // Higher priority first
+    return a->getPriority() > b->getPriority();
 }
