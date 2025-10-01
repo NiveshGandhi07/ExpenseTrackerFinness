@@ -17,17 +17,21 @@ private:
     string description;
     double amount;
     int startDate;
+    int endDate;
     int priority;
+    string frequency;
 
 public:
-    Expense(const string& name, const string& description, double amount, int startDate, int priority);
+    Expense(const string& name, const string& description, double amount, int startDate, int endDate, int priority, const string& frequency);
 
     int getId() const;
     string getName() const;
     string getDescription() const;
     double getAmount() const;
     int getStartDate() const;
+    int getEndDate() const;
     int getPriority() const;
+    string getFrequency() const;
 
 };
 
