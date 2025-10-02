@@ -1,6 +1,0 @@
-module CounterApp
-typeinfo appCounterApp.qmltypes
-prefer :/qt/qml/CounterApp/
-Main 1.0 qml/Main.qml
-depends QtQuick
-

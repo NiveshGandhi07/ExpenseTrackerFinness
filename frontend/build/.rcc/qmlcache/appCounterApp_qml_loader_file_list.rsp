@@ -1,7 +1,0 @@
---resource
-/Users/mukitur/Desktop/projs/ELEC376-Finesse/frontend/build/.qt/rcc/qmake_CounterApp.qrc
---resource
-/Users/mukitur/Desktop/projs/ELEC376-Finesse/frontend/build/.qt/rcc/appCounterApp_raw_qml_0.qrc
---resource
-/Users/mukitur/Desktop/projs/ELEC376-Finesse/frontend/build/.qt/rcc/appCounterApp_raw_qml_0_extra_qmldirs.qrc
-/qt/qml/CounterApp/qml/Main.qml
