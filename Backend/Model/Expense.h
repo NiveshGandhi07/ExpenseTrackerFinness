@@ -20,9 +20,10 @@ private:
     int endDate;
     int priority;
     string frequency;
+    int numPayees;
 
 public:
-    Expense(const string& name, const string& description, double amount, int startDate, int endDate, int priority, const string& frequency);
+    Expense(const string& name, const string& description, double amount, int startDate, int endDate, int priority, const string& frequency, const int& numPayees);
 
     int getId() const;
     string getName() const;
@@ -32,7 +33,7 @@ public:
     int getEndDate() const;
     int getPriority() const;
     string getFrequency() const;
-
+    int getNumPayees() const;
 };
 
 

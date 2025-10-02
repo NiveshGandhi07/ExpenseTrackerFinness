@@ -110,10 +110,10 @@ int main(){
 
     static int counter =0;
 
-    Expense e1("rent", "to frontenac pm", 1100, 1, -1, 3, "monthly");
-    Expense e2("groceries", "my food for the day", 100, 1, 300, 2, "weekly");
-    Expense e3("booze", "stop at the lcbo", 200, 300, 360, 1, "once");
-    Expense e4("weed", "za", 50, 300, 360, 3, "daily");
+    Expense e1("rent", "to frontenac pm", 1100, 1, -1, 3, "monthly", 1);
+    Expense e2("groceries", "my food for the day", 100, 1, 300, 2, "weekly", 2);
+    Expense e3("booze", "stop at the lcbo", 200, 300, 360, 1, "once",1 );
+    Expense e4("weed", "za", 50, 300, 360, 3, "daily", 1);
 
     
     Calendar cal = Calendar();

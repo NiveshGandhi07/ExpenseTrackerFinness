@@ -10,12 +10,12 @@
 
 int Expense::nextId = 1;
 
-Expense::Expense(string const& name, string const& description, double amount, int startDate, int endDate, int priority, string const& frequency)
+Expense::Expense(string const& name, string const& description, double amount, int startDate, int endDate, int priority, string const& frequency, const int& numPayees)
 {
     this->id=nextId++;
     this->name=name;
     this->description=description;
-    this->amount=amount;
+    this->amount=amount/numPayees; // divide the amount by the number of payees 
     this->startDate=startDate;
     // adding end date to attribute list
     this->endDate=endDate;
@@ -62,3 +62,4 @@ string Expense::getFrequency() const
 {
     return frequency;
 }
+
