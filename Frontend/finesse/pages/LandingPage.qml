@@ -1,6 +1,7 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Controls.Basic 2.15  // ensures Basic is used for these controls
+import "components"
 
 Page {
     property StackView nav
@@ -9,6 +10,12 @@ Page {
     id: root
     implicitWidth: 6 * 70
     implicitHeight: 13 * 70
+
+    Header {
+        anchors.top: parent.top
+        width: parent.width
+    }
+
 
     Rectangle {
         id: rectangle4
@@ -69,6 +76,26 @@ Page {
         border.color: "#e0e0e0"
         border.width: 2
 
+        Rectangle {
+            id: reportNavBtn
+            x: 106
+            y: 500
+            width: 155
+            height: 37
+            color: "#000000"
+            radius: 27
+
+            Text {
+                id: reportBtnTxt
+                x: 35
+                y: 10
+                color: "#ffffff"
+                text: qsTr("Go to Report")
+                font.pixelSize: 14
+                font.bold: true
+            }
+        }
+
         Text {
             id: text1
             x: 129
@@ -97,27 +124,38 @@ Page {
             height: 37
             color: "#000000"
             radius: 27
+
+            Text {
+                id: text10
+                x: 28
+                y: 10
+                color: "#ffffff"
+                text: qsTr("Go to Calendar")
+                font.pixelSize: 14
+                font.bold: true
+            }
         }
 
         Rectangle {
-            id: calendarNavBtn1
+            id: paymentsNavBtn
             x: 106
             y: 334
             width: 155
             height: 37
             color: "#000000"
             radius: 27
+
+            Text {
+                id: text11
+                x: 25
+                y: 10
+                color: "#ffffff"
+                text: qsTr("Go to Payments")
+                font.pixelSize: 14
+                font.bold: true
+            }
         }
 
-        Rectangle {
-            id: calendarNavBtn2
-            x: 106
-            y: 500
-            width: 155
-            height: 37
-            color: "#000000"
-            radius: 27
-        }
 
         Text {
             id: text3
