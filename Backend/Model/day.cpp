@@ -6,11 +6,7 @@
 #include <chrono>
 
 #include "day.h"
-
-// Expense Cosntructor
-Expense::Expense(const std::string& n,const std::string& p,int d,double a,int i,const std::string& freq) 
-    : name(n), priority(p), start_day(d), amount(a), id(i), frequency(freq) 
-{}
+#include "Expense.h"
 
 /* Day Class */
 
@@ -24,10 +20,16 @@ Day::Day(int dayOfYear, std::vector<Expense> expenses)
 {}
 
 int Day::getDayOfYear(){return dayOfYear;}
+
 std::vector<Expense> Day::getExpenses(){return expenses;}
 
+std::vector<Expense> Day::getExpensesSorted(){
+    sortExpenses();
+    return expenses;
+}
+
 void Day::addExpenseOnce(Expense expense){
-    std::cout << "Adding expense: " << expense.name << " with ID: " << expense.id << std::endl;
+    std::cout << "Adding expense: " << expense.getName() << " with ID: " << expense.getId() << std::endl;
     expenses.push_back(std::move(expense));
     std::cout << "size" << expenses.size() << std::endl;
 }
@@ -36,12 +38,18 @@ void Day::removeExpenseOnce(const int& id){
     // Need to find the element that matches the one that we just removed
     // maybe we could make a static variable in the constructor that acts as an id
     auto it = std::remove_if(expenses.begin(), expenses.end(), [id](const Expense& expense) {
-        return expense.id == id;
+        return expense.getId() == id;
     });
     expenses.erase(it, expenses.end());
 
     std::cout << "Expense with ID " << id << " removed.\n";
 }
 
+void Day::sortExpenses(){
+    sort(expenses.begin(), expenses.end(),
+    [](const Expense& a, const Expense& b){
+        return a.getPriority() > b.getPriority();
+    });
+}
 
     

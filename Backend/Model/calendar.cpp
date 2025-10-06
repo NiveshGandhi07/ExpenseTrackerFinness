@@ -6,6 +6,8 @@
 #include <chrono>
 
 #include "calendar.h"
+#include "day.h"
+#include "Expense.h"
 
 Calendar::Calendar(){
     calendar_days.reserve(365);
@@ -23,26 +25,36 @@ Calendar::Calendar(const int& years){
 
 // there should a current day option, so i know when to start the payment
 void Calendar::addExpense(const Expense& expense){
-    std::string frequency = expense.frequency;
-    if (frequency == "once"){
-        calendar_days[expense.start_day-1].addExpenseOnce(expense);
-        std::cout << "One time expesne added" << std::endl;
+    // allows for 0 or negative number to indicate no end date
+    int duration;
+    if (expense.getEndDate() < 1){
+        duration = calendar_days.size();
     }
-    else if (frequency == "daily"){
-        for (int i = expense.start_day-1; i<calendar_days.size(); i++){
+    else{
+        duration = expense.getEndDate();
+    }
+
+    std::string frequency = expense.getFrequency();
+
+    if (frequency == "once" || frequency == "Once"){
+        calendar_days[expense.getStartDate()-1].addExpenseOnce(expense);
+        std::cout << "One time expense added" << std::endl;
+    }
+    else if (frequency == "daily" || frequency == "Daily"){
+        for (int i = expense.getStartDate()-1; i<duration; i++){
             calendar_days[i].addExpenseOnce(expense);
         }
         std::cout << "Daily expense added" << std::endl;
     }
-    else if (frequency == "weekly"){
-        for (int i = expense.start_day-1; i<calendar_days.size(); i+=7){
+    else if (frequency == "weekly" || frequency == "Weekly"){
+        for (int i = expense.getStartDate()-1; i<duration; i+=7){
             calendar_days[i].addExpenseOnce(expense);
         } 
         std::cout << "Weekly expense added" << std::endl;
     }
     // Approximation for right now
     else if (frequency == "monthly"){
-        for (int i = expense.start_day-1; i<calendar_days.size(); i+=30){
+        for (int i = expense.getStartDate()-1; i<duration; i+=30){
             calendar_days[i].addExpenseOnce(expense);
         }  
         std::cout << "Monthly expense added" << std::endl; 
@@ -51,26 +63,26 @@ void Calendar::addExpense(const Expense& expense){
 }
 
 void Calendar::removeExpense(const Expense& expense){
-    std::string frequency = expense.frequency;
+    std::string frequency = expense.getFrequency();
     if (frequency == "once"){
-        calendar_days[expense.start_day-1].removeExpenseOnce(expense.id);
+        calendar_days[expense.getStartDate()-1].removeExpenseOnce(expense.getId());
     }
     else if (frequency == "daily"){
-        for (int i = expense.start_day-1; i<calendar_days.size(); i++){
-            calendar_days[i].removeExpenseOnce(expense.id);
+        for (int i = expense.getStartDate()-1; i<calendar_days.size(); i++){
+            calendar_days[i].removeExpenseOnce(expense.getId());
         }
         std::cout << "Daily expense removed" << std::endl;
     }
     else if (frequency == "weekly"){
-        for (int i = expense.start_day-1; i<calendar_days.size(); i+=7){
-            calendar_days[i].removeExpenseOnce(expense.id);
+        for (int i = expense.getStartDate()-1; i<calendar_days.size(); i+=7){
+            calendar_days[i].removeExpenseOnce(expense.getId());
         } 
         std::cout << "Weekly expense removed" << std::endl;
     }
     // Approximation for right now
     else if (frequency == "monthly"){
-        for (int i = expense.start_day-1; i<calendar_days.size(); i+=30){
-            calendar_days[i].removeExpenseOnce(expense.id);
+        for (int i = expense.getStartDate()-1; i<calendar_days.size(); i+=30){
+            calendar_days[i].removeExpenseOnce(expense.getId());
         }   
         std::cout << "Monthly expense removed" << std::endl;
     }
@@ -78,11 +90,14 @@ void Calendar::removeExpense(const Expense& expense){
 
 void Calendar::printContents(){
     for (int i = 0; i < calendar_days.size(); i++){
+        if (calendar_days[i].getExpenses().size() > 0){
+            calendar_days[i].sortExpenses();
+        }
         std::vector<Expense> expenseList = calendar_days[i].getExpenses();
-        std::cout << "size of list: " << expenseList.size() << std::endl;
+        // std::cout << "size of list: " << expenseList.size() << std::endl;
         std::cout << "Day number: " << calendar_days[i].getDayOfYear() << std::endl;
         for (std::vector<Expense>::iterator it = expenseList.begin(); it != expenseList.end(); ++it) {
-            std::cout << it->name << ":\t" << "$" << it->amount << std::endl;
+            std::cout << it->getName() << ":\t" << "$" << it->getAmount() << std::endl;
         }
         
         std::cout << '\n' << std::endl;
@@ -91,24 +106,26 @@ void Calendar::printContents(){
 
 
 // for testing purposes only
-// int main(){
+int main(){
 
-//     static int counter =0;
+    static int counter =0;
 
-//     Expense e1("rent", "essentially", 1, 1100, counter++, "monthly");
-//     Expense e2("groceries", "essentially", 1, 100, counter++, "daily");
-//     Expense e3("test", "non-essential", 1, 200, counter++, "weekly");
+    Expense e1("rent", "to frontenac pm", 1100, 1, -1, 3, "monthly", 1);
+    Expense e2("groceries", "my food for the day", 100, 1, 300, 2, "weekly", 2);
+    Expense e3("booze", "stop at the lcbo", 200, 300, 360, 1, "once",1 );
+    Expense e4("weed", "za", 50, 300, 360, 3, "daily", 1);
 
     
-//     Calendar cal = Calendar();
+    Calendar cal = Calendar();
 
-//     cal.addExpense(e1);
-//     cal.addExpense(e2);
-//     cal.addExpense(e3);
-//     cal.printContents();
-//     std::this_thread::sleep_for(std::chrono::seconds(30));
-//     cal.removeExpense(e3);
-//     cal.printContents();
-// }
+    cal.addExpense(e1);
+    cal.addExpense(e2);
+    cal.addExpense(e3);
+    cal.addExpense(e4);
+    cal.printContents();
+    std::this_thread::sleep_for(std::chrono::seconds(30));
+    cal.removeExpense(e3);
+    cal.printContents();
+}
 
     
