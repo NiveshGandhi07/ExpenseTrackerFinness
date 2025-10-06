@@ -52,18 +52,6 @@ Page {
     Column {
         anchors.centerIn: parent
         spacing: 16
-
-        Label {
-            text: "Calendar Page"
-            color: "#000000"
-        }
-
-        Button {
-            text: "Show Alert"
-            icon.cache: false
-            icon.color: "#000000"
-            onClicked: alertDialog.open()
-        }
     }
 
     Header {
@@ -77,14 +65,14 @@ Page {
             y: 93
             width: 420
             height: 159
-            color: "#ff0000"
+            color: "#ffffff"
 
             Text {
                 id: text1
                 x: 17
                 y: 8
                 text: qsTr("Weekly Activity")
-                font.pixelSize: 16
+                font.pixelSize: 18
                 font.bold: true
             }
 
@@ -106,6 +94,15 @@ Page {
                     font.pixelSize: 14
                     font.bold: true
                 }
+
+                Text {
+                    id: text5
+                    x: 13
+                    y: 36
+                    color: "#94a3b8"
+                    text: qsTr("Mo")
+                    font.pixelSize: 12
+                }
             }
 
             Rectangle {
@@ -116,6 +113,25 @@ Page {
                 height: 73
                 color: "#ffffff"
                 radius: 11
+
+                Text {
+                    id: text6
+                    x: 14
+                    y: 14
+                    color: "#000000"
+                    text: qsTr("19")
+                    font.pixelSize: 14
+                    font.bold: true
+                }
+
+                Text {
+                    id: text7
+                    x: 16
+                    y: 37
+                    color: "#94a3b8"
+                    text: qsTr("Tu")
+                    font.pixelSize: 12
+                }
             }
 
             Rectangle {
@@ -126,6 +142,25 @@ Page {
                 height: 73
                 color: "#ffffff"
                 radius: 11
+
+                Text {
+                    id: text8
+                    x: 13
+                    y: 14
+                    color: "#000000"
+                    text: qsTr("20")
+                    font.pixelSize: 14
+                    font.bold: true
+                }
+
+                Text {
+                    id: text9
+                    x: 13
+                    y: 36
+                    color: "#94a3b8"
+                    text: qsTr("We")
+                    font.pixelSize: 12
+                }
             }
 
             Rectangle {
@@ -165,6 +200,25 @@ Page {
                 height: 73
                 color: "#ffffff"
                 radius: 11
+
+                Text {
+                    id: text10
+                    x: 13
+                    y: 14
+                    color: "#000000"
+                    text: qsTr("22")
+                    font.pixelSize: 14
+                    font.bold: true
+                }
+
+                Text {
+                    id: text11
+                    x: 15
+                    y: 37
+                    color: "#94a3b8"
+                    text: qsTr("Fr")
+                    font.pixelSize: 12
+                }
             }
 
             Rectangle {
@@ -175,6 +229,25 @@ Page {
                 height: 73
                 color: "#ffffff"
                 radius: 11
+
+                Text {
+                    id: text12
+                    x: 13
+                    y: 14
+                    color: "#000000"
+                    text: qsTr("23")
+                    font.pixelSize: 14
+                    font.bold: true
+                }
+
+                Text {
+                    id: text13
+                    x: 14
+                    y: 37
+                    color: "#94a3b8"
+                    text: qsTr("Sa")
+                    font.pixelSize: 12
+                }
             }
 
             Rectangle {
@@ -185,16 +258,44 @@ Page {
                 height: 73
                 color: "#ffffff"
                 radius: 11
-            }
 
-            Text {
-                id: text5
-                x: 21
-                y: 88
-                color: "#94a3b8"
-                text: qsTr("Mo")
-                font.pixelSize: 12
+                Text {
+                    id: text14
+                    x: 13
+                    y: 14
+                    color: "#000000"
+                    text: qsTr("24")
+                    font.pixelSize: 14
+                    font.bold: true
+                }
+
+                Text {
+                    id: text15
+                    x: 14
+                    y: 37
+                    color: "#94a3b8"
+                    text: qsTr("Su")
+                    font.pixelSize: 12
+                }
             }
+        }
+    }
+
+    Rectangle {
+        id: paymentListContainer
+        x: 0
+        y: 212
+        width: 420
+        height: 579
+        color: "#ffffff"
+
+        Text {
+            id: paymentsContainerTitle
+            x: 25
+            y: 26
+            text: qsTr("Payments")
+            font.pixelSize: 16
+            font.bold: true
         }
     }
 }
