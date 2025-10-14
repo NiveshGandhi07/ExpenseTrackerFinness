@@ -7,17 +7,16 @@ Page {
     property StackView nav
     id: root
 
-    // One function used by both Enter and the click
+    // Add Payment
     function addPaymentAction() {
-        // If you used the validator above, this ensures a valid number:
         if (amountInput.acceptableInput && amountInput.text.length > 0) {
             const amt = Number(amountInput.text)
-            Payments.addPayment(amt)   // <-- calls your C++ Q_INVOKABLE
-            Payments.printAll()        // optional: verify in Application Output
+            Payments.addPayment(amt)   // calls C++ Q_INVOKABLE
+            Payments.printAll()
             amountInput.text = ""
             amountInput.focus = true
         } else {
-            // nudge: select the field if invalid
+            //incase field is invalid
             amountInput.focus = true
             amountInput.selectAll()
         }

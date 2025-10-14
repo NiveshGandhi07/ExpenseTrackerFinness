@@ -6,7 +6,7 @@ PaymentsManager::PaymentsManager(QObject *parent) : QObject(parent) {}
 
 void PaymentsManager::addPayment(double amount) {
     if (std::isnan(amount)) return;
-    m_amounts.append(amount);
+    m_amounts.append(amount);                   //m_amounts is temporary vector. will use database later
     qDebug() << "[Payments] Added:" << amount;
 }
 
