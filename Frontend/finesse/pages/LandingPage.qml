@@ -154,6 +154,15 @@ Page {
                 font.pixelSize: 14
                 font.bold: true
             }
+
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: {
+                    // assumes nav property of this Page is the StackView
+                    nav.push(Qt.resolvedUrl("Payments.qml"))
+                }
+            }
         }
 
 

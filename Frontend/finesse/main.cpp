@@ -1,12 +1,16 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
-using namespace Qt::StringLiterals;
+#include <QQmlEngine>
+#include "paymentsmanager.h"
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
     QQmlApplicationEngine engine;
 
-    engine.loadFromModule(u"finesse"_s, u"Main"_s);
+    static PaymentsManager payments;
+    qmlRegisterSingletonInstance<PaymentsManager>("App", 1, 0, "Payments", &payments);
+
+    engine.load(QUrl::fromLocalFile(QStringLiteral("Main.qml")));
     if (engine.rootObjects().isEmpty()) return -1;
     return app.exec();
 }
