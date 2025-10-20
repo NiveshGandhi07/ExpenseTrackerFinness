@@ -21,4 +21,11 @@ class Calendar{
 
         void printContents();
 
+
+        int dayCount() const; //getter helper for bridge
+
+        std::vector<Expense> getExpensesForDay(int day); //getter for a sorted vector of payments
+
+        bool removeExpenseByIdGlobal(int id); //setter remove by id for all days
+
 };

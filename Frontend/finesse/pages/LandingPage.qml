@@ -7,6 +7,11 @@ Page {
     property StackView nav
     background: Rectangle { color: "#FFFFFF" }
 
+    function stack() {        // helper
+        return StackView.view || nav || null
+    }
+
+
     id: root
     implicitWidth: 6 * 70
     implicitHeight: 13 * 70
@@ -134,6 +139,18 @@ Page {
                 font.pixelSize: 14
                 font.bold: true
             }
+
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: {
+                    if (nav) {
+                        nav.push(Qt.resolvedUrl("Calendar.qml"), { nav: nav })   // pass nav
+                    } else {
+                        console.warn("LandingPage: no nav; cannot push Calendar")
+                    }
+                }
+            }
         }
 
         Rectangle {
@@ -159,10 +176,14 @@ Page {
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor
                 onClicked: {
-                    // assumes nav property of this Page is the StackView
-                    nav.push(Qt.resolvedUrl("Payments.qml"))
+                    if (nav) {
+                        nav.push(Qt.resolvedUrl("Payments.qml"), { nav: nav })   // pass nav
+                    } else {
+                        console.warn("LandingPage: no nav; cannot push Payments")
+                    }
                 }
             }
+
         }
 
 
@@ -235,6 +256,12 @@ Page {
             font.family: "Arial"
             font.bold: true
         }
+    }
+
+    NavBar {
+        id: navBar
+        x: 0
+        y: 811
     }
 
 

@@ -60,6 +60,16 @@ Page {
         radius: 20
     }
 
+    Rectangle {
+        id: rectangle4
+        x: 0
+        y: 88
+        width: 420
+        height: 3
+        color: "#6e6e6e"
+        border.color: "#6e6e6e"
+    }
+
 
 
 
