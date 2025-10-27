@@ -26,6 +26,27 @@ Page {
         border.color: "#e0e0e0"
         border.width: 2
 
+
+        Rectangle {
+            id: pieChartContainer
+            x: 97
+            y: 84
+            width: 159
+            height: 159
+            color: "#c0c0c0"
+            radius: 99
+        }
+
+        Rectangle {
+            id: pieChartContainer1
+            x: 103
+            y: 89
+            width: 148
+            height: 148
+            color: "#ffffff"
+            radius: 99
+        }
+
         Text {
             id: breakdownTitle
             x: 17
@@ -37,8 +58,8 @@ Page {
 
         Rectangle {
             id: rectangle1
-            x: 83
-            y: 453
+            x: 94
+            y: 359
             width: 13
             height: 14
             color: "#0024da"
@@ -47,8 +68,8 @@ Page {
 
         Rectangle {
             id: rectangle2
-            x: 83
-            y: 535
+            x: 94
+            y: 442
             width: 13
             height: 14
             color: "#da0000"
@@ -57,16 +78,16 @@ Page {
 
         Text {
             id: essentialTitle
-            x: 122
-            y: 453
+            x: 133
+            y: 359
             text: qsTr("Essential Payments")
             font.pixelSize: 12
         }
 
         Text {
             id: nonessentialTitle
-            x: 108
-            y: 535
+            x: 119
+            y: 441
             text: qsTr("Non-Essential Payments")
             font.pixelSize: 12
         }
@@ -74,16 +95,24 @@ Page {
         Text {
             id: essentialValue
             x: 122
-            y: 474
+            y: 380
             text: qsTr("$32.00")
             font.pixelSize: 32
             font.bold: true
         }
 
         Text {
+            id: remainingTitle
+            x: 150
+            y: 124
+            text: qsTr("Remaining")
+            font.pixelSize: 12
+        }
+
+        Text {
             id: nonessentialValue
             x: 119
-            y: 556
+            y: 465
             text: qsTr("$32.00")
             font.pixelSize: 32
             font.bold: true
@@ -99,12 +128,30 @@ Page {
         }
 
         Text {
-            id: remainingTitle
-            x: 150
-            y: 124
-            text: qsTr("Remaining")
+            id: monthlyBudgetTitle
+            x: 133
+            y: 522
+            text: qsTr("Monthly Budget")
             font.pixelSize: 12
         }
+
+        Text {
+            id: nonessentialValue1
+            x: 120
+            y: 543
+            text: qsTr("$32.00")
+            font.pixelSize: 32
+            font.bold: true
+        }
+
+
+
+    }
+
+    NavBar {
+        id: navBar
+        x: 0
+        y: 811
     }
 
 

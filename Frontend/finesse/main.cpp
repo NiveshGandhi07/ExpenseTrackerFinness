@@ -1,16 +1,16 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
-#include <QQmlEngine>
-#include "paymentsmanager.h"
+#include <QQmlContext>
+#include "calendar_bridge.h"
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
     QQmlApplicationEngine engine;
 
-    static PaymentsManager payments;
-    qmlRegisterSingletonInstance<PaymentsManager>("App", 1, 0, "Payments", &payments);
+    auto *cal = new CalendarBridge(&app);
+    engine.rootContext()->setContextProperty("Cal", cal);  // <-- rename here
 
-    engine.load(QUrl::fromLocalFile(QStringLiteral("Main.qml")));
+    engine.load(QUrl(u"Main.qml"_qs)); // or qrc:/Main.qml if using resources
     if (engine.rootObjects().isEmpty()) return -1;
     return app.exec();
 }

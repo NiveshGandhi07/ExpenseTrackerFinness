@@ -104,28 +104,51 @@ void Calendar::printContents(){
         }
     }
 
+//helper getter for day count
+int Calendar::dayCount() const {
+    return static_cast<int>(calendar_days.size());
+}
+
+//getter sorted vector of expenses
+std::vector<Expense> Calendar::getExpensesForDay(int day){
+    if (day < 1 || day > static_cast<int>(calendar_days.size())) return {}; //incase error making calendar
+    auto& d = calendar_days[day - 1];
+    return d.getExpensesSorted();
+}
+
+//Setter for removing expense for all days
+bool Calendar::removeExpenseByIdGlobal(int id) {
+    bool removed = false;
+    for (auto& d : calendar_days) {
+        auto before = d.getExpenses().size();
+        d.removeExpenseOnce(id);
+        auto after  = d.getExpenses().size();
+        if (after < before) removed = true; //confirm if expense got removed
+    }
+    return removed;
+}
 
 // for testing purposes only
-int main(){
+// int main(){
 
-    static int counter =0;
+//     static int counter =0;
 
-    Expense e1("rent", "to frontenac pm", 1100, 1, -1, 3, "monthly", 1);
-    Expense e2("groceries", "my food for the day", 100, 1, 300, 2, "weekly", 2);
-    Expense e3("booze", "stop at the lcbo", 200, 300, 360, 1, "once",1 );
-    Expense e4("weed", "za", 50, 300, 360, 3, "daily", 1);
+//     Expense e1("rent", "to frontenac pm", 1100, 1, -1, 3, "monthly", 1);
+//     Expense e2("groceries", "my food for the day", 100, 1, 300, 2, "weekly", 2);
+//     Expense e3("booze", "stop at the lcbo", 200, 300, 360, 1, "once",1 );
+//     Expense e4("weed", "za", 50, 300, 360, 3, "daily", 1);
 
     
-    Calendar cal = Calendar();
+//     Calendar cal = Calendar();
 
-    cal.addExpense(e1);
-    cal.addExpense(e2);
-    cal.addExpense(e3);
-    cal.addExpense(e4);
-    cal.printContents();
-    std::this_thread::sleep_for(std::chrono::seconds(30));
-    cal.removeExpense(e3);
-    cal.printContents();
-}
+//     cal.addExpense(e1);
+//     cal.addExpense(e2);
+//     cal.addExpense(e3);
+//     cal.addExpense(e4);
+//     cal.printContents();
+//     std::this_thread::sleep_for(std::chrono::seconds(30));
+//     cal.removeExpense(e3);
+//     cal.printContents();
+// }
 
     
