@@ -48,27 +48,48 @@ Page {
             height: 159
             color: "#ffffff"
 
-            // ------------------ week logic ------------------
-            property int totalDays: 366
-            property int weekStart: computeWeekStart(Cal.selectedDay) // 1,8,15,...
-
-            function computeWeekStart(d) {
-                if (d < 1) d = 1;
-                if (d > totalDays) d = totalDays;
-                return Math.floor((d - 1) / 7) * 7 + 1;
-            }
-            function clampWeekStart(s) {
-                const lastStart = Math.max(1, totalDays - 6); // e.g. 360 for 366 days
-                return Math.max(1, Math.min(s, lastStart));
+            //--------------logic for spinbox---------------------
+            // Convert (M,D) -> day-of-year, safely clamped
+            function dayOfYearFromMD(m, d) {
+                m = Math.max(1, Math.min(12, parseInt(m, 10) || 1))
+                var dim = daysInMonth[m - 1]
+                d = Math.max(1, Math.min(parseInt(d, 10) || 1, dim))
+                var doy = 0
+                for (var i = 0; i < m - 1; ++i) doy += daysInMonth[i]
+                return clampDay(doy + d)
             }
 
-            // keep week in sync when selectedDay changes from elsewhere
-            Connections {
-                target: Cal
-                function onSelectedDayChanged() {
-                    calendarContainer.weekStart = calendarContainer.computeWeekStart(Cal.selectedDay)
-                }
+            // Format DOY -> "MM/DD"
+            function formatMD(doy) {
+                var md = toMonthAndDay(doy)
+                return (md.monthIndex + 1) + "/" + md.dayOfMonth
             }
+
+            // Parse "M/D" or "M-D" -> DOY (fallback to current if parse fails)
+            function parseMD(text, fallbackDoy) {
+                var m = text.trim().match(/^(\d{1,2})\s*[\/-]\s*(\d{1,2})$/)
+                return m ? dayOfYearFromMD(m[1], m[2]) : fallbackDoy
+            }
+
+            //----------------------week logic-------------------------
+            // Hard coding calendar to start on Monday, January 1
+            property int startWeekOn: 0
+            property int firstWeekdayOfJan1: 0
+            property int totalDays: daysInMonth.reduce((a, b) => a+b, 0)
+
+            function weekdayOfYear(d){
+                d = clampDay(d)
+                return (firstWeekdayOfJan1 + (d-1)) % 7
+            }
+
+            function startOfWeek(d){
+                d = clampDay(d)
+                var weekday = weekdayOfYear(d)
+                var offset = ( weekday - startWeekOn +7) % 7
+                return d - offset
+            }
+
+            property int displayWeekStart: startOfWeek(Cal.selectedDay)
 
             // ---- title + week arrows (use RowLayout; no anchors on children) ----
             RowLayout {
@@ -95,17 +116,13 @@ Page {
                     ToolButton {
                         text: "◀"
                         onClicked: {
-                            calendarContainer.weekStart =
-                                    calendarContainer.clampWeekStart(calendarContainer.weekStart - 7)
-                            Cal.selectedDay = calendarContainer.weekStart // keep selection visible
+                            Cal.selectedDay = calendarContainer.clampDay(Cal.selectedDay - 7)
                         }
                     }
                     ToolButton {
                         text: "▶"
                         onClicked: {
-                            calendarContainer.weekStart =
-                                    calendarContainer.clampWeekStart(calendarContainer.weekStart + 7)
-                            Cal.selectedDay = calendarContainer.weekStart
+                            Cal.selectedDay = calendarContainer.clampDay(Cal.selectedDay + 7)
                         }
                     }
                 }
@@ -113,6 +130,24 @@ Page {
 
             // ------------------ week tiles ------------------
             readonly property var dayAbbr: ["Mo","Tu","We","Th","Fr","Sa","Su"]
+            readonly property var daysInMonth: [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+            // Convert to day to month
+            function clampDay(d){
+                return Math.max(1, Math.min(d, totalDays));
+            }
+
+            function toMonthAndDay(d){
+                d = clampDay((d))
+                var month = 0
+                var day = d
+                var md = daysInMonth
+                while (month < md.length && day > md[month]){
+                    day -= md[month]
+                    month++
+                }
+                return {monthIndex: month, dayOfMonth: day}
+            }
 
             Repeater {
                 id: week
@@ -134,9 +169,9 @@ Page {
                     y: 52
 
                     // day number for this tile
-                    property int dayNumber: calendarContainer.weekStart + index
+                    property int dayNumber: calendarContainer.displayWeekStart + index
 
-                    visible: dayNumber <= calendarContainer.totalDays
+                    visible: dayNumber >= 1 && dayNumber <= calendarContainer.totalDays
                     enabled: visible
 
                     // selected -> pale red background
@@ -155,16 +190,17 @@ Page {
 
                     // number
                     Text {
-                        x: 13; y: 14
-                        text: parent.dayNumber
-                        font.pixelSize: 14; font.bold: true
+                        x: 8; y: 14
+                        property var md: calendarContainer.toMonthAndDay(parent.dayNumber)
+                        text: md.monthIndex+1+'/'+md.dayOfMonth
+                        font.pixelSize: 11; font.bold: true
                         color: (Cal.selectedDay === parent.dayNumber ? "#de496e" : "#000000")
                     }
 
                     // weekday abbr
                     Text {
                         x: 13; y: 36
-                        text: calendarContainer.dayAbbr[index]
+                        text: calendarContainer.dayAbbr[(calendarContainer.startWeekOn + index) % 7]
                         font.pixelSize: 12
                         color: (Cal.selectedDay === parent.dayNumber ? "#de496e" : "#94a3b8")
                     }
@@ -188,7 +224,8 @@ Page {
             y: 26
             text: "Payments"
             font.pixelSize: 16
-            font.bold: true
+            font.bold:
+            true
         }
 
         Row {
@@ -200,11 +237,17 @@ Page {
             SpinBox {
                 id: daySpin
                 from: 1
-                to: 366
+                to: calendarContainer.totalDays
                 value: Cal.selectedDay
+                stepSize: 1
+
+                textFromValue: function (v){
+                    return calendarContainer.formatMD(v)
+                }
+
                 onValueChanged: {
                     Cal.selectedDay = value
-                    calendarContainer.weekStart = calendarContainer.computeWeekStart(value)
+                    //calendarContainer.weekStart = calendarContainer.computeWeekStart(value)
                 }
             }
         }
