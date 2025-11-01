@@ -3,12 +3,93 @@ import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 
 Page {
-    property var nav   // receive StackView
+    property StackView nav   // receive StackView
     id: root
     implicitWidth: 6 * 70
     implicitHeight: 13 * 7
 
     background: Rectangle { color: "#FFFFFF" }
+
+        // --------- navigation helpers ----------
+
+    function findStackViewFromParents() {
+        // check parents to find a StackView-like object
+        var p = root
+        while (p) {
+            if (p.push && p.pop && typeof p.push === "function" && typeof p.pop === "function") {
+                return p
+            }
+            p = p.parent
+        }
+        return null
+    }
+
+    function getConcreteView() {
+        // preferred explicit nav passed into NavBar
+        if (nav) return nav
+
+        // try global StackView.view (works when the engine knows it)
+        if (typeof StackView !== "undefined" && StackView.view) return StackView.view
+
+        // last resort: try to find a StackView above us in the object tree
+        var found = findStackViewFromParents()
+        if (found) return found
+
+        // nothing found
+        return null
+    }
+
+    /*
+     pushPage robustly finds the view. replaces top when depth>1,
+    always passes a concrete nav param to the pushed page.
+    */
+    function pushPage(url, params) {
+        Qt.callLater(function() {
+            const view = getConcreteView()
+            if (!view) { console.warn("[NavBar] pushPage: no StackView available to push", url); return }
+
+            // ensure finalParams.nav is a concrete StackView
+            var finalParams = {}
+            if (params) {
+                // copy all provided params
+                for (var k in params) finalParams[k] = params[k]
+            }
+            // if nav missing or null, set to the concrete view
+            if (!finalParams.hasOwnProperty("nav") || finalParams.nav === null) {
+                finalParams.nav = view
+            }
+
+            if (view.depth > 1) {
+                if (typeof view.replace === "function") {
+                    view.replace(Qt.resolvedUrl(url), finalParams)
+                } else {
+                    view.pop()
+                    view.push(Qt.resolvedUrl(url), finalParams)
+                }
+            } else {
+                view.push(Qt.resolvedUrl(url), finalParams)
+            }
+        })
+    }
+
+
+        // If landing page expects nav param, pass it along
+
+        function goHome() {
+            pushPage("./../LandingPage.qml", { nav: nav })
+        }
+
+        function goCalendar() {
+            pushPage("./../Calendar.qml", { nav: nav })
+        }
+
+        function goPayments() {
+            pushPage("./../Payments.qml", { nav: nav })
+        }
+
+        function goReports() {
+            pushPage("./../Summary.qml", { nav: nav })
+        }
 
     Image {
         id: home
@@ -18,6 +99,12 @@ Page {
         height: 32
         source: "../../assests/Home.svg"
         fillMode: Image.PreserveAspectFit
+
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: goHome()
+        }
     }
 
     Image {
@@ -28,6 +115,12 @@ Page {
         height: 32
         source: "../../assests/Calendar.svg"
         fillMode: Image.PreserveAspectFit
+
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: goCalendar()
+        }
     }
 
     Image {
@@ -38,6 +131,12 @@ Page {
         height: 32
         source: "../../assests/Pie chart.svg"
         fillMode: Image.PreserveAspectFit
+
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: goReports()
+        }
     }
 
     Image {
@@ -48,6 +147,12 @@ Page {
         height: 32
         source: "../../assests/Transfer.svg"
         fillMode: Image.PreserveAspectFit
+
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: goPayments()
+        }
     }
 
     Rectangle {
@@ -58,6 +163,7 @@ Page {
         height: 39
         color: "#000000"
         radius: 99
+
     }
 
     Rectangle {

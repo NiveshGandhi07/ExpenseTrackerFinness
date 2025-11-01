@@ -5,6 +5,17 @@ import "components"
 
 Page {
     property StackView nav
+
+    // when the nav property changes, forward it immediately to internal navBar
+    onNavChanged: {
+        if (nav && navBar) {
+            console.log("[LandingPage] onNavChanged: forwarding nav to navBar")
+            navBar.nav = nav
+        } else {
+            console.log("[LandingPage] onNavChanged: nav or navBar not available yet:", nav, navBar)
+        }
+    }
+
     background: Rectangle { color: "#FFFFFF" }
 
     function stack() {        // helper
@@ -258,19 +269,33 @@ Page {
         }
     }
 
+
     NavBar {
         id: navBar
         x: 0
         y: 811
+
+
+        Component.onCompleted: {
+            console.log("LandingPage Component.onCompleted — nav:", nav, "StackView.view:", StackView.view)
+            // If nav was passed, assign once. or else try to grab StackView.view shortly after.
+            if (nav) {
+                navBar.nav = nav
+                console.log("[LandingPage] assigned nav to NavBar (passed parameter)")
+            } else {
+                Qt.callLater(function() {
+                    if (StackView.view) {
+                        // assign the real StackView view as nav
+                        nav = StackView.view
+                        navBar.nav = nav
+                        console.log("[LandingPage] captured StackView.view and assigned to NavBar")
+                    } else {
+                        console.warn("[LandingPage] still no nav; StackView.view not available")
+                    }
+                })
+            }
+        }
     }
-
-
-
-
-
-
-
-
 
 
 }

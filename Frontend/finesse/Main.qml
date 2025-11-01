@@ -13,9 +13,14 @@ ApplicationWindow {
 
     palette.text: "black" //make text in spinboxes black
 
+
     StackView {
         id: stack
         anchors.fill: parent
-        initialItem: LandingPage { nav: stack }
+
+        Component.onCompleted: {
+            // push LandingPage and pass the concrete stack object
+            stack.push(Qt.resolvedUrl("pages/LandingPage.qml"), { nav: stack })
+        }
     }
 }
