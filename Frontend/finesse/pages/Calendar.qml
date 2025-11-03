@@ -130,7 +130,7 @@ Page {
 
             // ------------------ week tiles ------------------
             readonly property var dayAbbr: ["Mo","Tu","We","Th","Fr","Sa","Su"]
-            readonly property var daysInMonth: [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+            readonly property var daysInMonth: [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 
             // Convert to day to month
             function clampDay(d){
