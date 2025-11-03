@@ -43,11 +43,11 @@ Page {
             // force a simple "one-time on day 1, 1 person" test
             const name = nameInput.text || "Test Payment"
             const desc = descInput.text || "One-time"
-            const start = 1
-            const end   = -1            // ignored for "once"
-            const prio  = 2
-            const freq  = "once"
-            const ppl   = 1
+            const start = startDay.value
+            const end   = endDay.value            // ignored for "once"
+            const prio  = priorityValue()
+            const freq  = frequencyString()
+            const ppl   = people.value
 
             Cal.addPayment(name, desc, amt, start, end, prio, freq, ppl)
 
