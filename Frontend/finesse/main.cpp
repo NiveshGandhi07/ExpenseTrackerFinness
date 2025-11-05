@@ -1,16 +1,69 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QDate>
+
 #include "calendar_bridge.h"
+#include "dashboardbridge.h"
+#include "paymentsmanager.h"
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
     QQmlApplicationEngine engine;
 
     auto *cal = new CalendarBridge(&app);
-    engine.rootContext()->setContextProperty("Cal", cal);  // <-- rename here
+    auto *dashboard = new DashboardBridge(&app);
 
-    engine.load(QUrl(u"Main.qml"_qs)); // or qrc:/Main.qml if using resources
+    // create payments manager and expose it
+    auto *payments = new PaymentsManager(&app);
+
+    // Expose to QML
+    engine.rootContext()->setContextProperty("Cal", cal);
+    engine.rootContext()->setContextProperty("dashboard", dashboard);
+    engine.rootContext()->setContextProperty("paymentsManager", payments);
+
+    // after exposing dashboard/cal/payments...
+    QObject::connect(cal, &CalendarBridge::paymentAdded,
+                     [cal, dashboard](double amount) {
+                         // recompute total from calendar (or use payments->total if you sync them)
+                         double total = 0.0;
+                         for (int d = 1; d <= cal->dayCount(); ++d) {
+                             QVariantList list = cal->expensesForDay(d);
+                             for (const QVariant& v : list) {
+                                 QVariantMap m = v.toMap();
+                                 total += m["amount"].toDouble();
+                             }
+                         }
+                         double assumedStartingFunds = 1000.0;
+                         double remaining = assumedStartingFunds - total;
+                         QString recentDate = QDate::currentDate().toString("MMM d, yyyy");
+                         dashboard->setTotals(total, remaining);
+                         dashboard->setRecent(amount, recentDate);
+                         qDebug() << "[main] dashboard updated from CalendarBridge: total=" << total << " recent=" << amount;
+                     });
+
+    QObject::connect(cal, &CalendarBridge::paymentRemoved,
+                     [cal, dashboard](double removedAmount) {
+                         // recompute totals (same code you used for paymentAdded/dayChanged)
+                         double total = 0.0;
+                         for (int d = 1; d <= cal->dayCount(); ++d) {
+                             QVariantList list = cal->expensesForDay(d);
+                             for (const QVariant& v : list) {
+                                 QVariantMap m = v.toMap();
+                                 total += m["amount"].toDouble();
+                             }
+                         }
+                         double assumedStartingFunds = 1000.0;
+                         double remaining = assumedStartingFunds - total;
+                         QString recentDate = QDate::currentDate().toString("MMM d, yyyy");
+                         dashboard->setTotals(total, remaining);
+                         // you may want recent to become 0 or some sentinel; here we set it to 0
+                         dashboard->setRecent(0.0, recentDate);
+
+                         qDebug() << "[main] dashboard updated after removal: total=" << total << " removed=" << removedAmount;
+                     });
+
+    engine.load(QUrl(u"Main.qml"_qs));
     if (engine.rootObjects().isEmpty()) return -1;
     return app.exec();
 }

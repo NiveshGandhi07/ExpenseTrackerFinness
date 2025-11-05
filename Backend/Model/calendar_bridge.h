@@ -22,12 +22,17 @@ public:
     Q_INVOKABLE QVariantList expensesForDay(int day);
     Q_INVOKABLE bool removePaymentById(int id);
 
-    int selectedDay() const;
-    void setSelectedDay(int d);
+    Q_INVOKABLE int selectedDay() const;
+    Q_INVOKABLE void setSelectedDay(int d);
+
+    Q_INVOKABLE int dayCount() const;
 
 signals:
     void selectedDayChanged();
     void dayChanged(int day);
+    void paymentAdded(double amount); //for Dashboard
+    void paymentRemoved(double amount); //for Dashboard
+
 
 private:
     Calendar m_cal;     // 365-day calendar

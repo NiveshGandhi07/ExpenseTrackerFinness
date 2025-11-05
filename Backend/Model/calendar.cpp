@@ -128,6 +128,25 @@ bool Calendar::removeExpenseByIdGlobal(int id) {
     return removed;
 }
 
+//Helper function for dashboard to see how much to adjust total spent by
+double Calendar::removeExpenseByIdGlobalAmount(int id) {
+    double totalRemoved = 0.0;
+    // Iterate all days; get a copy of the day's expenses to inspect amounts,
+    // then call existing removeExpenseOnce to remove by id.
+    for (auto &d : calendar_days) {
+        // copy current expenses to inspect
+        std::vector<Expense> list = d.getExpenses();
+        for (const auto &ex : list) {
+            if (ex.getId() == id) {
+                totalRemoved += ex.getAmount();
+            }
+        }
+        // attempt to remove from this day (safe even if not present)
+        d.removeExpenseOnce(id);
+    }
+    return totalRemoved;
+}
+
 // for testing purposes only
 // int main(){
 

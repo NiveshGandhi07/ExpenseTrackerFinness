@@ -26,7 +26,10 @@ void CalendarBridge::addPayment(const QString& name,
               numPayees);
     m_cal.addExpense(e);
     emit dayChanged(startDay);
+
     if (endDay >= 1 && endDay <= m_cal.dayCount()) emit dayChanged(endDay);
+
+    emit paymentAdded(amount);// for Dashboard
 }
 
 QVariantList CalendarBridge::expensesForDay(int day) {
@@ -51,9 +54,18 @@ QVariantList CalendarBridge::expensesForDay(int day) {
 }
 
 bool CalendarBridge::removePaymentById(int id) {
-    bool ok = m_cal.removeExpenseByIdGlobal(id);
-    if (ok) emit dayChanged(m_selectedDay);
-    return ok;
+    double removedAmount = m_cal.removeExpenseByIdGlobalAmount(id);
+    if (removedAmount > 0.0) {
+        // notify QML
+        emit paymentRemoved(removedAmount);
+        emit dayChanged(m_selectedDay);
+        return true;
+    }
+    return false;
+}
+
+int CalendarBridge::dayCount() const {
+    return m_cal.dayCount();
 }
 
 int CalendarBridge::selectedDay() const { return m_selectedDay; }

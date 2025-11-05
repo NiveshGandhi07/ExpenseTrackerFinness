@@ -36,6 +36,7 @@ add_executable(${PROJECT_NAME}
     Backend/Model/calendar_bridge.h Backend/Model/calendar_bridge.cpp
     Frontend/finesse/pages/components/NavBar.qml
     Frontend/finesse/pages/LoginPage.qml
+    Backend/Model/dashboardbridge.h Backend/Model/dashboardbridge.cpp
 
 )
 

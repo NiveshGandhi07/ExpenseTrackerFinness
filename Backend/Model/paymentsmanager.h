@@ -4,6 +4,8 @@
 
 class PaymentsManager : public QObject {
     Q_OBJECT
+signals:
+    void paymentAdded(double amount); //for Dashboard
 public:
     explicit PaymentsManager(QObject *parent = nullptr);
 

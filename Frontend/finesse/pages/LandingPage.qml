@@ -39,11 +39,16 @@ Page {
     // if a C++/QML object named `dashboard` exists, use it; else fallbacks
     readonly property bool hasDashboard: (typeof dashboard !== "undefined" && dashboard !== null)
     readonly property string totalSpentText:
-        "$" + (hasDashboard ? dollars(dashboard.totalSpent, 2) : dollars(fallbackTotalSpent, 2))
+        "$" + Number(hasDashboard ? dashboard.totalSpent : fallbackTotalSpent).toFixed(2)
     readonly property string remainingFundsText:
-        "$" + (hasDashboard ? dollars(dashboard.remainingFunds, 0) : dollars(fallbackRemaining, 0))
+        "$" + Number(hasDashboard ? dashboard.remainingFunds : fallbackRemaining).toFixed(0)
+
     readonly property string recentText:
-        "Recent: $" + dollars(fallbackRecent, 2) // swap to a prop from payments later
+        "Recent: $" + Number(hasDashboard ? dashboard.recentAmount : fallbackRecent).toFixed(2)
+
+    readonly property string dateLabel:
+        hasDashboard && dashboard.recentDate ? dashboard.recentDate : fallbackDateLabel
+
 
     // ---- layout metrics ----
     readonly property int pagePadding: 16

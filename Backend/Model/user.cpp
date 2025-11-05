@@ -7,7 +7,7 @@ private:
     std::string name;                   // Foreign key to another table (e.g., Names)
     std::string email;                  // Must be unique
     std::string password;              // Foreign key (possibly encrypted/auth ref)
-    std::string profilePic;            // Optional 😊
+    std::string profilePic;            // Optional
     double funds;                      // For budgeting
     double monthlyIncome;               // For expense tracking
 

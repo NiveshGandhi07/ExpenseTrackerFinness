@@ -28,4 +28,6 @@ class Calendar{
 
         bool removeExpenseByIdGlobal(int id); //setter remove by id for all days
 
+        double removeExpenseByIdGlobalAmount(int id);//helper for dashbaord to see how much to adjust total spent by
+
 };
