@@ -6,6 +6,7 @@
 #include "calendar_bridge.h"
 #include "dashboardbridge.h"
 #include "paymentsmanager.h"
+#include "user.h"
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
@@ -16,6 +17,17 @@ int main(int argc, char *argv[]) {
 
     // create payments manager and expose it
     auto *payments = new PaymentsManager(&app);
+
+    auto *user = new User(&app);
+    user->setFirstName("Alice");
+    user->setLastName("Smith");
+    user->setPassword("12345");
+    user->setProfilePic("../assests/JohnDoe.png");
+    user->setMonthlyBudget(0);
+
+
+    engine.rootContext()->setContextProperty("user", user);  // <-- rename here
+
 
     // Expose to QML
     engine.rootContext()->setContextProperty("Cal", cal);

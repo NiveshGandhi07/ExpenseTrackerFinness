@@ -1,42 +1,61 @@
-#include <iostream>
-#include <string>
+#include "user.h"
 
-class User {
-private:
-    int userID;                         // Unique ID for each user
-    std::string name;                   // Foreign key to another table (e.g., Names)
-    std::string email;                  // Must be unique
-    std::string password;              // Foreign key (possibly encrypted/auth ref)
-    std::string profilePic;            // Optional
-    double funds;                      // For budgeting
-    double monthlyIncome;               // For expense tracking
+User::User(QObject *parent) : QObject(parent) {}
 
+// Getters
+int User::userID() const { return m_userID; }
+QString User::firstName() const { return m_firstName; }
+QString User::lastName() const { return m_lastName; }
+QString User::email() const { return m_email; }
+QString User::password() const { return m_password; }
+QString User::monthlyBudget() const { return m_monthlyBudget; }
+QString User::profilePic() const { return m_profilePic; }
 
-public:
+// Setters
+void User::setUserID(int id) {
+    if (m_userID != id) {
+        m_userID = id;
+        emit userIDChanged();
+    }
+}
 
-    // Constructor
-    User(int id, const std::string& name, const std::string& email,
-         const std::string& password, const std::string& profilePic = "",
-         double funds = 0.0, double monthlyIncome = 0.0)
-        : userID(id), name(name), email(email), password(password),
-          profilePic(profilePic), funds(funds), monthlyIncome(monthlyIncome) {}
+void User::setFirstName(const QString &first) {
+    if (m_firstName != first) {
+        m_firstName = first;
+        emit firstNameChanged();
+    }
+}
 
-    // Getters
-    int getUserID() const { return userID; }
-    std::string getName() const { return name; }
-    std::string getEmail() const { return email; }
-    std::string getPassword() const { return password; }
-    std::string getProfilePic() const { return profilePic; }
-    double getFunds() const { return funds; }
-    double getMonthlyIncome() const { return monthlyIncome; }
+void User::setLastName(const QString &last) {
+    if (m_lastName != last) {
+        m_lastName = last;
+        emit lastNameChanged();
+    }
+}
 
-    // Setters
-    void setName(const std::string& newName) { name = newName; }
-    void setEmail(const std::string& newEmail) { email = newEmail; }
-    void setPassword(const std::string& newPassword) { password = newPassword; }
-    void setProfilePic(const std::string& newPic) { profilePic = newPic; }
-    void setFunds(double newFunds) { funds = newFunds; }
-    void setMonthlyIncome(double income) { monthlyIncome = income; }
+void User::setEmail(const QString &mail) {
+    if (m_email != mail) {
+        m_email = mail;
+        emit emailChanged();
+    }
+}
 
+void User::setPassword(const QString &password) {
+    if (m_password != password) {
+        m_password = password;
+        emit passwordChanged();
+    }
+}
 
-};
+void User::setMonthlyBudget(const QString &monthlyBudget) {
+    if (m_monthlyBudget != monthlyBudget) {
+        m_monthlyBudget = monthlyBudget;
+        emit monthlyBudgetChanged();
+    }
+}
+
+void User::setProfilePic(const QString &image) {
+    m_profilePic = image;
+    emit profilePicChanged();
+}
+

@@ -1,0 +1,5 @@
+C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/CMakeFiles/Elec376_F25_group12.dir
+C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/CMakeFiles/edit_cache.dir
+C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/CMakeFiles/rebuild_cache.dir
+C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/CMakeFiles/Elec376_F25_group12_autogen_timestamp_deps.dir
+C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/CMakeFiles/Elec376_F25_group12_autogen.dir

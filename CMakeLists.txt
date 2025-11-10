@@ -37,6 +37,7 @@ add_executable(${PROJECT_NAME}
     Frontend/finesse/pages/components/NavBar.qml
     Frontend/finesse/pages/LoginPage.qml
     Backend/Model/dashboardbridge.h Backend/Model/dashboardbridge.cpp
+    Frontend/finesse/pages/ProfilePage.qml
 
 )
 

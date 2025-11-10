@@ -91,6 +91,10 @@ Page {
             pushPage("./../Summary.qml", { nav: nav })
         }
 
+        function goProfile(){
+            pushPage("./../ProfilePage.qml", { nav: nav })
+        }
+
     Image {
         id: home
         x: 32
@@ -164,6 +168,11 @@ Page {
         color: "#000000"
         radius: 99
 
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: goProfile()
+        }
     }
 
     Rectangle {

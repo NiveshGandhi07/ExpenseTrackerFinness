@@ -1,0 +1,78 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "Elec376_F25_group12",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "Elec376_F25_group12::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Elec376_F25_group12-Debug-2ec2229363862077d3ab.json",
+					"name" : "Elec376_F25_group12",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "Elec376_F25_group12_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Elec376_F25_group12_autogen-Debug-253afecb85cd226d6c2e.json",
+					"name" : "Elec376_F25_group12_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "Elec376_F25_group12_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Elec376_F25_group12_autogen_timestamp_deps-Debug-369ea381cc80b0cfeffc.json",
+					"name" : "Elec376_F25_group12_autogen_timestamp_deps",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug",
+		"source" : "C:/Queen's/ELEC 376/Elec376_F25_group12"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}
