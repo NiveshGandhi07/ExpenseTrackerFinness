@@ -4,7 +4,8 @@ import "components"
 
 Page {
     property StackView nav
-    id: root
+    id: payments
+    objectName: "Payments"
 
     // -------- Helper Functions --------
     function uncheckAllExcept(target, list) {
@@ -212,7 +213,7 @@ Page {
             x: 100; y: 493; width: 200; height: 54
             color: "#000"; radius: 12
             Text { anchors.centerIn: parent; color: "#fff"; text: "Add Payment"; font.pixelSize: 16; font.bold: true }
-            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.addPaymentAction() }
+            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: payments.addPaymentAction() }
         }
     }
 
@@ -223,7 +224,7 @@ Page {
             const view = nav || StackView.view
             console.log("Back clicked. view:", view, "depth:", view ? view.depth : "n/a")
             if (view && view.depth > 1) view.pop()
-            else console.warn("Back: no StackView or already at root — cannot pop")
+            else console.warn("Back: no StackView or already at payments — cannot pop")
         }
 
     }
@@ -232,6 +233,8 @@ Page {
         id: navBar
         x: 0
         y: 811
+
+        nav: payments.nav
     }
 
 

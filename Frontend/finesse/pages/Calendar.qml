@@ -5,10 +5,11 @@ import "components"
 
 Page {
     property StackView nav
-    id: root
+    id: calender
     implicitWidth: 6 * 70
     implicitHeight: 13 * 70
     background: Rectangle { color: "#FFFFFF" }
+    objectName: "Calendar"
 
     // --- Alert (fixed binding loop by setting explicit size; hidden by default) ---
     Dialog {
@@ -33,6 +34,8 @@ Page {
         id: navBar
         x: 0
         y: 811
+
+        nav: calender.nav
     }
 
     Header {

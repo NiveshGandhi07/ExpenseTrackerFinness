@@ -10,15 +10,15 @@ Page {
 
     background: Rectangle { color: "#FFFFFF" }
 
-    Rectangle {
-        id: rectangle
-        x: 352
-        y: 24
-        width: 44
-        height: 44
-        color: "#000000"
-        radius: 99
-    }
+    // Rectangle {
+    //     id: rectangle
+    //     x: 352
+    //     y: 24
+    //     width: 44
+    //     height: 44
+    //     color: "#000000"
+    //     radius: 99
+    // }
 
     Image {
         id: image
@@ -30,35 +30,35 @@ Page {
         fillMode: Image.PreserveAspectFit
     }
 
-    Rectangle {
-        id: rectangle1
-        x: 29
-        y: 35
-        width: 47
-        height: 4
-        color: "#000000"
-        radius: 20
-    }
+    // Rectangle {
+    //     id: rectangle1
+    //     x: 29
+    //     y: 35
+    //     width: 47
+    //     height: 4
+    //     color: "#000000"
+    //     radius: 20
+    // }
 
-    Rectangle {
-        id: rectangle2
-        x: 29
-        y: 45
-        width: 47
-        height: 4
-        color: "#000000"
-        radius: 20
-    }
+    // Rectangle {
+    //     id: rectangle2
+    //     x: 29
+    //     y: 45
+    //     width: 47
+    //     height: 4
+    //     color: "#000000"
+    //     radius: 20
+    // }
 
-    Rectangle {
-        id: rectangle3
-        x: 29
-        y: 55
-        width: 47
-        height: 4
-        color: "#000000"
-        radius: 20
-    }
+    // Rectangle {
+    //     id: rectangle3
+    //     x: 29
+    //     y: 55
+    //     width: 47
+    //     height: 4
+    //     color: "#000000"
+    //     radius: 20
+    // }
 
     Rectangle {
         id: rectangle4

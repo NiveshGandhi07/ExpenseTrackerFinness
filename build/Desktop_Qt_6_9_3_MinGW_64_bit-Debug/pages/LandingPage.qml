@@ -7,6 +7,7 @@ import "components"
 Page {
     id: root
     property StackView nav
+    objectName: LandingPage
 
     // when the nav property changes, forward it immediately to internal navBar
     onNavChanged: {

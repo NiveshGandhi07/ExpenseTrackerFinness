@@ -5,9 +5,10 @@ import "components"
 Page {
     property StackView nav
     background: Rectangle { color: "#FFFFFF" }
-    id: root
+    id: summary
     implicitWidth: 6 * 70
     implicitHeight: 13 * 70
+    objectName: "Summary"
 
     Header {
         id: header
@@ -152,6 +153,8 @@ Page {
         id: navBar
         x: 0
         y: 811
+
+        nav : summary.nav
     }
 
 

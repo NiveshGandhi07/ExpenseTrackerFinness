@@ -75,25 +75,75 @@ Page {
 
         // If landing page expects nav param, pass it along
 
-        function goHome() {
+        function goHome()
+        {
             pushPage("./../LandingPage.qml", { nav: nav })
         }
 
+
         function goCalendar() {
-            pushPage("./../Calendar.qml", { nav: nav })
+            if (!nav) {
+                console.warn("NavBar: no nav; cannot push Calendar")
+                return
+            }
+
+            if (nav.currentItem && nav.currentItem.objectName === "Calendar") {
+                console.log("Already on Calendar — not pushing again")
+                return
+            }
+
+            console.log("Navigating to Calendar")
+            nav.push(Qt.resolvedUrl("../Calendar.qml"), { nav: nav })
         }
+
 
         function goPayments() {
-            pushPage("./../Payments.qml", { nav: nav })
+            if (!nav) {
+                console.warn("NavBar: no nav; cannot push Payments")
+                return
+            }
+
+            if (nav.currentItem && nav.currentItem.objectName === "Payments") {
+                console.log("Already on Payments — not pushing again")
+                return
+            }
+
+            console.log("Navigating to Payments")
+            nav.push(Qt.resolvedUrl("../Payments.qml"), { nav: nav })
         }
+
 
         function goReports() {
-            pushPage("./../Summary.qml", { nav: nav })
+            if (!nav) {
+                console.warn("NavBar: no nav; cannot push Summary")
+                return
+            }
+
+            if (nav.currentItem && nav.currentItem.objectName === "Summary") {
+                console.log("Already on Summary — not pushing again")
+                return
+            }
+
+            console.log("Navigating to Summary")
+            nav.push(Qt.resolvedUrl("../Summary.qml"), { nav: nav })
         }
 
-        function goProfile(){
-            pushPage("./../ProfilePage.qml", { nav: nav })
+
+        function goProfile() {
+            if (!nav) {
+                console.warn("NavBar: no nav; cannot push Profile")
+                return
+            }
+
+            if (nav.currentItem && nav.currentItem.objectName === "ProfilePage") {
+                console.log("Already on Profile — not pushing again")
+                return
+            }
+
+            console.log("Navigating to Profile")
+            nav.push(Qt.resolvedUrl("../ProfilePage.qml"), { nav: nav })
         }
+
 
     Image {
         id: home
@@ -160,13 +210,41 @@ Page {
     }
 
     Rectangle {
-        id: rectangle
+        id: profileIcon
         x: 348
         y: 27
         width: 39
         height: 39
-        color: "#000000"
         radius: 99
+
+        // The picture
+        Image {
+            id: profilePic
+            source: user.profilePic === "../assests/JohnDoe.png" ? "../../assests/JohnDoe.png": user.profilePic
+            anchors.fill: parent
+            smooth: true
+        }
+
+        //The border that extends past the picture
+        Rectangle {
+            width: 60     // larger than 200 to extend outward
+            height: 60
+            anchors.centerIn: parent
+            radius: width / 2
+            border.color: "white"
+            border.width: 10
+            color: "transparent"
+        }
+
+        Rectangle {
+            width: 39
+            height: 39
+            anchors.centerIn: parent
+            radius: width / 2
+            border.color: "black"
+            border.width: 2
+            color: "transparent"
+        }
 
         MouseArea {
             anchors.fill: parent
