@@ -50,13 +50,13 @@ Page {
             const freq  = frequencyString()
             const ppl   = people.value
 
-            Cal.addPayment(name, desc, amt, start, end, prio, freq, ppl)
+            user.calendar.addPayment(name, desc, amt, start, end, prio, freq, ppl)
 
             // console feedback
             console.log(`[Payments] Added "${name}" $${amt.toFixed(2)} to day ${start}`)
 
             // (optional) peek what’s in day 1 now
-            const items = Cal.expensesForDay(1)
+            const items = user.calendar.expensesForDay(1)
             console.log("[Payments] Day 1 now has:", JSON.stringify(items))
 
             // reset a few fields

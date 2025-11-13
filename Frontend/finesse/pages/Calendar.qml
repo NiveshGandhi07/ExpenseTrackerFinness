@@ -92,7 +92,7 @@ Page {
                 return d - offset
             }
 
-            property int displayWeekStart: startOfWeek(Cal.selectedDay)
+            property int displayWeekStart: startOfWeek(user.calendar.selectedDay)
 
             // ---- title + week arrows (use RowLayout; no anchors on children) ----
             RowLayout {
@@ -119,13 +119,13 @@ Page {
                     ToolButton {
                         text: "◀"
                         onClicked: {
-                            Cal.selectedDay = calendarContainer.clampDay(Cal.selectedDay - 7)
+                            user.calendar.selectedDay = calendarContainer.clampDay(user.calendar.selectedDay - 7)
                         }
                     }
                     ToolButton {
                         text: "▶"
                         onClicked: {
-                            Cal.selectedDay = calendarContainer.clampDay(Cal.selectedDay + 7)
+                            user.calendar.selectedDay = calendarContainer.clampDay(user.calendar.selectedDay + 7)
                         }
                     }
                 }
@@ -178,15 +178,15 @@ Page {
                     enabled: visible
 
                     // selected -> pale red background
-                    color: Cal.selectedDay === dayNumber ? "#FFF0F0" : "#ffffff"
+                    color: user.calendar.selectedDay === dayNumber ? "#FFF0F0" : "#ffffff"
 
                     MouseArea {
                         anchors.fill: parent
                         acceptedButtons: Qt.LeftButton
                         onClicked: if (parent.enabled) {
-                                       Cal.selectedDay = parent.dayNumber
+                                       user.calendar.selectedDay = parent.dayNumber
                                        // optional: quick peek in console
-                                       const items = Cal.expensesForDay(parent.dayNumber)
+                                       const items = user.calendar.expensesForDay(parent.dayNumber)
                                        console.log(`[Calendar] Day ${parent.dayNumber} payments:`, JSON.stringify(items))
                                    }
                     }
@@ -197,7 +197,7 @@ Page {
                         property var md: calendarContainer.toMonthAndDay(parent.dayNumber)
                         text: md.monthIndex+1+'/'+md.dayOfMonth
                         font.pixelSize: 11; font.bold: true
-                        color: (Cal.selectedDay === parent.dayNumber ? "#de496e" : "#000000")
+                        color: (user.calendar.selectedDay === parent.dayNumber ? "#de496e" : "#000000")
                     }
 
                     // weekday abbr
@@ -205,7 +205,7 @@ Page {
                         x: 13; y: 36
                         text: calendarContainer.dayAbbr[(calendarContainer.startWeekOn + index) % 7]
                         font.pixelSize: 12
-                        color: (Cal.selectedDay === parent.dayNumber ? "#de496e" : "#94a3b8")
+                        color: (user.calendar.selectedDay === parent.dayNumber ? "#de496e" : "#94a3b8")
                     }
                 }
             }
@@ -241,7 +241,7 @@ Page {
                 id: daySpin
                 from: 1
                 to: calendarContainer.totalDays
-                value: Cal.selectedDay
+                value: user.calendar.selectedDay
                 stepSize: 1
 
                 textFromValue: function (v){
@@ -249,7 +249,7 @@ Page {
                 }
 
                 onValueChanged: {
-                    Cal.selectedDay = value
+                    user.calendar.selectedDay = value
                     //calendarContainer.weekStart = calendarContainer.computeWeekStart(value)
                 }
             }
@@ -261,7 +261,7 @@ Page {
             width: parent.width - 50
             height: parent.height - 120
             clip: true
-            model: Cal.expensesForDay(daySpin.value)
+            model: user.calendar.expensesForDay(daySpin.value)
 
             delegate: Rectangle {
                 width: paymentList.width
@@ -287,9 +287,9 @@ Page {
                         text: "Remove"
                         onClicked: {
                             // IMPORTANT: use modelData.id (not 'id', which is reserved)
-                            Cal.removePaymentById(modelData.id)
+                            user.calendar.removePaymentById(modelData.id)
                             // requery since model is a function result
-                            paymentList.model = Cal.expensesForDay(daySpin.value)
+                            paymentList.model = user.calendar.expensesForDay(daySpin.value)
                             console.log(`[Calendar] Removed id=${modelData.id} from Day ${daySpin.value}`)
                         }
                     }
@@ -300,10 +300,10 @@ Page {
 
         // refresh when backend says a day changed
         Connections {
-            target: Cal
+            target: user.calendar
             function onDayChanged(d) {
                 if (d === daySpin.value) {
-                    paymentList.model = Cal.expensesForDay(daySpin.value)
+                    paymentList.model = user.calendar.expensesForDay(daySpin.value)
                 }
             }
         }

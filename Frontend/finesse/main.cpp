@@ -23,6 +23,7 @@ int main(int argc, char *argv[]) {
     user->setLastName("Smith");
     user->setPassword("12345");
     user->setProfilePic("../assests/JohnDoe.png");
+    //user->setCalendar(new Calendar(user));
 
 
     engine.rootContext()->setContextProperty("user", user);  // <-- rename here

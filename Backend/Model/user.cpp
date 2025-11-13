@@ -1,21 +1,34 @@
 #include "user.h"
+#include "calendar_bridge.h"
 
-User::User(QObject *parent) : QObject(parent) {}
+User::User(QObject *parent)
+    : QObject(parent),
+    m_calendar(new CalendarBridge(this)) // Initialize CalendarBridge owned by User
+{}
 
-// Getters
+// --- Getters ---
 int User::userID() const { return m_userID; }
+QString User::userName() const { return m_userName; }
 QString User::firstName() const { return m_firstName; }
 QString User::lastName() const { return m_lastName; }
 QString User::email() const { return m_email; }
 QString User::password() const { return m_password; }
 QString User::monthlyBudget() const { return m_monthlyBudget; }
 QString User::profilePic() const { return m_profilePic; }
+CalendarBridge* User::calendar() const { return m_calendar; } // getter for calendar
 
-// Setters
+// --- Setters ---
 void User::setUserID(int id) {
     if (m_userID != id) {
         m_userID = id;
         emit userIDChanged();
+    }
+}
+
+void User::setUserName(const QString &userName) {
+    if (m_userName != userName) {
+        m_userName = userName;
+        emit userNameChanged();
     }
 }
 
@@ -55,7 +68,8 @@ void User::setMonthlyBudget(const QString &monthlyBudget) {
 }
 
 void User::setProfilePic(const QString &image) {
-    m_profilePic = image;
-    emit profilePicChanged();
+    if (m_profilePic != image) {
+        m_profilePic = image;
+        emit profilePicChanged();
+    }
 }
-

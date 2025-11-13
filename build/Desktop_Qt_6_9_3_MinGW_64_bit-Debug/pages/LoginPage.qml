@@ -26,6 +26,15 @@ Page {
             y: 410
             source: "../assests/Button.svg"
             fillMode: Image.PreserveAspectFit
+
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked:
+                {
+
+                }
+            }
         }
 
         Text {
@@ -62,7 +71,7 @@ Page {
 
         x: 51; y: 371; width: 320; height: 34
         radius: 9; border.color: "#909090"; border.width: 2; color: "#ffffff"
-        TextField { anchors.fill: parent; anchors.margins: 8; hoverEnabled: false; placeholderTextColor: "#3f000000"; id: usernameInput; color: "#000000"; placeholderText: "Username" }
+        TextField { anchors.fill: parent; anchors.margins: 8; hoverEnabled: false; placeholderTextColor: "#3f000000"; id: usernameInput; color: "#000000";}
     }
 
     Rectangle {
@@ -81,7 +90,6 @@ Page {
             anchors.fill: parent
             anchors.margins: 8
             placeholderTextColor: "#3f000000"
-            placeholderText: "Password"
             hoverEnabled: false
         }
     }
