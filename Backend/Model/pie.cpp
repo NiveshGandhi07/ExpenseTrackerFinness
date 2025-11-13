@@ -24,6 +24,7 @@ void PieChartBridge::updateFromCalendar(CalendarBridge* calBridge) {
 
 void PieChartBridge::recomputeSlices() {
     if (!m_calBridge) {
+        qDebug() << "[PieChartBridge] No calendar bridge, clearing slices";
         m_slices.clear();
         emit slicesChanged();
         return;
@@ -33,8 +34,11 @@ void PieChartBridge::recomputeSlices() {
     std::vector<Expense> allExpenses;
     std::unordered_set<int> seenIds;
     
+    int dayCount = m_calBridge->dayCount();
+    qDebug() << "[PieChartBridge] Processing" << dayCount << "days";
+    
     // Collect unique expenses from all days
-    for (int day = 1; day <= m_calBridge->dayCount(); ++day) {
+    for (int day = 1; day <= dayCount; ++day) {
         auto dayExpenses = m_calBridge->expensesForDay(day);
         for (const auto& v : dayExpenses) {
             QVariantMap m = v.toMap();
@@ -57,8 +61,15 @@ void PieChartBridge::recomputeSlices() {
         }
     }
     
+    qDebug() << "[PieChartBridge] Found" << allExpenses.size() << "unique expenses";
+    
     // Use report.cpp function to build pie chart data
     auto slices = buildPieChartData(m_totalFunds, allExpenses);
+    
+    qDebug() << "[PieChartBridge] Generated" << slices.size() << "slices";
+    for (const auto& slice : slices) {
+        qDebug() << "  -" << QString::fromStdString(slice.label) << ":" << slice.value;
+    }
     
     // Convert to QVariantList for QML
     m_slices.clear();
@@ -70,5 +81,6 @@ void PieChartBridge::recomputeSlices() {
     }
     
     emit slicesChanged();
+    qDebug() << "[PieChartBridge] Emitted slicesChanged signal";
 }
 

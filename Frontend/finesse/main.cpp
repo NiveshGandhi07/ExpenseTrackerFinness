@@ -39,17 +39,17 @@ int main(int argc, char *argv[]) {
     auto *pieBridge = new PieChartBridge(&app);
     pieBridge->setTotalFunds(1000.0); // or get from user
     engine.rootContext()->setContextProperty("pieBridge", pieBridge);
-    // Initial update to populate pie chart
-    pieBridge->updateFromCalendar(cal);
+    // Initial update to populate pie chart - use user->calendar() since that's where payments are added
+    pieBridge->updateFromCalendar(user->calendar());
 
-    // Connect calendar changes to pie chart updates
-    QObject::connect(cal, &CalendarBridge::paymentAdded,
-                    [pieBridge, cal](double) {
-                        pieBridge->updateFromCalendar(cal);
+    // Connect calendar changes to pie chart updates - use user->calendar() since that's where payments are added
+    QObject::connect(user->calendar(), &CalendarBridge::paymentAdded,
+                    [pieBridge, user](double) {
+                        pieBridge->updateFromCalendar(user->calendar());
                     });
-    QObject::connect(cal, &CalendarBridge::paymentRemoved,
-                    [pieBridge, cal](double) {
-                        pieBridge->updateFromCalendar(cal);
+    QObject::connect(user->calendar(), &CalendarBridge::paymentRemoved,
+                    [pieBridge, user](double) {
+                        pieBridge->updateFromCalendar(user->calendar());
                     });
 
     // after exposing dashboard/cal/payments...

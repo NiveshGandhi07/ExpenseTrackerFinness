@@ -10,6 +10,13 @@ Page {
     implicitHeight: 13 * 70
     objectName: "Summary"
 
+    Component.onCompleted: {
+        console.log("Summary page loaded, pieBridge available:", typeof pieBridge !== "undefined")
+        if (typeof pieBridge !== "undefined") {
+            console.log("pieBridge.slices:", pieBridge.slices)
+        }
+    }
+
     // -------- Helper Functions to Extract Values from pieBridge --------
     
     // Format a number as currency string (e.g., 32.5 -> "$32.50")
@@ -96,24 +103,49 @@ Page {
               requestPaint()  // Force initial paint
             }
             
-            property var pieData: pieBridge ? pieBridge.slices : []
+            property var pieData: pieBridge ? (pieBridge.slices || []) : []
             property real centerX: width / 2
             property real centerY: height / 2
             property real radius: Math.min(width, height) / 2 - 5
             
-            onPieDataChanged: requestPaint()
+            Connections {
+                target: typeof pieBridge !== "undefined" ? pieBridge : null
+                enabled: typeof pieBridge !== "undefined"
+                function onSlicesChanged() {
+                    console.log("SlicesChanged signal received, new slices:", pieBridge.slices)
+                    pieChartCanvas.pieData = pieBridge.slices || []
+                    pieChartCanvas.requestPaint()
+                }
+                function onTotalFundsChanged() {
+                    pieChartCanvas.requestPaint()
+                }
+            }
+            
+            onPieDataChanged: {
+                console.log("Pie data property changed, slices count:", pieData ? pieData.length : 0)
+                requestPaint()
+            }
             
             onPaint: {
                 var ctx = getContext("2d")
                 ctx.clearRect(0, 0, width, height)
                 
-                if (!pieData || pieData.length === 0) return
+                console.log("Painting pie chart, pieData:", pieData, "length:", pieData ? pieData.length : 0)
                 
-                // Calculate total
-                var total = 0
-                for (var i = 0; i < pieData.length; i++) {
-                    total += pieData[i].value
+                if (!pieData || pieData.length === 0) {
+                    console.log("No pie data to render")
+                    return
                 }
+                
+                // Calculate total and log all slices
+                var total = 0
+                console.log("All pie chart slices:")
+                for (var i = 0; i < pieData.length; i++) {
+                    var slice = pieData[i]
+                    console.log("  Slice", i, "- Label:", slice.label, "Value:", slice.value)
+                    total += slice.value
+                }
+                console.log("Total:", total)
                 
                 if (total === 0) return
                 
@@ -125,16 +157,34 @@ Page {
                         return "#0024da"  // Blue for Essential payments
                     } else if (label === "1") {
                         return "#da0000"  // Red for Non-Essential payments
+                    } else if (label === "2") {
+                        return "#808080"  // Gray for medium priority
                     } else {
                         return "#808080"  // Gray for other priorities
                     }
                 }
                 
-                var startAngle = -Math.PI / 2 // Start at top
+                // Separate slices: priority slices first, then "Funds Left" last
+                var prioritySlices = []
+                var fundsLeftSlice = null
                 
                 for (var i = 0; i < pieData.length; i++) {
                     var slice = pieData[i]
+                    if (slice.label === "Funds Left") {
+                        fundsLeftSlice = slice
+                    } else if (slice.value > 0) {
+                        prioritySlices.push(slice)
+                    }
+                }
+                
+                var startAngle = -Math.PI / 2 // Start at top
+                
+                // Draw priority slices first
+                for (var i = 0; i < prioritySlices.length; i++) {
+                    var slice = prioritySlices[i]
                     var sliceAngle = (slice.value / total) * 2 * Math.PI
+                    
+                    console.log("Drawing priority slice:", slice.label, "angle:", sliceAngle, "start:", startAngle)
                     
                     ctx.beginPath()
                     ctx.moveTo(centerX, centerY)
@@ -145,6 +195,20 @@ Page {
                     ctx.fill()
                     
                     startAngle += sliceAngle
+                }
+                
+                // Draw "Funds Left" last (so it doesn't cover priority slices)
+                if (fundsLeftSlice && fundsLeftSlice.value > 0) {
+                    var sliceAngle = (fundsLeftSlice.value / total) * 2 * Math.PI
+                    console.log("Drawing Funds Left slice, angle:", sliceAngle, "start:", startAngle)
+                    
+                    ctx.beginPath()
+                    ctx.moveTo(centerX, centerY)
+                    ctx.arc(centerX, centerY, radius, startAngle, startAngle + sliceAngle)
+                    ctx.closePath()
+                    
+                    ctx.fillStyle = "#000000"
+                    ctx.fill()
                 }
             }
         }
