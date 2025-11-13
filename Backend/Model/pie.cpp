@@ -1,0 +1,74 @@
+#include "pie.h"
+#include "calendar_bridge.h"
+#include "calendar.h"
+#include "report.h"
+#include "Expense.h"
+#include <QVariantMap>
+#include <QDebug>
+#include <unordered_set>
+
+PieChartBridge::PieChartBridge(QObject* parent) : QObject(parent) {}
+
+void PieChartBridge::setTotalFunds(double funds) {
+    if (m_totalFunds != funds) {
+        m_totalFunds = funds;
+        emit totalFundsChanged();
+        recomputeSlices();
+    }
+}
+
+void PieChartBridge::updateFromCalendar(CalendarBridge* calBridge) {
+    m_calBridge = calBridge;
+    recomputeSlices();
+}
+
+void PieChartBridge::recomputeSlices() {
+    if (!m_calBridge) {
+        m_slices.clear();
+        emit slicesChanged();
+        return;
+    }
+    
+    // Get all unique expenses from calendar
+    std::vector<Expense> allExpenses;
+    std::unordered_set<int> seenIds;
+    
+    // Collect unique expenses from all days
+    for (int day = 1; day <= m_calBridge->dayCount(); ++day) {
+        auto dayExpenses = m_calBridge->expensesForDay(day);
+        for (const auto& v : dayExpenses) {
+            QVariantMap m = v.toMap();
+            int id = m["id"].toInt();
+            if (seenIds.find(id) == seenIds.end()) {
+                seenIds.insert(id);
+                // Convert QVariantMap to Expense
+                Expense ex(
+                    m["name"].toString().toStdString(),
+                    m["description"].toString().toStdString(),
+                    m["amount"].toDouble(),
+                    m["startDay"].toInt(),
+                    m["endDay"].toInt(),
+                    m["priority"].toInt(),
+                    m["frequency"].toString().toStdString(),
+                    1  // numPayees - not stored in QVariantMap, defaulting to 1
+                );
+                allExpenses.push_back(ex);
+            }
+        }
+    }
+    
+    // Use report.cpp function to build pie chart data
+    auto slices = buildPieChartData(m_totalFunds, allExpenses);
+    
+    // Convert to QVariantList for QML
+    m_slices.clear();
+    for (const auto& slice : slices) {
+        QVariantMap map;
+        map["label"] = QString::fromStdString(slice.label);
+        map["value"] = slice.value;
+        m_slices.append(map);
+    }
+    
+    emit slicesChanged();
+}
+

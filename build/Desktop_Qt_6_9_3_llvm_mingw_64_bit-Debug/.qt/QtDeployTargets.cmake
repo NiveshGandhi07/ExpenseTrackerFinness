@@ -1,0 +1,3 @@
+set(__QT_DEPLOY_TARGET_Elec376_F25_group12_FILE C:/Users/nivic/Downloads/376R/Elec376_F25_group12/build/Desktop_Qt_6_9_3_llvm_mingw_64_bit-Debug/Elec376_F25_group12.exe)
+set(__QT_DEPLOY_TARGET_Elec376_F25_group12_TYPE EXECUTABLE)
+set(__QT_DEPLOY_TARGET_Elec376_F25_group12_RUNTIME_DLLS C:/Qt/6.9.3/llvm-mingw_64/bin/Qt6Quick.dll;C:/Qt/6.9.3/llvm-mingw_64/bin/Qt6QmlMeta.dll;C:/Qt/6.9.3/llvm-mingw_64/bin/Qt6QmlWorkerScript.dll;C:/Qt/6.9.3/llvm-mingw_64/bin/Qt6QmlModels.dll;C:/Qt/6.9.3/llvm-mingw_64/bin/Qt6Qml.dll;C:/Qt/6.9.3/llvm-mingw_64/bin/Qt6OpenGL.dll;C:/Qt/6.9.3/llvm-mingw_64/bin/Qt6Gui.dll;C:/Qt/6.9.3/llvm-mingw_64/bin/Qt6Network.dll;C:/Qt/6.9.3/llvm-mingw_64/bin/Qt6Core.dll)

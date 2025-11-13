@@ -7,6 +7,7 @@
 #include "dashboardbridge.h"
 #include "paymentsmanager.h"
 #include "user.h"
+#include "pie.h"
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
@@ -33,6 +34,23 @@ int main(int argc, char *argv[]) {
     engine.rootContext()->setContextProperty("Cal", cal);
     engine.rootContext()->setContextProperty("dashboard", dashboard);
     engine.rootContext()->setContextProperty("paymentsManager", payments);
+
+    // In main():
+    auto *pieBridge = new PieChartBridge(&app);
+    pieBridge->setTotalFunds(1000.0); // or get from user
+    engine.rootContext()->setContextProperty("pieBridge", pieBridge);
+    // Initial update to populate pie chart
+    pieBridge->updateFromCalendar(cal);
+
+    // Connect calendar changes to pie chart updates
+    QObject::connect(cal, &CalendarBridge::paymentAdded,
+                    [pieBridge, cal](double) {
+                        pieBridge->updateFromCalendar(cal);
+                    });
+    QObject::connect(cal, &CalendarBridge::paymentRemoved,
+                    [pieBridge, cal](double) {
+                        pieBridge->updateFromCalendar(cal);
+                    });
 
     // after exposing dashboard/cal/payments...
     QObject::connect(cal, &CalendarBridge::paymentAdded,

@@ -1,0 +1,26 @@
+# ninja log v6
+2713	7272	7847715627465183	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/calendar_bridge.cpp.obj	697f415c35016390
+50	103	7847715600828859	C:/Users/nivic/Downloads/376R/Elec376_F25_group12/build/Desktop_Qt_6_9_3_llvm_mingw_64_bit-Debug/CMakeFiles/cmake.verify_globs	137fe928f8fc01d7
+107	2649	7847715624355752	C:/Users/nivic/Downloads/376R/Elec376_F25_group12/build/Desktop_Qt_6_9_3_llvm_mingw_64_bit-Debug/Elec376_F25_group12_autogen/timestamp	a42418f18fd30d88
+2682	4392	7847715627154474	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/Expense.cpp.obj	984d949be9f18fbf
+107	2649	7847715624355752	Elec376_F25_group12_autogen/timestamp	a42418f18fd30d88
+2694	5099	7847715627279887	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/calendar.cpp.obj	9292ec3deae88330
+107	2649	7847715624355752	Elec376_F25_group12_autogen/mocs_compilation.cpp	a42418f18fd30d88
+2706	4954	7847715627395170	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/day.cpp.obj	dfea6d270023f21e
+107	2649	7847715624355752	C:/Users/nivic/Downloads/376R/Elec376_F25_group12/build/Desktop_Qt_6_9_3_llvm_mingw_64_bit-Debug/Elec376_F25_group12_autogen/mocs_compilation.cpp	a42418f18fd30d88
+2719	6321	7847715627522763	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/dashboardbridge.cpp.obj	6e0ede43cf0b04ee
+2701	6814	7847715627339889	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/user.cpp.obj	bc9c9b50e1626428
+7882	8115	7847715679154819	Elec376_F25_group12.exe	c2b21c3867e77735
+2688	6821	7847715627219772	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/paymentsmanager.cpp.obj	108622ae9837a931
+2669	7667	7847715627021416	CMakeFiles/Elec376_F25_group12.dir/Elec376_F25_group12_autogen/mocs_compilation.cpp.obj	a50afd34434c43ab
+2676	7882	7847715627091406	CMakeFiles/Elec376_F25_group12.dir/Frontend/finesse/main.cpp.obj	2a364b5c8c397c95
+36	69	7847716727977518	C:/Users/nivic/Downloads/376R/Elec376_F25_group12/build/Desktop_Qt_6_9_3_llvm_mingw_64_bit-Debug/CMakeFiles/cmake.verify_globs	137fe928f8fc01d7
+89	1992	7847716745757851	Elec376_F25_group12_autogen/timestamp	a42418f18fd30d88
+89	1992	7847716745757851	Elec376_F25_group12_autogen/mocs_compilation.cpp	a42418f18fd30d88
+89	1992	7847716745757851	C:/Users/nivic/Downloads/376R/Elec376_F25_group12/build/Desktop_Qt_6_9_3_llvm_mingw_64_bit-Debug/Elec376_F25_group12_autogen/timestamp	a42418f18fd30d88
+89	1992	7847716745757851	C:/Users/nivic/Downloads/376R/Elec376_F25_group12/build/Desktop_Qt_6_9_3_llvm_mingw_64_bit-Debug/Elec376_F25_group12_autogen/mocs_compilation.cpp	a42418f18fd30d88
+2005	3682	7847716747666049	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/report.cpp.obj	a4ec5bd4fde50d59
+2011	4977	7847716747726038	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/pie.cpp.obj	ab2d9312d9c7152e
+1994	5070	7847716747552264	CMakeFiles/Elec376_F25_group12.dir/Elec376_F25_group12_autogen/mocs_compilation.cpp.obj	a50afd34434c43ab
+1999	5397	7847716747606083	CMakeFiles/Elec376_F25_group12.dir/Frontend/finesse/main.cpp.obj	2a364b5c8c397c95
+5397	5617	7847716781585506	Elec376_F25_group12.exe	c9787d499f62bef0

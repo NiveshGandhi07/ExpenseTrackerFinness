@@ -20,6 +20,7 @@ set(SOURCES
     Backend/Model/calendar.cpp
     Backend/Model/user.cpp
     Backend/Model/day.cpp
+    Backend/Model/report.cpp
 )
 
 set(HEADERS
@@ -28,6 +29,7 @@ set(HEADERS
     Backend/Model/day.h
     Backend/Model/calendar.h
     Backend/Model/user.h
+    Backend/Model/report.h
 )
 
 add_executable(${PROJECT_NAME}
@@ -37,6 +39,7 @@ add_executable(${PROJECT_NAME}
     Frontend/finesse/pages/components/NavBar.qml
     Frontend/finesse/pages/LoginPage.qml
     Backend/Model/dashboardbridge.h Backend/Model/dashboardbridge.cpp
+    Backend/Model/pie.h Backend/Model/pie.cpp
     Frontend/finesse/pages/ProfilePage.qml
 
 )

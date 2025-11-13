@@ -10,6 +10,52 @@ Page {
     implicitHeight: 13 * 70
     objectName: "Summary"
 
+    // -------- Helper Functions to Extract Values from pieBridge --------
+    
+    // Format a number as currency string (e.g., 32.5 -> "$32.50")
+    function formatCurrency(amount) {
+        if (typeof amount === 'undefined' || amount === null || isNaN(amount)) {
+            return "$0.00"
+        }
+        return "$" + amount.toFixed(2)
+    }
+    
+    // Get Essential Payments total (Priority 3 = High/Essential)
+    function getEssentialPayments() {
+        if (!pieBridge || !pieBridge.slices) return 0.0
+        
+        var total = 0.0
+        for (var i = 0; i < pieBridge.slices.length; i++) {
+            var slice = pieBridge.slices[i]
+            // Priority 3 corresponds to Essential payments
+            if (slice.label === "3") {
+                total += slice.value
+            }
+        }
+        return total
+    }
+    
+    // Get Non-Essential Payments total (Priority 1 = Low/Non-Essential)
+    function getNonEssentialPayments() {
+        if (!pieBridge || !pieBridge.slices) return 0.0
+        
+        var total = 0.0
+        for (var i = 0; i < pieBridge.slices.length; i++) {
+            var slice = pieBridge.slices[i]
+            // Priority 1 corresponds to Non-Essential payments
+            if (slice.label === "1") {
+                total += slice.value
+            }
+        }
+        return total
+    }
+    
+    // Get Monthly Budget from pieBridge
+    function getMonthlyBudget() {
+        if (!pieBridge) return 0.0
+        return pieBridge.totalFunds || 0.0
+    }
+
     Header {
         id: header
         x: 0
@@ -38,14 +84,69 @@ Page {
             radius: 99
         }
 
-        Rectangle {
-            id: pieChartContainer1
+        Canvas {
+            id: pieChartCanvas
             x: 103
             y: 89
             width: 148
             height: 148
-            color: "#ffffff"
-            radius: 99
+            z:1
+
+            Component.onCompleted: {
+              requestPaint()  // Force initial paint
+            }
+            
+            property var pieData: pieBridge ? pieBridge.slices : []
+            property real centerX: width / 2
+            property real centerY: height / 2
+            property real radius: Math.min(width, height) / 2 - 5
+            
+            onPieDataChanged: requestPaint()
+            
+            onPaint: {
+                var ctx = getContext("2d")
+                ctx.clearRect(0, 0, width, height)
+                
+                if (!pieData || pieData.length === 0) return
+                
+                // Calculate total
+                var total = 0
+                for (var i = 0; i < pieData.length; i++) {
+                    total += pieData[i].value
+                }
+                
+                if (total === 0) return
+                
+                // Function to get color based on slice label
+                function getSliceColor(label) {
+                    if (label === "Funds Left") {
+                        return "#000000"  // Black for total budget
+                    } else if (label === "3") {
+                        return "#0024da"  // Blue for Essential payments
+                    } else if (label === "1") {
+                        return "#da0000"  // Red for Non-Essential payments
+                    } else {
+                        return "#808080"  // Gray for other priorities
+                    }
+                }
+                
+                var startAngle = -Math.PI / 2 // Start at top
+                
+                for (var i = 0; i < pieData.length; i++) {
+                    var slice = pieData[i]
+                    var sliceAngle = (slice.value / total) * 2 * Math.PI
+                    
+                    ctx.beginPath()
+                    ctx.moveTo(centerX, centerY)
+                    ctx.arc(centerX, centerY, radius, startAngle, startAngle + sliceAngle)
+                    ctx.closePath()
+                    
+                    ctx.fillStyle = getSliceColor(slice.label)
+                    ctx.fill()
+                    
+                    startAngle += sliceAngle
+                }
+            }
         }
 
         Text {
@@ -97,7 +198,17 @@ Page {
             id: essentialValue
             x: 122
             y: 380
-            text: qsTr("$32.00")
+            // Property binding: automatically updates when pieBridge.slices changes
+            text: {
+                if (!pieBridge || !pieBridge.slices) return "$0.00"
+                var total = 0.0
+                for (var i = 0; i < pieBridge.slices.length; i++) {
+                    if (pieBridge.slices[i].label === "3") {
+                        total += pieBridge.slices[i].value
+                    }
+                }
+                return formatCurrency(total)
+            }
             font.pixelSize: 32
             font.bold: true
         }
@@ -114,7 +225,17 @@ Page {
             id: nonessentialValue
             x: 119
             y: 465
-            text: qsTr("$32.00")
+            // Property binding: automatically updates when pieBridge.slices changes
+            text: {
+                if (!pieBridge || !pieBridge.slices) return "$0.00"
+                var total = 0.0
+                for (var i = 0; i < pieBridge.slices.length; i++) {
+                    if (pieBridge.slices[i].label === "1") {
+                        total += pieBridge.slices[i].value
+                    }
+                }
+                return formatCurrency(total)
+            }
             font.pixelSize: 32
             font.bold: true
         }
@@ -128,6 +249,16 @@ Page {
             font.bold: true
         }
 
+        Rectangle {
+            id: rectangle3
+            x: 94
+            y: 522
+            width: 13
+            height: 14
+            color: "#000000"
+            radius: 99
+        }
+
         Text {
             id: monthlyBudgetTitle
             x: 133
@@ -137,10 +268,11 @@ Page {
         }
 
         Text {
-            id: nonessentialValue1
+            id: monthlyBudgetValue
             x: 120
             y: 543
-            text: qsTr("$32.00")
+            // Property binding: automatically updates when pieBridge.totalFunds changes
+            text: formatCurrency(pieBridge ? (pieBridge.totalFunds || 0.0) : 0.0)
             font.pixelSize: 32
             font.bold: true
         }
