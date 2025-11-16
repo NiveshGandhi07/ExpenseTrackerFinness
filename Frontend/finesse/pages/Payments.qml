@@ -33,10 +33,7 @@ Page {
         if (dailyChkBox.checked)   return "daily"
         if (weeklyChkBox.checked)  return "weekly"
         if (monthlyChkBox.checked) return "monthly"
-        if (yearlyChkBox.checked) {
-            console.warn("Yearly not supported in C++ yet; using monthly fallback")
-            return "monthly"
-        }
+        // fallback
         return "once"
     }
 
@@ -203,80 +200,92 @@ Page {
         }
         Text { x: 87; y: 297; text: "Monthly"; font.pixelSize: 14 }
 
-        CheckBox {
-            id: yearlyChkBox
-            x: 26; y: 336; tristate: false; checkState: Qt.Unchecked
-            onClicked: if (checked) uncheckAllExcept(yearlyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox,yearlyChkBox])
-        }
-        Text { x: 87; y: 341; text: "Yearly"; font.pixelSize: 14 }
-
         // --- Start/End/People ---
         // --- Start/End/People ---
         // --- Start/End (Month + Day) + People ---
-        Row {
+        Column {
             id: startEndDayContainer
-            x: 8; y: 382; width: 400; height: 34; spacing: 8
+            x: 8
+            y: 382
+            spacing: 8
 
-            // ---- Start date ----
-            Label { color: "#000"; text: "Start" }
+            // ---- Start row ----
+            Row {
+                spacing: 8
 
-            ComboBox {
-                id: startMonthCombo
-                width: 80
-                model: [ "Jan","Feb","Mar","Apr","May","Jun",
-                         "Jul","Aug","Sep","Oct","Nov","Dec" ]
-                currentIndex: 0  // Jan by default
+                Label {
+                    color: "#000"
+                    text: "Start"
+                }
 
-                onCurrentIndexChanged: {
-                    startDaySpin.to = daysInMonth[currentIndex]
-                    if (startDaySpin.value > startDaySpin.to)
-                        startDaySpin.value = startDaySpin.to
+                ComboBox {
+                    id: startMonthCombo
+                    width: 80
+                    model: [ "Jan","Feb","Mar","Apr","May","Jun",
+                             "Jul","Aug","Sep","Oct","Nov","Dec" ]
+                    currentIndex: 0  // Jan by default
+
+                    onCurrentIndexChanged: {
+                        startDaySpin.to = daysInMonth[currentIndex]
+                        if (startDaySpin.value > startDaySpin.to)
+                            startDaySpin.value = startDaySpin.to
+                    }
+                }
+
+                SpinBox {
+                    id: startDaySpin
+                    width: 100
+                    from: 1
+                    to: daysInMonth[startMonthCombo.currentIndex]
+                    value: 1
                 }
             }
 
-            SpinBox {
-                id: startDaySpin
-                from: 1
-                to: daysInMonth[startMonthCombo.currentIndex]
-                value: 1
-            }
+            // ---- End row ----
+            Row {
+                spacing: 8
 
-            // ---- End date ----
-            Label { color: "#000"; text: "End" }
-
-            CheckBox {
-                id: noEndCheck
-                text: "None"
-                checked: true
-            }
-
-            ComboBox {
-                id: endMonthCombo
-                width: 80
-                enabled: !noEndCheck.checked
-                model: startMonthCombo.model
-                currentIndex: startMonthCombo.currentIndex
-
-                onCurrentIndexChanged: {
-                    endDaySpin.to = daysInMonth[currentIndex]
-                    if (endDaySpin.value > endDaySpin.to)
-                        endDaySpin.value = endDaySpin.to
+                Label {
+                    color: "#000"
+                    text: "End"
                 }
-            }
 
-            SpinBox {
-                id: endDaySpin
-                enabled: !noEndCheck.checked
-                from: 1
-                to: daysInMonth[endMonthCombo.currentIndex]
-                value: startDaySpin.value
+                CheckBox {
+                    id: noEndCheck
+                    text: "None"
+                    checked: true
+                }
+
+                ComboBox {
+                    id: endMonthCombo
+                    width: 80
+                    enabled: !noEndCheck.checked
+                    model: startMonthCombo.model
+                    currentIndex: startMonthCombo.currentIndex
+
+                    onCurrentIndexChanged: {
+                        endDaySpin.to = daysInMonth[currentIndex]
+                        if (endDaySpin.value > endDaySpin.to)
+                            endDaySpin.value = endDaySpin.to
+                    }
+                }
+
+                SpinBox {
+                    id: endDaySpin
+                    width: 100
+                    enabled: !noEndCheck.checked
+                    from: 1
+                    to: daysInMonth[endMonthCombo.currentIndex]
+                    value: startDaySpin.value
+                }
             }
         }
+
 
 
         Row {
             id: numbOfPeopleContainer
-            x: 8; y: 422; width: 287; height: 34; spacing: 12
+            x: 8; y: startEndDayContainer.y + startEndDayContainer.height + 8; width: 287; height: 34; spacing: 12
             Label { color: "#000"; text: "Number of People" }
             SpinBox { id: people; from: 1; to: 10; value: 1 ;font.bold: false }
         }
