@@ -56,7 +56,17 @@ Page {
     function addPaymentAction() {
         // Validate that Essential or Non-Essential is selected
         if (!essentialChkBox.checked && !nonEssentialChkBox.checked) {
-            console.warn("[Payments] Please select either Essential or Non-Essential")
+            // console.warn("[Payments] Please select either Essential or Non-Essential")
+            console.warn("[Payments] Please fill out all fields")
+            return
+        }
+        else if (!highPrioChkBox.checked && !mediumPrioChkBox.checked && !lowPrioChkBox.checked){
+            console.warn("[Payments] Please fill out all fields")
+            return
+        }
+
+        else if (!onetimeChkBox.checked && !dailyChkBox.checked && !weeklyChkBox.checked && !monthlyChkBox.checked){
+            console.warn("[Payments] Please fill out all fields")
             return
         }
         
@@ -175,28 +185,28 @@ Page {
         CheckBox {
             id: onetimeChkBox
             x: 26; y: 160; tristate: false; checkState: Qt.Unchecked
-            onClicked: if (checked) uncheckAllExcept(onetimeChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox,yearlyChkBox])
+            onClicked: if (checked) uncheckAllExcept(onetimeChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox])
         }
         Text { x: 87; y: 160; text: "One-time"; font.pixelSize: 14 }
 
         CheckBox {
             id: dailyChkBox
             x: 26; y: 200; tristate: false; checkState: Qt.Unchecked
-            onClicked: if (checked) uncheckAllExcept(dailyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox,yearlyChkBox])
+            onClicked: if (checked) uncheckAllExcept(dailyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox])
         }
         Text { x: 87; y: 205; text: "Daily"; font.pixelSize: 14 }
 
         CheckBox {
             id: weeklyChkBox
             x: 26; y: 245; tristate: false; checkState: Qt.Unchecked
-            onClicked: if (checked) uncheckAllExcept(weeklyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox,yearlyChkBox])
+            onClicked: if (checked) uncheckAllExcept(weeklyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox])
         }
         Text { x: 87; y: 250; text: "Weekly"; font.pixelSize: 14 }
 
         CheckBox {
             id: monthlyChkBox
             x: 26; y: 292; tristate: false; checkState: Qt.Unchecked
-            onClicked: if (checked) uncheckAllExcept(monthlyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox,yearlyChkBox])
+            onClicked: if (checked) uncheckAllExcept(monthlyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox])
         }
         Text { x: 87; y: 297; text: "Monthly"; font.pixelSize: 14 }
 
