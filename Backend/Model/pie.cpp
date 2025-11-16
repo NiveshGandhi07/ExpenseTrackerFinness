@@ -6,6 +6,7 @@
 #include <QVariantMap>
 #include <QDebug>
 #include <unordered_set>
+#include <QDate>
 
 PieChartBridge::PieChartBridge(QObject* parent) : QObject(parent) {}
 
@@ -34,17 +35,33 @@ void PieChartBridge::recomputeSlices() {
     std::vector<Expense> allExpenses;
     std::unordered_set<int> seenIds;
     
-    int dayCount = m_calBridge->dayCount();
-    qDebug() << "[PieChartBridge] Processing" << dayCount << "days";
-    
+    //int dayCount = m_calBridge->dayCount();
+    //qDebug() << "[PieChartBridge] Processing" << dayCount << "days";
+
+    QMap <QString, QPair<int, int>> dateMap;
+    dateMap["Jan"] = qMakePair(1,31);
+    dateMap["Feb"] = qMakePair(32,59);
+    dateMap["Mar"] = qMakePair(60,90);
+    dateMap["Apr"] = qMakePair(91, 120);
+    dateMap["May"] = qMakePair(121, 151);
+    dateMap["Jun"] = qMakePair(152, 181);
+    dateMap["Jul"] = qMakePair(182, 212);
+    dateMap["Aug"] = qMakePair(213,243);
+    dateMap["Sep"] = qMakePair(244,273);
+    dateMap["Oct"] = qMakePair(274,304);
+    dateMap["Nov"] = qMakePair(305,334);
+    dateMap["Dec"] = qMakePair(335,365);
+
+    QString monthKey = QDate::currentDate().toString("MMM");
+
+    qDebug() << "Month key is " << monthKey;
+
     // Collect unique expenses from all days
-    for (int day = 1; day <= dayCount; ++day) {
-        auto dayExpenses = m_calBridge->expensesForDay(day);
+    for (int d = dateMap[monthKey].first; d <= dateMap[monthKey].second; ++d) {
+        auto dayExpenses = m_calBridge->expensesForDay(d);
         for (const auto& v : dayExpenses) {
             QVariantMap m = v.toMap();
             int id = m["id"].toInt();
-            if (seenIds.find(id) == seenIds.end()) {
-                seenIds.insert(id);
                 // Convert QVariantMap to Expense
                 Expense ex(
                     m["name"].toString().toStdString(),
@@ -59,7 +76,7 @@ void PieChartBridge::recomputeSlices() {
                 allExpenses.push_back(ex);
             }
         }
-    }
+
     
     qDebug() << "[PieChartBridge] Found" << allExpenses.size() << "unique expenses";
     

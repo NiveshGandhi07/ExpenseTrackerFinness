@@ -308,7 +308,7 @@ Page {
             id: remainingValue
             x: 119
             y: 145
-            text: qsTr("$26.00")
+            text: qsTr("$0.00")
             font.pixelSize: 32
             font.bold: true
         }

@@ -52,13 +52,18 @@ void Calendar::addExpense(const Expense& expense){
         } 
         std::cout << "Weekly expense added" << std::endl;
     }
-    // Approximation for right now
     else if (frequency == "monthly"){
-        for (int i = expense.getStartDate()-1; i<duration; i+=30){
+        int index = 0;
+        std::vector<int> daysInMonth{31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+        int i = expense.getStartDate()-1;
+        while (index<12){
             calendar_days[i].addExpenseOnce(expense);
-        }  
-        std::cout << "Monthly expense added" << std::endl; 
+            i+=daysInMonth[index];
+            index++;
+        }
+        std::cout << "Monthly expense added" << std::endl;
     }
+
 
 }
 
@@ -79,13 +84,14 @@ void Calendar::removeExpense(const Expense& expense){
         } 
         std::cout << "Weekly expense removed" << std::endl;
     }
-    // Approximation for right now
     else if (frequency == "monthly"){
         for (int i = expense.getStartDate()-1; i<calendar_days.size(); i+=30){
             calendar_days[i].removeExpenseOnce(expense.getId());
-        }   
+        }
         std::cout << "Monthly expense removed" << std::endl;
     }
+
+
 }
 
 void Calendar::printContents(){

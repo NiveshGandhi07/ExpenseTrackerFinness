@@ -555,6 +555,7 @@ Page {
                 font.bold: true
                 anchors.horizontalCenter: parent.horizontalCenter
             }
+
         }
 
         NavBar {
