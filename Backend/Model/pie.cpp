@@ -18,6 +18,17 @@ void PieChartBridge::setTotalFunds(double funds) {
     }
 }
 
+void PieChartBridge::setMonthIndex(int idx)
+{
+    if (idx < 0 || idx > 11) return;           // 0=Jan, 11=Dec
+    if (m_monthIndex == idx) return;
+
+    m_monthIndex = idx;
+    emit monthIndexChanged();
+    // recompute the pie chart given the new index
+    recomputeSlices();
+}
+
 void PieChartBridge::updateFromCalendar(CalendarBridge* calBridge) {
     m_calBridge = calBridge;
     recomputeSlices();
@@ -52,9 +63,21 @@ void PieChartBridge::recomputeSlices() {
     dateMap["Nov"] = qMakePair(305,334);
     dateMap["Dec"] = qMakePair(335,365);
 
-    QString monthKey = QDate::currentDate().toString("MMM");
+    //QString monthKey = QDate::currentDate().toString("MMM");
 
-    qDebug() << "Month key is " << monthKey;
+    int idx = m_monthIndex;
+    // in case of invalid input, set to default
+    if (idx < 0 || idx > 11){
+        idx = QDate::currentDate().month() -1;
+    }
+
+    static const char* monthKeys[12] = {
+        "Jan","Feb","Mar","Apr","May","Jun",
+        "Jul","Aug","Sep","Oct","Nov","Dec"
+    };
+
+    QString monthKey = monthKeys[idx];
+
 
     // Collect unique expenses from all days
     for (int d = dateMap[monthKey].first; d <= dateMap[monthKey].second; ++d) {

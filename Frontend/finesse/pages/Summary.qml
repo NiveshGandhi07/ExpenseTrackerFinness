@@ -69,10 +69,31 @@ Page {
         y: 0
     }
 
+    ComboBox {
+        id: monthCombo
+        x: 20
+        y: header.height + 10
+        width: 120
+
+        model: [ "Jan","Feb","Mar","Apr","May","Jun",
+                 "Jul","Aug","Sep","Oct","Nov","Dec" ]
+
+        // Bind to the C++ property if available; default to current index 0
+        currentIndex: pieBridge ? (pieBridge.monthIndex >= 0 ? pieBridge.monthIndex : 0) : 0
+
+        onCurrentIndexChanged: {
+            if (pieBridge) {
+                pieBridge.monthIndex = currentIndex
+                // slicesChanged will fire from C++, and the Canvas + labels will update
+            }
+        }
+    }
+
+
     Rectangle {
         id: rectangle
         x: 20
-        y: 110
+        y: monthCombo.y + 40
         width: 380
         height: 658
         color: "#ffffff"

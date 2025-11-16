@@ -61,7 +61,10 @@ int main(int argc, char *argv[]) {
     auto *pieBridge = new PieChartBridge(&app);
     pieBridge->setTotalFunds(user->monthlyBudget().toDouble()); // or get from user
     engine.rootContext()->setContextProperty("pieBridge", pieBridge);
-    // Initial update to populate pie chart - use user->calendar() since that's where payments are added
+
+    int currentMonthIndex = QDate::currentDate().month() -1;
+    pieBridge->setMonthIndex(currentMonthIndex);
+    // Initialize update to populate pie chart - use user->calendar() since that's where payments are added
     pieBridge->updateFromCalendar(cal);
 
 
