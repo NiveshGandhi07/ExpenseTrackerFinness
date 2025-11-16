@@ -11,7 +11,8 @@ void CalendarBridge::addPayment(const QString& name,
                                 int endDay,
                                 int priority,
                                 const QString& frequency,
-                                int numPayees)
+                                int numPayees,
+                                bool isEssential)
 {
     if (startDay < 1) startDay = 1;
     if (startDay > m_cal.dayCount()) startDay = m_cal.dayCount();
@@ -23,7 +24,8 @@ void CalendarBridge::addPayment(const QString& name,
               endDay,
               priority,
               frequency.toStdString(),
-              numPayees);
+              numPayees,
+              isEssential);
     m_cal.addExpense(e);
     emit dayChanged(startDay);
 
@@ -48,6 +50,7 @@ QVariantList CalendarBridge::expensesForDay(int day) {
         m["frequency"]   = QString::fromStdString(ex.getFrequency());
         m["startDay"]    = ex.getStartDate();
         m["endDay"]      = ex.getEndDate();
+        m["isEssential"] = ex.getIsEssential();
         out.push_back(m);
     }
     return out;

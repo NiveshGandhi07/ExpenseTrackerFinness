@@ -10,7 +10,7 @@
 
 int Expense::nextId = 1;
 
-Expense::Expense(string const& name, string const& description, double amount, int startDate, int endDate, int priority, string const& frequency, const int& numPayees)
+Expense::Expense(string const& name, string const& description, double amount, int startDate, int endDate, int priority, string const& frequency, const int& numPayees, bool isEssential)
 {
     this->id=nextId++;
     this->name=name;
@@ -22,6 +22,7 @@ Expense::Expense(string const& name, string const& description, double amount, i
     this->priority=priority;
     // adding frequency to the attribute list
     this->frequency=frequency;
+    this->isEssential=isEssential;
 }
 
 int Expense::getId() const
@@ -61,5 +62,10 @@ int Expense::getPriority() const
 string Expense::getFrequency() const
 {
     return frequency;
+}
+
+bool Expense::getIsEssential() const
+{
+    return isEssential;
 }
 

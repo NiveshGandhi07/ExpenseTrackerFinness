@@ -54,6 +54,7 @@ template <> constexpr inline auto CalendarBridge::qt_create_metaobjectdata<qt_me
         "priority",
         "frequency",
         "numPayees",
+        "isEssential",
         "expensesForDay",
         "QVariantList",
         "removePaymentById",
@@ -80,7 +81,13 @@ template <> constexpr inline auto CalendarBridge::qt_create_metaobjectdata<qt_me
             { QMetaType::Double, 6 },
         }}),
         // Method 'addPayment'
-        QtMocHelpers::MethodData<void(const QString &, const QString &, double, int, int, int, const QString &, int)>(8, 2, QMC::AccessPublic, QMetaType::Void, {{
+        QtMocHelpers::MethodData<void(const QString &, const QString &, double, int, int, int, const QString &, int, bool)>(8, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 9 }, { QMetaType::QString, 10 }, { QMetaType::Double, 6 }, { QMetaType::Int, 11 },
+            { QMetaType::Int, 12 }, { QMetaType::Int, 13 }, { QMetaType::QString, 14 }, { QMetaType::Int, 15 },
+            { QMetaType::Bool, 16 },
+        }}),
+        // Method 'addPayment'
+        QtMocHelpers::MethodData<void(const QString &, const QString &, double, int, int, int, const QString &, int)>(8, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void, {{
             { QMetaType::QString, 9 }, { QMetaType::QString, 10 }, { QMetaType::Double, 6 }, { QMetaType::Int, 11 },
             { QMetaType::Int, 12 }, { QMetaType::Int, 13 }, { QMetaType::QString, 14 }, { QMetaType::Int, 15 },
         }}),
@@ -90,25 +97,25 @@ template <> constexpr inline auto CalendarBridge::qt_create_metaobjectdata<qt_me
             { QMetaType::Int, 12 }, { QMetaType::Int, 13 }, { QMetaType::QString, 14 },
         }}),
         // Method 'expensesForDay'
-        QtMocHelpers::MethodData<QVariantList(int)>(16, 2, QMC::AccessPublic, 0x80000000 | 17, {{
+        QtMocHelpers::MethodData<QVariantList(int)>(17, 2, QMC::AccessPublic, 0x80000000 | 18, {{
             { QMetaType::Int, 4 },
         }}),
         // Method 'removePaymentById'
-        QtMocHelpers::MethodData<bool(int)>(18, 2, QMC::AccessPublic, QMetaType::Bool, {{
-            { QMetaType::Int, 19 },
+        QtMocHelpers::MethodData<bool(int)>(19, 2, QMC::AccessPublic, QMetaType::Bool, {{
+            { QMetaType::Int, 20 },
         }}),
         // Method 'selectedDay'
-        QtMocHelpers::MethodData<int() const>(20, 2, QMC::AccessPublic, QMetaType::Int),
+        QtMocHelpers::MethodData<int() const>(21, 2, QMC::AccessPublic, QMetaType::Int),
         // Method 'setSelectedDay'
-        QtMocHelpers::MethodData<void(int)>(21, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 22 },
+        QtMocHelpers::MethodData<void(int)>(22, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 23 },
         }}),
         // Method 'dayCount'
-        QtMocHelpers::MethodData<int() const>(23, 2, QMC::AccessPublic, QMetaType::Int),
+        QtMocHelpers::MethodData<int() const>(24, 2, QMC::AccessPublic, QMetaType::Int),
     };
     QtMocHelpers::UintData qt_properties {
         // property 'selectedDay'
-        QtMocHelpers::PropertyData<int>(20, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 0),
+        QtMocHelpers::PropertyData<int>(21, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 0),
     };
     QtMocHelpers::UintData qt_enums {
     };
@@ -134,16 +141,17 @@ void CalendarBridge::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _
         case 1: _t->dayChanged((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
         case 2: _t->paymentAdded((*reinterpret_cast< std::add_pointer_t<double>>(_a[1]))); break;
         case 3: _t->paymentRemoved((*reinterpret_cast< std::add_pointer_t<double>>(_a[1]))); break;
-        case 4: _t->addPayment((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<double>>(_a[3])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[4])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[5])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[6])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[7])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[8]))); break;
-        case 5: _t->addPayment((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<double>>(_a[3])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[4])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[5])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[6])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[7]))); break;
-        case 6: { QVariantList _r = _t->expensesForDay((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])));
+        case 4: _t->addPayment((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<double>>(_a[3])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[4])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[5])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[6])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[7])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[8])),(*reinterpret_cast< std::add_pointer_t<bool>>(_a[9]))); break;
+        case 5: _t->addPayment((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<double>>(_a[3])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[4])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[5])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[6])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[7])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[8]))); break;
+        case 6: _t->addPayment((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<double>>(_a[3])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[4])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[5])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[6])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[7]))); break;
+        case 7: { QVariantList _r = _t->expensesForDay((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])));
             if (_a[0]) *reinterpret_cast< QVariantList*>(_a[0]) = std::move(_r); }  break;
-        case 7: { bool _r = _t->removePaymentById((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])));
+        case 8: { bool _r = _t->removePaymentById((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])));
             if (_a[0]) *reinterpret_cast< bool*>(_a[0]) = std::move(_r); }  break;
-        case 8: { int _r = _t->selectedDay();
+        case 9: { int _r = _t->selectedDay();
             if (_a[0]) *reinterpret_cast< int*>(_a[0]) = std::move(_r); }  break;
-        case 9: _t->setSelectedDay((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
-        case 10: { int _r = _t->dayCount();
+        case 10: _t->setSelectedDay((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 11: { int _r = _t->dayCount();
             if (_a[0]) *reinterpret_cast< int*>(_a[0]) = std::move(_r); }  break;
         default: ;
         }
@@ -193,14 +201,14 @@ int CalendarBridge::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 11)
+        if (_id < 12)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 11;
+        _id -= 12;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 11)
+        if (_id < 12)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 11;
+        _id -= 12;
     }
     if (_c == QMetaObject::ReadProperty || _c == QMetaObject::WriteProperty
             || _c == QMetaObject::ResetProperty || _c == QMetaObject::BindableProperty

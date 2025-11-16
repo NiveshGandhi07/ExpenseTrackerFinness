@@ -18,18 +18,19 @@ double computeTotalSpent(const std::vector<Expense>& expenses) {
     return std::max(0.0, total);
 }
 
-// Aggregate spend by priority label
-std::unordered_map<std::string, double> computeSpentByPriority(const std::vector<Expense>& expenses) {
-    std::unordered_map<std::string, double> spentByPriority;
+// Aggregate spend by Essential/Non-Essential
+std::unordered_map<std::string, double> computeSpentByEssential(const std::vector<Expense>& expenses) {
+    std::unordered_map<std::string, double> spentByEssential;
     for (const auto& expense : expenses) {
         if (expense.getAmount() > 0.0) {
-            spentByPriority[std::to_string(expense.getPriority())] += expense.getAmount();
+            std::string category = expense.getIsEssential() ? "Essential" : "Non-Essential";
+            spentByEssential[category] += expense.getAmount();
         }
     }
-    return spentByPriority;
+    return spentByEssential;
 }
 
-// Build pie chart slices: funds left + each priority bucket
+// Build pie chart slices: funds left + Essential + Non-Essential
 std::vector<ReportSlice> buildPieChartData(double totalFunds, const std::vector<Expense>& expenses) {
     const double totalSpent = computeTotalSpent(expenses);
     const double fundsLeft = std::max(0.0, totalFunds - totalSpent);
@@ -37,14 +38,19 @@ std::vector<ReportSlice> buildPieChartData(double totalFunds, const std::vector<
     std::vector<ReportSlice> slices;
     slices.push_back({"Funds Left", fundsLeft});
 
-    auto byPriority = computeSpentByPriority(expenses);
-    // Sort priorities alphabetically for consistent output
-    std::vector<std::pair<std::string, double>> pairs(byPriority.begin(), byPriority.end());
-    std::sort(pairs.begin(), pairs.end());
+    auto byEssential = computeSpentByEssential(expenses);
+    // Always include Essential and Non-Essential, even if amount is 0
+    double essentialAmount = byEssential.count("Essential") > 0 ? byEssential["Essential"] : 0.0;
+    double nonEssentialAmount = byEssential.count("Non-Essential") > 0 ? byEssential["Non-Essential"] : 0.0;
     
-    for (const auto& [priority, amount] : pairs) {
-        slices.push_back({priority, amount});
+    // Add Essential first, then Non-Essential
+    if (essentialAmount > 0.0) {
+        slices.push_back({"Essential", essentialAmount});
     }
+    if (nonEssentialAmount > 0.0) {
+        slices.push_back({"Non-Essential", nonEssentialAmount});
+    }
+    
     return slices;
 }
 

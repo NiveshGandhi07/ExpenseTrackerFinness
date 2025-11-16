@@ -63,6 +63,8 @@ void PieChartBridge::recomputeSlices() {
             QVariantMap m = v.toMap();
             int id = m["id"].toInt();
                 // Convert QVariantMap to Expense
+                // Default isEssential to false if not present (for backwards compatibility)
+                bool isEssential = m.contains("isEssential") ? m["isEssential"].toBool() : false;
                 Expense ex(
                     m["name"].toString().toStdString(),
                     m["description"].toString().toStdString(),
@@ -71,7 +73,8 @@ void PieChartBridge::recomputeSlices() {
                     m["endDay"].toInt(),
                     m["priority"].toInt(),
                     m["frequency"].toString().toStdString(),
-                    1  // numPayees - not stored in QVariantMap, defaulting to 1
+                    1,  // numPayees - not stored in QVariantMap, defaulting to 1
+                    isEssential
                 );
                 allExpenses.push_back(ex);
             }

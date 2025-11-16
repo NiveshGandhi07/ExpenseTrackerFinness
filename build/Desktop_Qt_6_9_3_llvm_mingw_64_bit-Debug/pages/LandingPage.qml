@@ -4,6 +4,7 @@ import QtQuick.Controls 2.15
 import QtQuick.Controls.Basic 2.15
 import "components"
 
+
 Page {
     id: root
     property StackView nav
@@ -29,7 +30,7 @@ Page {
     property real fallbackTotalSpent: 45.90
     property int  fallbackRemaining: 405
     property real fallbackRecent: 4.99
-    property string fallbackDateLabel: "Sept. 17, 2025"
+    property string fallbackDateLabel: "Jan 1st, 2025"
 
     function dollars(x, digits) {
         if (x === undefined || x === null) return "0"
@@ -183,7 +184,7 @@ Page {
                         anchors.horizontalCenter: parent.horizontalCenter
                     }
                     Text {
-                        text: fallbackDateLabel // swap to real date later
+                        text: dateLabel
                         font.pixelSize: 30; font.bold: true
                         color: "#000000"
                         horizontalAlignment: Text.AlignHCenter
@@ -292,7 +293,7 @@ Page {
                         MouseArea {
                             anchors.fill: parent; cursorShape: Qt.PointingHandCursor
                             onClicked: {
-                                if (root.nav) root.nav.push(Qt.resolvedUrl("Report.qml"), { nav: root.nav })
+                                if (root.nav) root.nav.push(Qt.resolvedUrl("Summary.qml"), { nav: root.nav })
                             }
                         }
                     }
@@ -327,4 +328,11 @@ Page {
             }
         }
     }
+    Component.onCompleted: {
+        console.log("LandingPage: recentAmount =", dashboard.recentAmount,
+                    " recentDate =", dashboard.recentDate)
+    }
+
 }
+
+

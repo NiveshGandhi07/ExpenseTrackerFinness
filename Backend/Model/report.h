@@ -32,14 +32,14 @@ struct ReportSlice {
 double computeTotalSpent(const std::vector<Expense>& expenses);
 
 /**
- * @brief Group expenses by priority level and calculate totals
+ * @brief Group expenses by Essential/Non-Essential and calculate totals
  * @param expenses Vector of Expense objects to analyze
- * @return Unordered map with priority as key and total amount as value
+ * @return Unordered map with "Essential" or "Non-Essential" as key and total amount as value
  */
-std::unordered_map<std::string, double> computeSpentByPriority(const std::vector<Expense>& expenses);
+std::unordered_map<std::string, double> computeSpentByEssential(const std::vector<Expense>& expenses);
 
 /**
- * @brief Generate pie chart data showing funds remaining and spending by priority
+ * @brief Generate pie chart data showing funds remaining and spending by Essential/Non-Essential
  * @param totalFunds Total available funds for the period
  * @param expenses Vector of Expense objects to analyze
  * @return Vector of ReportSlice objects ready for pie chart visualization

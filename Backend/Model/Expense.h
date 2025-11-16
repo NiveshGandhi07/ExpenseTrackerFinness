@@ -21,9 +21,10 @@ private:
     int priority;
     string frequency;
     int numPayees;
+    bool isEssential;
 
 public:
-    Expense(const string& name, const string& description, double amount, int startDate, int endDate, int priority, const string& frequency, const int& numPayees);
+    Expense(const string& name, const string& description, double amount, int startDate, int endDate, int priority, const string& frequency, const int& numPayees, bool isEssential);
 
     int getId() const;
     string getName() const;
@@ -34,6 +35,7 @@ public:
     int getPriority() const;
     string getFrequency() const;
     int getNumPayees() const;
+    bool getIsEssential() const;
 };
 
 

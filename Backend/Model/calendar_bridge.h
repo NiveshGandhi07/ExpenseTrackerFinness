@@ -17,7 +17,8 @@ public:
                                 int endDay,
                                 int priority,
                                 const QString& frequency,
-                                int numPayees = 1);
+                                int numPayees = 1,
+                                bool isEssential = false);
 
     Q_INVOKABLE QVariantList expensesForDay(int day);
     Q_INVOKABLE bool removePaymentById(int id);

@@ -27,30 +27,30 @@ Page {
         return "$" + amount.toFixed(2)
     }
     
-    // Get Essential Payments total (Priority 3 = High/Essential)
+    // Get Essential Payments total
     function getEssentialPayments() {
         if (!pieBridge || !pieBridge.slices) return 0.0
         
         var total = 0.0
         for (var i = 0; i < pieBridge.slices.length; i++) {
             var slice = pieBridge.slices[i]
-            // Priority 3 corresponds to Essential payments
-            if (slice.label === "3") {
+            // Look for "Essential" label
+            if (slice.label === "Essential") {
                 total += slice.value
             }
         }
         return total
     }
     
-    // Get Non-Essential Payments total (Priority 1 = Low/Non-Essential)
+    // Get Non-Essential Payments total
     function getNonEssentialPayments() {
         if (!pieBridge || !pieBridge.slices) return 0.0
         
         var total = 0.0
         for (var i = 0; i < pieBridge.slices.length; i++) {
             var slice = pieBridge.slices[i]
-            // Priority 1 corresponds to Non-Essential payments
-            if (slice.label === "1") {
+            // Look for "Non-Essential" label
+            if (slice.label === "Non-Essential") {
                 total += slice.value
             }
         }
@@ -153,19 +153,17 @@ Page {
                 function getSliceColor(label) {
                     if (label === "Funds Left") {
                         return "#000000"  // Black for total budget
-                    } else if (label === "3") {
+                    } else if (label === "Essential") {
                         return "#0024da"  // Blue for Essential payments
-                    } else if (label === "1") {
+                    } else if (label === "Non-Essential") {
                         return "#da0000"  // Red for Non-Essential payments
-                    } else if (label === "2") {
-                        return "#808080"  // Gray for medium priority
                     } else {
-                        return "#808080"  // Gray for other priorities
+                        return "#808080"  // Gray for other labels
                     }
                 }
                 
-                // Separate slices: priority slices first, then "Funds Left" last
-                var prioritySlices = []
+                // Separate slices: Essential/Non-Essential slices first, then "Funds Left" last
+                var expenseSlices = []
                 var fundsLeftSlice = null
                 
                 for (var i = 0; i < pieData.length; i++) {
@@ -173,18 +171,18 @@ Page {
                     if (slice.label === "Funds Left") {
                         fundsLeftSlice = slice
                     } else if (slice.value > 0) {
-                        prioritySlices.push(slice)
+                        expenseSlices.push(slice)
                     }
                 }
                 
                 var startAngle = -Math.PI / 2 // Start at top
                 
-                // Draw priority slices first
-                for (var i = 0; i < prioritySlices.length; i++) {
-                    var slice = prioritySlices[i]
+                // Draw expense slices first (Essential and Non-Essential)
+                for (var i = 0; i < expenseSlices.length; i++) {
+                    var slice = expenseSlices[i]
                     var sliceAngle = (slice.value / total) * 2 * Math.PI
                     
-                    console.log("Drawing priority slice:", slice.label, "angle:", sliceAngle, "start:", startAngle)
+                    console.log("Drawing expense slice:", slice.label, "angle:", sliceAngle, "start:", startAngle)
                     
                     ctx.beginPath()
                     ctx.moveTo(centerX, centerY)
@@ -197,7 +195,7 @@ Page {
                     startAngle += sliceAngle
                 }
                 
-                // Draw "Funds Left" last (so it doesn't cover priority slices)
+                // Draw "Funds Left" last (so it doesn't cover expense slices)
                 if (fundsLeftSlice && fundsLeftSlice.value > 0) {
                     var sliceAngle = (fundsLeftSlice.value / total) * 2 * Math.PI
                     console.log("Drawing Funds Left slice, angle:", sliceAngle, "start:", startAngle)
@@ -267,7 +265,7 @@ Page {
                 if (!pieBridge || !pieBridge.slices) return "$0.00"
                 var total = 0.0
                 for (var i = 0; i < pieBridge.slices.length; i++) {
-                    if (pieBridge.slices[i].label === "3") {
+                    if (pieBridge.slices[i].label === "Essential") {
                         total += pieBridge.slices[i].value
                     }
                 }
@@ -294,7 +292,7 @@ Page {
                 if (!pieBridge || !pieBridge.slices) return "$0.00"
                 var total = 0.0
                 for (var i = 0; i < pieBridge.slices.length; i++) {
-                    if (pieBridge.slices[i].label === "1") {
+                    if (pieBridge.slices[i].label === "Non-Essential") {
                         total += pieBridge.slices[i].value
                     }
                 }
@@ -308,7 +306,7 @@ Page {
             id: remainingValue
             x: 119
             y: 145
-            text: qsTr("$26.00")
+            text: qsTr("$0.00")
             font.pixelSize: 32
             font.bold: true
         }

@@ -235,25 +235,58 @@ Page {
             id: dayRow
             x: 25
             y: 52
-            spacing: 12
-            Label { text: "Day" }
-            SpinBox {
-                id: daySpin
-                from: 1
-                to: calendarContainer.totalDays
-                value: user.calendar.selectedDay
-                stepSize: 1
+            spacing: 8
 
-                textFromValue: function (v){
-                    return calendarContainer.formatMD(v)
+            Label { text: "Day" }
+
+            // Month dropdown: uses calendarContainer.toMonthAndDay() & daysInMonth
+            ComboBox {
+                id: dayMonthCombo
+                width: 80
+                model: [ "Jan","Feb","Mar","Apr","May","Jun",
+                         "Jul","Aug","Sep","Oct","Nov","Dec" ]
+
+                // Bind to current selectedDay
+                currentIndex: calendarContainer.toMonthAndDay(
+                                  user.calendar.selectedDay
+                              ).monthIndex
+
+                onCurrentIndexChanged: {
+                    // Update the max day for this month
+                    dayOfMonthSpin.to = calendarContainer.daysInMonth[currentIndex]
+                    if (dayOfMonthSpin.value > dayOfMonthSpin.to)
+                        dayOfMonthSpin.value = dayOfMonthSpin.to
+
+                    // Compute new day-of-year and push into C++
+                    var newDoy = calendarContainer.dayOfYearFromMD(
+                                     currentIndex + 1,
+                                     dayOfMonthSpin.value
+                                 )
+                    if (user.calendar.selectedDay !== newDoy)
+                        user.calendar.selectedDay = newDoy
                 }
+            }
+
+            // Day-of-month spinbox (1..28/29/30/31)
+            SpinBox {
+                id: dayOfMonthSpin
+                from: 1
+                to: calendarContainer.daysInMonth[dayMonthCombo.currentIndex]
+                value: calendarContainer.toMonthAndDay(
+                            user.calendar.selectedDay
+                        ).dayOfMonth
 
                 onValueChanged: {
-                    user.calendar.selectedDay = value
-                    //calendarContainer.weekStart = calendarContainer.computeWeekStart(value)
+                    var newDoy = calendarContainer.dayOfYearFromMD(
+                                     dayMonthCombo.currentIndex + 1,
+                                     value
+                                 )
+                    if (user.calendar.selectedDay !== newDoy)
+                        user.calendar.selectedDay = newDoy
                 }
             }
         }
+
 
         ListView {
             id: paymentList
@@ -261,7 +294,7 @@ Page {
             width: parent.width - 50
             height: parent.height - 120
             clip: true
-            model: user.calendar.expensesForDay(daySpin.value)
+            model: user.calendar.expensesForDay(user.calendar.selectedDay)
 
             delegate: Rectangle {
                 width: paymentList.width
@@ -289,8 +322,10 @@ Page {
                             // IMPORTANT: use modelData.id (not 'id', which is reserved)
                             user.calendar.removePaymentById(modelData.id)
                             // requery since model is a function result
-                            paymentList.model = user.calendar.expensesForDay(daySpin.value)
-                            console.log(`[Calendar] Removed id=${modelData.id} from Day ${daySpin.value}`)
+                            paymentList.model = user.calendar.expensesForDay(user.calendar.selectedDay)
+                            console.log("[Calendar] Removed id=" + modelData.id + " from Day " + user.calendar.selectedDay
+                            )
+
                         }
                     }
                 }
@@ -302,23 +337,9 @@ Page {
         Connections {
             target: user.calendar
             function onDayChanged(d) {
-                if (d === daySpin.value) {
-                    paymentList.model = user.calendar.expensesForDay(daySpin.value)
-                }
+                paymentList.model = user.calendar.expensesForDay(d)
             }
         }
-
-        // ---- bottom Back button (StackView pop) ----
-        Button {
-            text: "Back"
-            onClicked: {
-                const view = nav || StackView.view   // prefer explicit nav, fallback to attached prop
-                console.log("Back clicked. view:", view, "depth:", view ? view.depth : "n/a")
-                if (view && view.depth > 1) view.pop()
-                else console.warn("Back: no StackView or already at root — cannot pop")
-            }
-        }
-
 
     }
 

@@ -41,18 +41,28 @@ Page {
     }
 
     function priorityValue() {
-        // Priority from explicit High/Medium/Low first:
+        // Priority from explicit High/Medium/Low:
         if (highPrioChkBox.checked)   return 3
         if (mediumPrioChkBox.checked) return 2
         if (lowPrioChkBox.checked)    return 1
-        // Otherwise derive from Essential / Non-Essential:
-        if (essentialChkBox.checked)    return 3
-        if (nonEssentialChkBox.checked) return 1
+        // Default to medium if none selected
         return 2
+    }
+    
+    function isEssentialValue() {
+        // Return true if Essential is checked, false if Non-Essential is checked
+        // Default to false if neither is checked (shouldn't happen with validation)
+        return essentialChkBox.checked
     }
 
     // Add Payment -> calls C++ CalendarBridge
     function addPaymentAction() {
+        // Validate that Essential or Non-Essential is selected
+        if (!essentialChkBox.checked && !nonEssentialChkBox.checked) {
+            console.warn("[Payments] Please select either Essential or Non-Essential")
+            return
+        }
+        
         if (amountInput.acceptableInput && amountInput.text.length > 0) {
             const amt  = Number(amountInput.text)
 
@@ -75,8 +85,9 @@ Page {
             const prio  = priorityValue()
             const freq  = frequencyString()
             const ppl   = people.value
+            const isEssential = isEssentialValue()
 
-            user.calendar.addPayment(name, desc, amt, start, end, prio, freq, ppl)
+            user.calendar.addPayment(name, desc, amt, start, end, prio, freq, ppl, isEssential)
 
             // ✅ QML-safe logging (no template literals)
             console.log(
