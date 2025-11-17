@@ -33,10 +33,7 @@ Page {
         if (dailyChkBox.checked)   return "daily"
         if (weeklyChkBox.checked)  return "weekly"
         if (monthlyChkBox.checked) return "monthly"
-        if (yearlyChkBox.checked) {
-            console.warn("Yearly not supported in C++ yet; using monthly fallback")
-            return "monthly"
-        }
+        // fallback
         return "once"
     }
 
@@ -59,7 +56,17 @@ Page {
     function addPaymentAction() {
         // Validate that Essential or Non-Essential is selected
         if (!essentialChkBox.checked && !nonEssentialChkBox.checked) {
-            console.warn("[Payments] Please select either Essential or Non-Essential")
+            // console.warn("[Payments] Please select either Essential or Non-Essential")
+            console.warn("[Payments] Please fill out all fields")
+            return
+        }
+        else if (!highPrioChkBox.checked && !mediumPrioChkBox.checked && !lowPrioChkBox.checked){
+            console.warn("[Payments] Please fill out all fields")
+            return
+        }
+
+        else if (!onetimeChkBox.checked && !dailyChkBox.checked && !weeklyChkBox.checked && !monthlyChkBox.checked){
+            console.warn("[Payments] Please fill out all fields")
             return
         }
         
@@ -178,105 +185,117 @@ Page {
         CheckBox {
             id: onetimeChkBox
             x: 26; y: 160; tristate: false; checkState: Qt.Unchecked
-            onClicked: if (checked) uncheckAllExcept(onetimeChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox,yearlyChkBox])
+            onClicked: if (checked) uncheckAllExcept(onetimeChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox])
         }
         Text { x: 87; y: 160; text: "One-time"; font.pixelSize: 14 }
 
         CheckBox {
             id: dailyChkBox
             x: 26; y: 200; tristate: false; checkState: Qt.Unchecked
-            onClicked: if (checked) uncheckAllExcept(dailyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox,yearlyChkBox])
+            onClicked: if (checked) uncheckAllExcept(dailyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox])
         }
         Text { x: 87; y: 205; text: "Daily"; font.pixelSize: 14 }
 
         CheckBox {
             id: weeklyChkBox
             x: 26; y: 245; tristate: false; checkState: Qt.Unchecked
-            onClicked: if (checked) uncheckAllExcept(weeklyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox,yearlyChkBox])
+            onClicked: if (checked) uncheckAllExcept(weeklyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox])
         }
         Text { x: 87; y: 250; text: "Weekly"; font.pixelSize: 14 }
 
         CheckBox {
             id: monthlyChkBox
             x: 26; y: 292; tristate: false; checkState: Qt.Unchecked
-            onClicked: if (checked) uncheckAllExcept(monthlyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox,yearlyChkBox])
+            onClicked: if (checked) uncheckAllExcept(monthlyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox])
         }
         Text { x: 87; y: 297; text: "Monthly"; font.pixelSize: 14 }
-
-        CheckBox {
-            id: yearlyChkBox
-            x: 26; y: 336; tristate: false; checkState: Qt.Unchecked
-            onClicked: if (checked) uncheckAllExcept(yearlyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox,yearlyChkBox])
-        }
-        Text { x: 87; y: 341; text: "Yearly"; font.pixelSize: 14 }
 
         // --- Start/End/People ---
         // --- Start/End/People ---
         // --- Start/End (Month + Day) + People ---
-        Row {
+        Column {
             id: startEndDayContainer
-            x: 8; y: 382; width: 400; height: 34; spacing: 8
+            x: 8
+            y: 382
+            spacing: 8
 
-            // ---- Start date ----
-            Label { color: "#000"; text: "Start" }
+            // ---- Start row ----
+            Row {
+                spacing: 8
 
-            ComboBox {
-                id: startMonthCombo
-                width: 80
-                model: [ "Jan","Feb","Mar","Apr","May","Jun",
-                         "Jul","Aug","Sep","Oct","Nov","Dec" ]
-                currentIndex: 0  // Jan by default
+                Label {
+                    color: "#000"
+                    text: "Start"
+                }
 
-                onCurrentIndexChanged: {
-                    startDaySpin.to = daysInMonth[currentIndex]
-                    if (startDaySpin.value > startDaySpin.to)
-                        startDaySpin.value = startDaySpin.to
+                ComboBox {
+                    id: startMonthCombo
+                    width: 80
+                    model: [ "Jan","Feb","Mar","Apr","May","Jun",
+                             "Jul","Aug","Sep","Oct","Nov","Dec" ]
+                    currentIndex: 0  // Jan by default
+
+                    onCurrentIndexChanged: {
+                        startDaySpin.to = daysInMonth[currentIndex]
+                        if (startDaySpin.value > startDaySpin.to)
+                            startDaySpin.value = startDaySpin.to
+                    }
+                }
+
+                SpinBox {
+                    id: startDaySpin
+                    width: 100
+                    from: 1
+                    to: daysInMonth[startMonthCombo.currentIndex]
+                    value: 1
                 }
             }
 
-            SpinBox {
-                id: startDaySpin
-                from: 1
-                to: daysInMonth[startMonthCombo.currentIndex]
-                value: 1
-            }
+            // ---- End row ----
+            Row {
+                spacing: 8
 
-            // ---- End date ----
-            Label { color: "#000"; text: "End" }
-
-            CheckBox {
-                id: noEndCheck
-                text: "None"
-                checked: true
-            }
-
-            ComboBox {
-                id: endMonthCombo
-                width: 80
-                enabled: !noEndCheck.checked
-                model: startMonthCombo.model
-                currentIndex: startMonthCombo.currentIndex
-
-                onCurrentIndexChanged: {
-                    endDaySpin.to = daysInMonth[currentIndex]
-                    if (endDaySpin.value > endDaySpin.to)
-                        endDaySpin.value = endDaySpin.to
+                Label {
+                    color: "#000"
+                    text: "End"
                 }
-            }
 
-            SpinBox {
-                id: endDaySpin
-                enabled: !noEndCheck.checked
-                from: 1
-                to: daysInMonth[endMonthCombo.currentIndex]
-                value: startDaySpin.value
+                CheckBox {
+                    id: noEndCheck
+                    text: "None"
+                    checked: true
+                }
+
+                ComboBox {
+                    id: endMonthCombo
+                    width: 80
+                    enabled: !noEndCheck.checked
+                    model: startMonthCombo.model
+                    currentIndex: startMonthCombo.currentIndex
+
+                    onCurrentIndexChanged: {
+                        endDaySpin.to = daysInMonth[currentIndex]
+                        if (endDaySpin.value > endDaySpin.to)
+                            endDaySpin.value = endDaySpin.to
+                    }
+                }
+
+                SpinBox {
+                    id: endDaySpin
+                    width: 100
+                    enabled: !noEndCheck.checked
+                    from: 1
+                    to: daysInMonth[endMonthCombo.currentIndex]
+                    value: startDaySpin.value
+                }
             }
         }
 
 
+
         Row {
             id: numbOfPeopleContainer
-            x: 8; y: 422; width: 287; height: 34; spacing: 12
+            x: 8; y: startEndDayContainer.y + startEndDayContainer.height + 8; width: 287; height: 34; spacing: 12
             Label { color: "#000"; text: "Number of People" }
             SpinBox { id: people; from: 1; to: 10; value: 1 ;font.bold: false }
         }

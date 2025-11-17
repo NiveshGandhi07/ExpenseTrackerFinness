@@ -298,10 +298,20 @@ Page {
 
         Text {
             id: remainingTitle
-            x: 150
-            y: 124
-            text: qsTr("Remaining")
-            font.pixelSize: 12
+            x: 120
+            y: 140
+            text: qsTr("ADD MONTHLY")
+            font.pixelSize: 15
+            font.bold: true
+        }
+
+        Text {
+            id: remainingTitle2
+            x: 145
+            y: 160
+            text: qsTr("BUDGET")
+            font.pixelSize: 15
+            font.bold: true
         }
 
         Text {
@@ -323,14 +333,14 @@ Page {
             font.bold: true
         }
 
-        Text {
-            id: remainingValue
-            x: 119
-            y: 145
-            text: qsTr("$0.00")
-            font.pixelSize: 32
-            font.bold: true
-        }
+        // Text {
+        //     id: remainingValue
+        //     x: 119
+        //     y: 145
+        //     text: qsTr("$46er")
+        //     font.pixelSize: 32
+        //     font.bold: true
+        // }
 
         Rectangle {
             id: rectangle3

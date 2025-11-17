@@ -69,10 +69,31 @@ Page {
         y: 0
     }
 
+    ComboBox {
+        id: monthCombo
+        x: 20
+        y: header.height + 10
+        width: 120
+
+        model: [ "Jan","Feb","Mar","Apr","May","Jun",
+                 "Jul","Aug","Sep","Oct","Nov","Dec" ]
+
+        // Bind to the C++ property if available; default to current index 0
+        currentIndex: pieBridge ? (pieBridge.monthIndex >= 0 ? pieBridge.monthIndex : 0) : 0
+
+        onCurrentIndexChanged: {
+            if (pieBridge) {
+                pieBridge.monthIndex = currentIndex
+                // slicesChanged will fire from C++, and the Canvas + labels will update
+            }
+        }
+    }
+
+
     Rectangle {
         id: rectangle
         x: 20
-        y: 110
+        y: monthCombo.y + 40
         width: 380
         height: 658
         color: "#ffffff"
@@ -277,10 +298,20 @@ Page {
 
         Text {
             id: remainingTitle
-            x: 150
-            y: 124
-            text: qsTr("Remaining")
-            font.pixelSize: 12
+            x: 120
+            y: 140
+            text: qsTr("ADD MONTHLY")
+            font.pixelSize: 15
+            font.bold: true
+        }
+
+        Text {
+            id: remainingTitle2
+            x: 145
+            y: 160
+            text: qsTr("BUDGET")
+            font.pixelSize: 15
+            font.bold: true
         }
 
         Text {
@@ -302,14 +333,14 @@ Page {
             font.bold: true
         }
 
-        Text {
-            id: remainingValue
-            x: 119
-            y: 145
-            text: qsTr("$0.00")
-            font.pixelSize: 32
-            font.bold: true
-        }
+        // Text {
+        //     id: remainingValue
+        //     x: 119
+        //     y: 145
+        //     text: qsTr("$46er")
+        //     font.pixelSize: 32
+        //     font.bold: true
+        // }
 
         Rectangle {
             id: rectangle3

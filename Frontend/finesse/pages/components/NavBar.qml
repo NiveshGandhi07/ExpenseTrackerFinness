@@ -75,10 +75,26 @@ Page {
 
         // If landing page expects nav param, pass it along
 
-        function goHome()
-        {
-            pushPage("./../LandingPage.qml", { nav: nav })
+    function goHome() {
+        if (!nav) {
+            console.warn("NavBar: no nav; cannot go home")
+            return
         }
+
+        const item = nav.currentItem
+        console.log("goHome: current item =", item.objectName)
+
+        // already home?
+        if (item && item.objectName === "LandingPage") {
+            console.log("Already on LandingPage — not popping")
+            return
+        }
+
+        // pop all pages back to the very first one
+        while (nav.depth > 1) {
+            nav.pop()
+        }
+    }
 
 
         function goCalendar() {

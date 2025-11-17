@@ -42,12 +42,16 @@ template <> constexpr inline auto PieChartBridge::qt_create_metaobjectdata<qt_me
         "slicesChanged",
         "",
         "totalFundsChanged",
+        "monthIndexChanged",
         "updateFromCalendar",
         "CalendarBridge*",
         "calBridge",
+        "setMonthIndex",
+        "idx",
         "slices",
         "QVariantList",
-        "totalFunds"
+        "totalFunds",
+        "monthIndex"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -55,16 +59,24 @@ template <> constexpr inline auto PieChartBridge::qt_create_metaobjectdata<qt_me
         QtMocHelpers::SignalData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'totalFundsChanged'
         QtMocHelpers::SignalData<void()>(3, 2, QMC::AccessPublic, QMetaType::Void),
+        // Signal 'monthIndexChanged'
+        QtMocHelpers::SignalData<void()>(4, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'updateFromCalendar'
-        QtMocHelpers::MethodData<void(CalendarBridge *)>(4, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { 0x80000000 | 5, 6 },
+        QtMocHelpers::MethodData<void(CalendarBridge *)>(5, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 6, 7 },
+        }}),
+        // Method 'setMonthIndex'
+        QtMocHelpers::MethodData<void(int)>(8, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 9 },
         }}),
     };
     QtMocHelpers::UintData qt_properties {
         // property 'slices'
-        QtMocHelpers::PropertyData<QVariantList>(7, 0x80000000 | 8, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 0),
+        QtMocHelpers::PropertyData<QVariantList>(10, 0x80000000 | 11, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 0),
         // property 'totalFunds'
-        QtMocHelpers::PropertyData<double>(9, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 1),
+        QtMocHelpers::PropertyData<double>(12, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 1),
+        // property 'monthIndex'
+        QtMocHelpers::PropertyData<int>(13, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 2),
     };
     QtMocHelpers::UintData qt_enums {
     };
@@ -88,7 +100,9 @@ void PieChartBridge::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _
         switch (_id) {
         case 0: _t->slicesChanged(); break;
         case 1: _t->totalFundsChanged(); break;
-        case 2: _t->updateFromCalendar((*reinterpret_cast< std::add_pointer_t<CalendarBridge*>>(_a[1]))); break;
+        case 2: _t->monthIndexChanged(); break;
+        case 3: _t->updateFromCalendar((*reinterpret_cast< std::add_pointer_t<CalendarBridge*>>(_a[1]))); break;
+        case 4: _t->setMonthIndex((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
         default: ;
         }
     }
@@ -97,12 +111,15 @@ void PieChartBridge::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _
             return;
         if (QtMocHelpers::indexOfMethod<void (PieChartBridge::*)()>(_a, &PieChartBridge::totalFundsChanged, 1))
             return;
+        if (QtMocHelpers::indexOfMethod<void (PieChartBridge::*)()>(_a, &PieChartBridge::monthIndexChanged, 2))
+            return;
     }
     if (_c == QMetaObject::ReadProperty) {
         void *_v = _a[0];
         switch (_id) {
         case 0: *reinterpret_cast<QVariantList*>(_v) = _t->slices(); break;
         case 1: *reinterpret_cast<double*>(_v) = _t->totalFunds(); break;
+        case 2: *reinterpret_cast<int*>(_v) = _t->monthIndex(); break;
         default: break;
         }
     }
@@ -110,6 +127,7 @@ void PieChartBridge::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _
         void *_v = _a[0];
         switch (_id) {
         case 1: _t->setTotalFunds(*reinterpret_cast<double*>(_v)); break;
+        case 2: _t->setMonthIndex(*reinterpret_cast<int*>(_v)); break;
         default: break;
         }
     }
@@ -134,20 +152,20 @@ int PieChartBridge::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 3)
+        if (_id < 5)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 3;
+        _id -= 5;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 3)
+        if (_id < 5)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 3;
+        _id -= 5;
     }
     if (_c == QMetaObject::ReadProperty || _c == QMetaObject::WriteProperty
             || _c == QMetaObject::ResetProperty || _c == QMetaObject::BindableProperty
             || _c == QMetaObject::RegisterPropertyMetaType) {
         qt_static_metacall(this, _c, _id, _a);
-        _id -= 2;
+        _id -= 3;
     }
     return _id;
 }
@@ -162,5 +180,11 @@ void PieChartBridge::slicesChanged()
 void PieChartBridge::totalFundsChanged()
 {
     QMetaObject::activate(this, &staticMetaObject, 1, nullptr);
+}
+
+// SIGNAL 2
+void PieChartBridge::monthIndexChanged()
+{
+    QMetaObject::activate(this, &staticMetaObject, 2, nullptr);
 }
 QT_WARNING_POP

@@ -8,7 +8,7 @@ import "components"
 Page {
     id: root
     property StackView nav
-    objectName: LandingPage
+    objectName: "LandingPage"
 
     // when the nav property changes, forward it immediately to internal navBar
     onNavChanged: {
@@ -59,43 +59,51 @@ Page {
     readonly property int vGap: 14
     readonly property int hGap: 12
 
-    // ---- header (logo, avatar dot) ----
-    Rectangle {
+    // // ---- header (logo, avatar dot) ----
+    // Rectangle {
+    //     id: header
+    //     anchors {
+    //         top: parent.top
+    //         left: parent.left
+    //         right: parent.right
+    //     }
+    //     height: 64
+    //     color: "transparent"
+
+    //     // "Finesse" logo: "Fin" green, "esse" black
+    //     Row {
+    //         anchors.horizontalCenter: parent.horizontalCenter
+    //         anchors.verticalCenter: parent.verticalCenter
+    //         spacing: 0
+    //         Text {
+    //             text: "Fin"
+    //             color: "#2ea043"      // green
+    //             font.pixelSize: 28; font.bold: true
+    //         }
+    //         Text {
+    //             text: "esse"
+    //             color: "#000000"
+    //             font.pixelSize: 28; font.bold: true
+    //         }
+    //     }
+
+    //     // // avatar dot
+    //     // Rectangle {
+    //     //     id: avatar
+    //     //     width: 22; height: 22; radius: 11
+    //     //     color: "#000000"
+    //     //     anchors.right: parent.right
+    //     //     anchors.rightMargin: pagePadding
+    //     //     anchors.verticalCenter: parent.verticalCenter
+    //     // }
+    // }
+
+    Header {
         id: header
-        anchors {
-            top: parent.top
-            left: parent.left
-            right: parent.right
-        }
-        height: 64
-        color: "transparent"
-
-        // "Finesse" logo: "Fin" green, "esse" black
-        Row {
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 0
-            Text {
-                text: "Fin"
-                color: "#2ea043"      // green
-                font.pixelSize: 28; font.bold: true
-            }
-            Text {
-                text: "esse"
-                color: "#000000"
-                font.pixelSize: 28; font.bold: true
-            }
-        }
-
-        // avatar dot
-        Rectangle {
-            id: avatar
-            width: 22; height: 22; radius: 11
-            color: "#000000"
-            anchors.right: parent.right
-            anchors.rightMargin: pagePadding
-            anchors.verticalCenter: parent.verticalCenter
-        }
+        anchors.top: parent.top
+        width: parent.width
+        height: 80
+        nav: root.nav
     }
 
     // ---- main scroll area ----
@@ -137,7 +145,7 @@ Page {
                         anchors.fill: parent
                         anchors.margins: 14
                         spacing: 6
-                        Text { text: "Total Spent"; color: "#000000"
+                        Text { text: "Total Spent This Month"; color: "#000000"
                             font.pixelSize: 14; font.bold: true }
                         Text { text: totalSpentText; color: "#000000"
                             font.pixelSize: 26; font.bold: true }
@@ -308,31 +316,31 @@ Page {
         x: 0
         y: parent.height - implicitHeight
 
-        Component.onCompleted: {
-            console.log("LandingPage Component.onCompleted — nav:", nav, "StackView.view:", StackView.view)
-            // If nav was passed, assign once. or else try to grab StackView.view shortly after.
-            if (nav) {
-                navBar.nav = nav
-                console.log("[LandingPage] assigned nav to NavBar (passed parameter)")
-            } else {
-                Qt.callLater(function() {
-                    if (StackView.view) {
-                        // assign the real StackView view as nav
-                        nav = StackView.view
-                        navBar.nav = nav
-                        console.log("[LandingPage] captured StackView.view and assigned to NavBar")
-                    } else {
-                        console.warn("[LandingPage] still no nav; StackView.view not available")
-                    }
-                })
-            }
-        }
+        // Component.onCompleted: {
+        //     console.log("LandingPage Component.onCompleted — nav:", nav, "StackView.view:", StackView.view)
+        //     // If nav was passed, assign once. or else try to grab StackView.view shortly after.
+        //     if (nav) {
+        //         navBar.nav = nav
+        //         console.log("[LandingPage] assigned nav to NavBar (passed parameter)")
+        //     } else {
+        //         Qt.callLater(function() {
+        //             if (StackView.view) {
+        //                 // assign the real StackView view as nav
+        //                 nav = StackView.view
+        //                 navBar.nav = nav
+        //                 console.log("[LandingPage] captured StackView.view and assigned to NavBar")
+        //             } else {
+        //                 console.warn("[LandingPage] still no nav; StackView.view not available")
+        //             }
+        //         })
+        //     }
+        // }
+        nav: root.nav
     }
     Component.onCompleted: {
         console.log("LandingPage: recentAmount =", dashboard.recentAmount,
                     " recentDate =", dashboard.recentDate)
     }
-
 }
 
 
