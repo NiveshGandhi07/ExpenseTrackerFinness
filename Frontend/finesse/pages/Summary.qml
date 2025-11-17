@@ -10,11 +10,57 @@ Page {
     implicitHeight: 13 * 70
     objectName: "Summary"
 
-    Component.onCompleted: {
-        console.log("Summary page loaded, pieBridge available:", typeof pieBridge !== "undefined")
-        if (typeof pieBridge !== "undefined") {
-            console.log("pieBridge.slices:", pieBridge.slices)
+    property var daysInMonth: [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+    // Convert month index to day of year
+    function dayOfYearFromMD(m, d) {
+        m = Math.max(1, Math.min(12, parseInt(m, 10) || 1))
+        var dim = daysInMonth[m - 1]
+        d = Math.max(1, Math.min(parseInt(d, 10) || 1, dim))
+        var doy = 0
+        for (var i = 0; i < m - 1; ++i)
+            doy += daysInMonth[i]
+        return doy + d
+    }
+
+    // Get the day ID of tomorrow
+    function tomorrowDayOfYear() {
+        var today = new Date()
+        // Get current month and day
+        var m = today.getMonth() + 1
+        var d = today.getDate() + 1
+
+        return dayOfYearFromMD(m, d)
+    }
+
+    function checkUpcomingPaymentsTomorrow() {
+
+        var doy = tomorrowDayOfYear()
+        var list = user.calendar.expensesForDay(doy)
+
+        // Do nothing if there are no upcoming payments
+        if (!list || list.length === 0)
+            return
+
+        // Loop to display well formatted message with list of payments
+        var msg = "You have " + list.length + " payment(s) due tomorrow:\n"
+        for (var i = 0; i < list.length; ++i) {
+            var p = list[i]
+            var name   = p["name"]
+            var amount = Number(p["amount"]).toFixed(2)
+
+            msg += "- " + name + " $" + amount + "\n"
         }
+
+        upcomingPaymentText.text = msg
+        upcomingPaymentPopup.open()
+    }
+
+    Component.onCompleted: {
+        console.log("Summary page loaded, pieBridge available:")
+
+        //Check once on page load for payments due tomorrow
+        checkUpcomingPaymentsTomorrow()
     }
     
     //change number format correctly to cad
@@ -80,7 +126,6 @@ Page {
             }
         }
     }
-
 
     Rectangle {
         id: rectangle
@@ -359,9 +404,48 @@ Page {
             font.pixelSize: 32
             font.bold: true
         }
+    }
 
+    Popup {
+        id: upcomingPaymentPopup
+        modal: true
+        focus: true
+        x: (summary.width - width) / 2
+        y: header.height + 20
+        width: 300
+        padding: 16
 
+        background: Rectangle {
+            radius: 10
+            color: "white"
+            border.color: "#cccccc"
+            border.width: 1
+        }
 
+        Column {
+            anchors.fill: parent
+            anchors.margins: 8
+            spacing: 8
+
+            Text {
+                text: "Upcoming Payment Tomorrow"
+                font.bold: true
+                font.pixelSize: 16
+                wrapMode: Text.WordWrap
+            }
+
+            Text {
+                id: upcomingPaymentText
+                wrapMode: Text.WordWrap
+                font.pixelSize: 14
+            }
+
+            Button {
+                text: "OK"
+                anchors.horizontalCenter: parent.horizontalCenter
+                onClicked: upcomingPaymentPopup.close()
+            }
+        }
     }
 
     NavBar {
@@ -370,8 +454,4 @@ Page {
         y: 811
         nav : summary.nav
     }
-
-
-
-
 }
