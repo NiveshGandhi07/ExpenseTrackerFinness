@@ -15,7 +15,7 @@ Expense::Expense(string const& name, string const& description, double amount, i
     this->id=nextId++;
     this->name=name;
     this->description=description;
-    this->amount=amount/numPayees; // divide the amount by the number of payees 
+    this->amount=amount/numPayees; // divide the amount by the number of payees
     this->startDate=startDate;
     // adding end date to attribute list
     this->endDate=endDate;

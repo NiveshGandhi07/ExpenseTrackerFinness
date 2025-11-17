@@ -1,6 +1,9 @@
 #include <string>
 #include <iostream>
 #include <vector>
+#include <algorithm>
+#include <thread>
+#include <chrono>
 #include "calendar.h"
 #include "day.h"
 #include "Expense.h"
@@ -16,8 +19,8 @@ Calendar::Calendar(const int& years){
     calendar_days.reserve(years*365);
     for (int i = 1; i<=(years*365); i++){
         calendar_days.emplace_back(i); //emplace back calls the day constructor
-    } 
-        }
+    }
+}
 
 // there should a current day option, so i know when to start the payment
 void Calendar::addExpense(const Expense& expense){
@@ -45,7 +48,7 @@ void Calendar::addExpense(const Expense& expense){
     else if (frequency == "weekly" || frequency == "Weekly"){
         for (int i = expense.getStartDate()-1; i<duration; i+=7){
             calendar_days[i].addExpenseOnce(expense);
-        } 
+        }
         std::cout << "Weekly expense added" << std::endl;
     }
     else if (frequency == "monthly"){
@@ -77,7 +80,7 @@ void Calendar::removeExpense(const Expense& expense){
     else if (frequency == "weekly"){
         for (int i = expense.getStartDate()-1; i<calendar_days.size(); i+=7){
             calendar_days[i].removeExpenseOnce(expense.getId());
-        } 
+        }
         std::cout << "Weekly expense removed" << std::endl;
     }
     else if (frequency == "monthly"){
@@ -101,10 +104,10 @@ void Calendar::printContents(){
         for (std::vector<Expense>::iterator it = expenseList.begin(); it != expenseList.end(); ++it) {
             std::cout << it->getName() << ":\t" << "$" << it->getAmount() << std::endl;
         }
-        
+
         std::cout << '\n' << std::endl;
-        }
     }
+}
 
 //helper getter for day count
 int Calendar::dayCount() const {

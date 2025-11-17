@@ -42,7 +42,7 @@ std::vector<ReportSlice> buildPieChartData(double totalFunds, const std::vector<
     // Always include Essential and Non-Essential, even if amount is 0
     double essentialAmount = byEssential.count("Essential") > 0 ? byEssential["Essential"] : 0.0;
     double nonEssentialAmount = byEssential.count("Non-Essential") > 0 ? byEssential["Non-Essential"] : 0.0;
-    
+
     // Add Essential first, then Non-Essential
     if (essentialAmount > 0.0) {
         slices.push_back({"Essential", essentialAmount});
@@ -50,7 +50,7 @@ std::vector<ReportSlice> buildPieChartData(double totalFunds, const std::vector<
     if (nonEssentialAmount > 0.0) {
         slices.push_back({"Non-Essential", nonEssentialAmount});
     }
-    
+
     return slices;
 }
 
@@ -58,11 +58,11 @@ std::vector<ReportSlice> buildPieChartData(double totalFunds, const std::vector<
 std::vector<std::string> buildExpenseLines(const std::vector<Expense>& expenses) {
     std::vector<std::string> lines;
     lines.reserve(expenses.size());
-    
+
     for (const auto& expense : expenses) {
-        std::string line = expense.getName() + " | $" + std::to_string(expense.getAmount()) + 
-                          " | priority=" + std::to_string(expense.getPriority()) + 
-                          " | id=" + std::to_string(expense.getId());
+        std::string line = expense.getName() + " | $" + std::to_string(expense.getAmount()) +
+                           " | priority=" + std::to_string(expense.getPriority()) +
+                           " | id=" + std::to_string(expense.getId());
         lines.push_back(line);
     }
     return lines;

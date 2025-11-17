@@ -1,7 +1,11 @@
 #pragma once
 #include <QObject>
 #include <QVariant>
+#include <QJsonArray>
+#include <QMap>
 #include "calendar.h"
+
+class SupabaseClient;
 
 class CalendarBridge : public QObject {
     Q_OBJECT
@@ -28,14 +32,33 @@ public:
 
     Q_INVOKABLE int dayCount() const;
 
+    // Supabase sync methods
+    void setSupabaseClient(SupabaseClient *client);
+    void setUserId(const QString &userId);
+    void loadFromSupabase();
+
+private:
+    void clearAllExpenses(); // Helper to clear calendar before loading
+
 signals:
     void selectedDayChanged();
     void dayChanged(int day);
     void paymentAdded(double amount); //for Dashboard
     void paymentRemoved(double amount); //for Dashboard
+    void calendarDataLoaded();
+    void calendarDataError(const QString &error);
+
+private slots:
+    void onCalendarEntriesFetched(const QJsonArray &entries);
+    void onCalendarEntryCreated(int entryId, int localExpenseId);
+    void onCalendarError(const QString &error);
+
 
 
 private:
     Calendar m_cal;     // 365-day calendar
     int m_selectedDay{1};
+    SupabaseClient* m_supabaseClient;
+    QString m_userId;
+    QMap<int, int> m_expenseIdToSupabaseId; // Maps local expense ID to Supabase entry ID
 };
