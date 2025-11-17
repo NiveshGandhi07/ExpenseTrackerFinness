@@ -1,10 +1,6 @@
 #include <string>
 #include <iostream>
 #include <vector>
-#include <algorithm>
-#include <thread>
-#include <chrono>
-
 #include "calendar.h"
 #include "day.h"
 #include "Expense.h"
@@ -152,28 +148,3 @@ double Calendar::removeExpenseByIdGlobalAmount(int id) {
     }
     return totalRemoved;
 }
-
-// for testing purposes only
-// int main(){
-
-//     static int counter =0;
-
-//     Expense e1("rent", "to frontenac pm", 1100, 1, -1, 3, "monthly", 1);
-//     Expense e2("groceries", "my food for the day", 100, 1, 300, 2, "weekly", 2);
-//     Expense e3("booze", "stop at the lcbo", 200, 300, 360, 1, "once",1 );
-//     Expense e4("weed", "za", 50, 300, 360, 3, "daily", 1);
-
-    
-//     Calendar cal = Calendar();
-
-//     cal.addExpense(e1);
-//     cal.addExpense(e2);
-//     cal.addExpense(e3);
-//     cal.addExpense(e4);
-//     cal.printContents();
-//     std::this_thread::sleep_for(std::chrono::seconds(30));
-//     cal.removeExpense(e3);
-//     cal.printContents();
-// }
-
-    

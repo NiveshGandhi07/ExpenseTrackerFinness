@@ -43,7 +43,7 @@ Page {
     readonly property string totalSpentText:
         "$" + Number(hasDashboard ? dashboard.totalSpent : fallbackTotalSpent).toFixed(2)
     readonly property string remainingFundsText:
-        "$" + Number(hasDashboard ? dashboard.remainingFunds : fallbackRemaining).toFixed(0)
+        "$" + Number(hasDashboard ? dashboard.remainingFunds : fallbackRemaining).toFixed(2)
 
     readonly property string recentText:
         "Recent: $" + Number(hasDashboard ? dashboard.recentAmount : fallbackRecent).toFixed(2)
