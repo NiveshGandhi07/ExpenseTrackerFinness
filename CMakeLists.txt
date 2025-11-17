@@ -41,6 +41,7 @@ add_executable(${PROJECT_NAME}
     Backend/Model/dashboardbridge.h Backend/Model/dashboardbridge.cpp
     Backend/Model/pie.h Backend/Model/pie.cpp
     Frontend/finesse/pages/ProfilePage.qml
+    Backend/Model/imageutils.h Backend/Model/imageutils.cpp
 
 )
 

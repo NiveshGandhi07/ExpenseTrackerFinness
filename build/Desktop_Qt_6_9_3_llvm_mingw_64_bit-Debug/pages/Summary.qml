@@ -16,15 +16,13 @@ Page {
             console.log("pieBridge.slices:", pieBridge.slices)
         }
     }
-
-    // -------- Helper Functions to Extract Values from pieBridge --------
     
-    // Format a number as currency string (e.g., 32.5 -> "$32.50")
+    //change number format correctly to cad
     function formatCurrency(amount) {
         if (typeof amount === 'undefined' || amount === null || isNaN(amount)) {
             return "$0.00"
         }
-        return "$" + amount.toFixed(2)
+        return "$" +amount.toFixed(2)
     }
     
     // Get Essential Payments total
@@ -44,31 +42,27 @@ Page {
     
     // Get Non-Essential Payments total
     function getNonEssentialPayments() {
-        if (!pieBridge || !pieBridge.slices) return 0.0
+        if (!pieBridge||!pieBridge.slices) return 0.0
         
-        var total = 0.0
-        for (var i = 0; i < pieBridge.slices.length; i++) {
+        var total =0.0
+        for (var i=0;i<pieBridge.slices.length;i++)
+        {
             var slice = pieBridge.slices[i]
-            // Look for "Non-Essential" label
             if (slice.label === "Non-Essential") {
-                total += slice.value
+                total +=slice.value
             }
         }
         return total
     }
-    
-    // Get Monthly Budget from pieBridge
     function getMonthlyBudget() {
         if (!pieBridge) return 0.0
         return pieBridge.totalFunds || 0.0
     }
-
     Header {
         id: header
         x: 0
         y: 0
     }
-
     ComboBox {
         id: monthCombo
         x: 20
@@ -78,13 +72,11 @@ Page {
         model: [ "Jan","Feb","Mar","Apr","May","Jun",
                  "Jul","Aug","Sep","Oct","Nov","Dec" ]
 
-        // Bind to the C++ property if available; default to current index 0
         currentIndex: pieBridge ? (pieBridge.monthIndex >= 0 ? pieBridge.monthIndex : 0) : 0
 
         onCurrentIndexChanged: {
             if (pieBridge) {
                 pieBridge.monthIndex = currentIndex
-                // slicesChanged will fire from C++, and the Canvas + labels will update
             }
         }
     }
@@ -241,7 +233,7 @@ Page {
             font.bold: true
         }
 
-        Rectangle {
+        Rectangle{//essentails slice
             id: rectangle1
             x: 94
             y: 359
@@ -251,7 +243,7 @@ Page {
             radius: 99
         }
 
-        Rectangle {
+        Rectangle{//non essential slcie
             id: rectangle2
             x: 94
             y: 442
@@ -261,7 +253,7 @@ Page {
             radius: 99
         }
 
-        Text {
+        Text{
             id: essentialTitle
             x: 133
             y: 359
@@ -269,7 +261,7 @@ Page {
             font.pixelSize: 12
         }
 
-        Text {
+        Text{
             id: nonessentialTitle
             x: 119
             y: 441
@@ -277,26 +269,27 @@ Page {
             font.pixelSize: 12
         }
 
-        Text {
+        Text{
             id: essentialValue
             x: 122
             y: 380
-            // Property binding: automatically updates when pieBridge.slices changes
             text: {
-                if (!pieBridge || !pieBridge.slices) return "$0.00"
-                var total = 0.0
-                for (var i = 0; i < pieBridge.slices.length; i++) {
-                    if (pieBridge.slices[i].label === "Essential") {
+                if (!pieBridge|| !pieBridge.slices) return "$0.00"
+                var total=0.0
+                for (var i= 0;i<pieBridge.slices.length;i++)
+                {
+                    if (pieBridge.slices[i].label==="Essential")
+                    {
                         total += pieBridge.slices[i].value
                     }
                 }
                 return formatCurrency(total)
             }
-            font.pixelSize: 32
-            font.bold: true
+            font.pixelSize:32
+            font.bold:true
         }
-
-        Text {
+        Text
+        {
             id: remainingTitle
             x: 120
             y: 140
@@ -304,7 +297,6 @@ Page {
             font.pixelSize: 15
             font.bold: true
         }
-
         Text {
             id: remainingTitle2
             x: 145
@@ -313,7 +305,6 @@ Page {
             font.pixelSize: 15
             font.bold: true
         }
-
         Text {
             id: nonessentialValue
             x: 119
@@ -322,8 +313,10 @@ Page {
             text: {
                 if (!pieBridge || !pieBridge.slices) return "$0.00"
                 var total = 0.0
-                for (var i = 0; i < pieBridge.slices.length; i++) {
-                    if (pieBridge.slices[i].label === "Non-Essential") {
+                for (var i = 0; i < pieBridge.slices.length; i++)
+                {
+                    if (pieBridge.slices[i].label === "Non-Essential")
+                    {
                         total += pieBridge.slices[i].value
                     }
                 }
@@ -351,21 +344,18 @@ Page {
             color: "#000000"
             radius: 99
         }
-
         Text {
-            id: monthlyBudgetTitle
+            id:monthlyBudgetTitle
             x: 133
             y: 522
             text: qsTr("Monthly Budget")
             font.pixelSize: 12
         }
-
         Text {
             id: monthlyBudgetValue
             x: 120
             y: 543
-            // Property binding: automatically updates when pieBridge.totalFunds changes
-            text: formatCurrency(pieBridge ? (pieBridge.totalFunds || 0.0) : 0.0)
+            text: formatCurrency(pieBridge ?(pieBridge.totalFunds||0.0):0.0)
             font.pixelSize: 32
             font.bold: true
         }
@@ -378,7 +368,6 @@ Page {
         id: navBar
         x: 0
         y: 811
-
         nav : summary.nav
     }
 

@@ -8,11 +8,12 @@
 #include <unordered_set>
 #include <QDate>
 
-PieChartBridge::PieChartBridge(QObject* parent) : QObject(parent) {}
+PieChartBridge::PieChartBridge(QObject*parent):QObject(parent){}
 
-void PieChartBridge::setTotalFunds(double funds) {
-    if (m_totalFunds != funds) {
-        m_totalFunds = funds;
+void PieChartBridge::setTotalFunds(double funds){
+    if(m_totalFunds != funds)
+    {
+        m_totalFunds=funds;
         emit totalFundsChanged();
         recomputeSlices();
     }
@@ -20,36 +21,33 @@ void PieChartBridge::setTotalFunds(double funds) {
 
 void PieChartBridge::setMonthIndex(int idx)
 {
-    if (idx < 0 || idx > 11) return;           // 0=Jan, 11=Dec
-    if (m_monthIndex == idx) return;
+    if (idx< 0||idx >11)
+        return;
+    if (m_monthIndex== idx)
+        return;
 
-    m_monthIndex = idx;
+    m_monthIndex= idx;
     emit monthIndexChanged();
-    // recompute the pie chart given the new index
     recomputeSlices();
 }
-
 void PieChartBridge::updateFromCalendar(CalendarBridge* calBridge) {
-    m_calBridge = calBridge;
+    m_calBridge =calBridge;
     recomputeSlices();
 }
 
 void PieChartBridge::recomputeSlices() {
-    if (!m_calBridge) {
-        qDebug() << "[PieChartBridge] No calendar bridge, clearing slices";
+    if (!m_calBridge)
+    {
+        qDebug()<<"[PieChartBridge]No calendar bridge,clearing slices";
         m_slices.clear();
         emit slicesChanged();
         return;
     }
     
-    // Get all unique expenses from calendar
+    //get expenses from cal
     std::vector<Expense> allExpenses;
     std::unordered_set<int> seenIds;
-    
-    //int dayCount = m_calBridge->dayCount();
-    //qDebug() << "[PieChartBridge] Processing" << dayCount << "days";
-
-    QMap <QString, QPair<int, int>> dateMap;
+    QMap <QString,QPair<int,int>>dateMap;
     dateMap["Jan"] = qMakePair(1,31);
     dateMap["Feb"] = qMakePair(32,59);
     dateMap["Mar"] = qMakePair(60,90);
@@ -63,40 +61,36 @@ void PieChartBridge::recomputeSlices() {
     dateMap["Nov"] = qMakePair(305,334);
     dateMap["Dec"] = qMakePair(335,365);
 
-    //QString monthKey = QDate::currentDate().toString("MMM");
 
     int idx = m_monthIndex;
-    // in case of invalid input, set to default
-    if (idx < 0 || idx > 11){
-        idx = QDate::currentDate().month() -1;
+    // if invalid is givrn hereinput return to 0
+    if(idx <0 ||idx>11){
+        idx =QDate::currentDate().month()-1;
     }
 
-    static const char* monthKeys[12] = {
-        "Jan","Feb","Mar","Apr","May","Jun",
-        "Jul","Aug","Sep","Oct","Nov","Dec"
-    };
+    static const char* monthKeys[12]={"Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"};
 
-    QString monthKey = monthKeys[idx];
+    QString monthKey= monthKeys[idx];
 
 
-    // Collect unique expenses from all days
-    for (int d = dateMap[monthKey].first; d <= dateMap[monthKey].second; ++d) {
-        auto dayExpenses = m_calBridge->expensesForDay(d);
-        for (const auto& v : dayExpenses) {
-            QVariantMap m = v.toMap();
-            int id = m["id"].toInt();
-                // Convert QVariantMap to Expense
-                // Default isEssential to false if not present (for backwards compatibility)
-                bool isEssential = m.contains("isEssential") ? m["isEssential"].toBool() : false;
-                Expense ex(
-                    m["name"].toString().toStdString(),
+    //get expenses from all the das
+    for(int d=dateMap[monthKey].first;d<=dateMap[monthKey].second;++d)
+    {
+        auto dayExpenses =m_calBridge->expensesForDay(d);
+        for(const auto& v : dayExpenses)
+        {
+            QVariantMap m =v.toMap();
+            int id =m["id"].toInt();
+                //if no input for essential or not just def to not essential
+                bool isEssential = m.contains("isEssential") ? m["isEssential"].toBool() : false;//dont need this anymore cz i added force stuff but dont touch it just inc ase
+                Expense ex(m["name"].toString().toStdString(),
                     m["description"].toString().toStdString(),
                     m["amount"].toDouble(),
                     m["startDay"].toInt(),
                     m["endDay"].toInt(),
                     m["priority"].toInt(),
                     m["frequency"].toString().toStdString(),
-                    1,  // numPayees - not stored in QVariantMap, defaulting to 1
+                    1,
                     isEssential
                 );
                 allExpenses.push_back(ex);
@@ -104,26 +98,22 @@ void PieChartBridge::recomputeSlices() {
         }
 
     
-    qDebug() << "[PieChartBridge] Found" << allExpenses.size() << "unique expenses";
-    
-    // Use report.cpp function to build pie chart data
+    qDebug()<<"[PieChartBridge] Found" << allExpenses.size() << "unique expenses";
     auto slices = buildPieChartData(m_totalFunds, allExpenses);
     
     qDebug() << "[PieChartBridge] Generated" << slices.size() << "slices";
     for (const auto& slice : slices) {
-        qDebug() << "  -" << QString::fromStdString(slice.label) << ":" << slice.value;
+        qDebug() << "  -" <<QString::fromStdString(slice.label)<< ":" <<slice.value;
     }
-    
-    // Convert to QVariantList for QML
     m_slices.clear();
-    for (const auto& slice : slices) {
+    for (const auto& slice :slices) {
         QVariantMap map;
-        map["label"] = QString::fromStdString(slice.label);
-        map["value"] = slice.value;
+        map["label"] =QString::fromStdString(slice.label);
+        map["value"] =slice.value;
         m_slices.append(map);
     }
     
     emit slicesChanged();
-    qDebug() << "[PieChartBridge] Emitted slicesChanged signal";
+    qDebug()<<"[PieChartBridge] Emitted slicesChanged signal";
 }
 

@@ -9,6 +9,8 @@
 #include "paymentsmanager.h"
 #include "user.h"
 #include "pie.h"
+#include "imageutils.h"
+
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
@@ -173,6 +175,10 @@ int main(int argc, char *argv[]) {
 
                          qDebug() << "[main] dashboard updated after removal: total=" << total << " removed=" << removedAmount;
                      });
+
+    ImageUtils imageUtils;
+    // Global object accessible as `imageUtils` in QML
+    engine.rootContext()->setContextProperty("imageUtils", &imageUtils);
 
     engine.load(QUrl(u"Main.qml"_qs));
     if (engine.rootObjects().isEmpty()) return -1;

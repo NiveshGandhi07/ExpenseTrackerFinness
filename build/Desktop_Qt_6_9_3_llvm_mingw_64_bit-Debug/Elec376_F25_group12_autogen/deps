@@ -45,6 +45,7 @@ Elec376_F25_group12_autogen/timestamp: \
 	C:/Qt/6.9.3/llvm-mingw_64/include/QtCore/QList \
 	C:/Qt/6.9.3/llvm-mingw_64/include/QtCore/QObject \
 	C:/Qt/6.9.3/llvm-mingw_64/include/QtCore/QString \
+	C:/Qt/6.9.3/llvm-mingw_64/include/QtCore/QUrl \
 	C:/Qt/6.9.3/llvm-mingw_64/include/QtCore/QVariant \
 	C:/Qt/6.9.3/llvm-mingw_64/include/QtCore/QVariantList \
 	C:/Qt/6.9.3/llvm-mingw_64/include/QtCore/q17memory.h \
@@ -158,6 +159,7 @@ Elec376_F25_group12_autogen/timestamp: \
 	C:/Qt/6.9.3/llvm-mingw_64/include/QtCore/qtversionchecks.h \
 	C:/Qt/6.9.3/llvm-mingw_64/include/QtCore/qtypeinfo.h \
 	C:/Qt/6.9.3/llvm-mingw_64/include/QtCore/qtypes.h \
+	C:/Qt/6.9.3/llvm-mingw_64/include/QtCore/qurl.h \
 	C:/Qt/6.9.3/llvm-mingw_64/include/QtCore/qutf8stringview.h \
 	C:/Qt/6.9.3/llvm-mingw_64/include/QtCore/qvariant.h \
 	C:/Qt/6.9.3/llvm-mingw_64/include/QtCore/qvariantlist.h \
@@ -1739,6 +1741,8 @@ Elec376_F25_group12_autogen/timestamp: \
 	C:/Users/nivic/Downloads/376R/Elec376_F25_group12/Backend/Model/dashboardbridge.h \
 	C:/Users/nivic/Downloads/376R/Elec376_F25_group12/Backend/Model/day.cpp \
 	C:/Users/nivic/Downloads/376R/Elec376_F25_group12/Backend/Model/day.h \
+	C:/Users/nivic/Downloads/376R/Elec376_F25_group12/Backend/Model/imageutils.cpp \
+	C:/Users/nivic/Downloads/376R/Elec376_F25_group12/Backend/Model/imageutils.h \
 	C:/Users/nivic/Downloads/376R/Elec376_F25_group12/Backend/Model/paymentsmanager.cpp \
 	C:/Users/nivic/Downloads/376R/Elec376_F25_group12/Backend/Model/paymentsmanager.h \
 	C:/Users/nivic/Downloads/376R/Elec376_F25_group12/Backend/Model/pie.cpp \

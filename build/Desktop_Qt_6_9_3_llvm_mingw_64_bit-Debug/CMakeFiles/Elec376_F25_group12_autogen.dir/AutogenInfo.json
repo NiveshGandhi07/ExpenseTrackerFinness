@@ -1317,6 +1317,12 @@
 			null
 		],
 		[
+			"C:/Users/nivic/Downloads/376R/Elec376_F25_group12/Backend/Model/imageutils.h",
+			"MU",
+			"7NQ3YTGB6E/moc_imageutils.cpp",
+			null
+		],
+		[
 			"C:/Users/nivic/Downloads/376R/Elec376_F25_group12/Backend/Model/paymentsmanager.h",
 			"MU",
 			"7NQ3YTGB6E/moc_paymentsmanager.cpp",
@@ -1447,6 +1453,11 @@
 		],
 		[
 			"C:/Users/nivic/Downloads/376R/Elec376_F25_group12/Backend/Model/day.cpp",
+			"MU",
+			null
+		],
+		[
+			"C:/Users/nivic/Downloads/376R/Elec376_F25_group12/Backend/Model/imageutils.cpp",
 			"MU",
 			null
 		],
