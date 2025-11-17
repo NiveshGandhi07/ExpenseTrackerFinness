@@ -91,7 +91,7 @@ Page {
         }
 
         // pop all pages back to the very first one
-        while (nav.depth > 1) {
+        while (nav.depth > 2) {
             nav.pop()
         }
     }

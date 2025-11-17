@@ -23,7 +23,7 @@ Page {
             anchors.topMargin: 30
             height: 220
 
-//column for name
+            // Name column
             Column {
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
@@ -47,7 +47,7 @@ Page {
                 }
             }
 
-            // pfp
+            // Circular profile picture
             Rectangle {
                 width: 200
                 height: 200
@@ -62,9 +62,9 @@ Page {
                     smooth: true
                 }
 
-                //border past pic
+                // The border that extends past the picture
                 Rectangle {
-                    width: 280
+                    width: 280     // larger than 200 to extend outward
                     height: 280
                     anchors.centerIn: parent
                     radius: width / 2
@@ -84,7 +84,7 @@ Page {
                 }
             }
 
-            //change name button
+            // Change Name Button + Dialog
             Rectangle {
                 id: changeNameBtn
                 y: 250
@@ -121,6 +121,7 @@ Page {
                     onAccepted: {
                         user.firstName = firstNameField.text
                         user.lastName = lastNameField.text
+                        user.updateInSupabase()
                         nameDialog.close()
                     }
                     onRejected: nameDialog.close()
@@ -169,7 +170,7 @@ Page {
                 }
             }
 
-//change pass
+            // Change Password Button + Dialog
             Rectangle {
                 id: changePassBtn
                 y: 325
@@ -222,18 +223,21 @@ Page {
                             id: oldPassField
                             placeholderText: "Old Password"
                             width: 200
+                            echoMode: TextField.Password
                         }
 
                         TextField {
                             id: newPassField
                             placeholderText: "New Password"
                             width: 200
+                            echoMode: TextField.Password
                         }
 
                         TextField {
                             id: newPassMatchField
                             placeholderText: "New Password Again"
                             width: 200
+                            echoMode: TextField.Password
                         }
 
                         Text {
@@ -328,6 +332,8 @@ Page {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: profDialog.open()
                 }
+
+                // ------------------- Dialog -------------------
                 Dialog {
                     id: profDialog
                     x: (profilePage.width - width*2 + 90) / 2
@@ -350,105 +356,114 @@ Page {
                         spacing: 15
                         padding: 20
                         anchors.horizontalCenter: parent.horizontalCenter
+
+                        // Display the selected image preview
                         Image {
                             id: previewImage
-                            source: user.profilePic!==""?user.profilePic:"../assests/JohnDoe.png"
+                            source: user.profilePic !== "" ? user.profilePic : "../assests/JohnDoe.png"
                             width: 150
                             height: 150
-                            anchors.horizontalCenter:parent.horizontalCenter
+                            anchors.horizontalCenter: parent.horizontalCenter
 
-                            Rectangle{
-                                width:225
-                                height:225
-                                anchors.centerIn:previewImage
-                                radius:width/2
-                                border.color:"white"
-                                border.width:40
+                            Rectangle {
+                                width: 225     // larger than 200 to extend outward
+                                height: 225
+                                anchors.centerIn: previewImage
+                                radius: width / 2
+                                border.color: "white"
+                                border.width: 40
                                 color: "transparent"
                             }
-                            Rectangle{
-                                width:150
-                                height:150
-                                anchors.centerIn:previewImage
-                                radius:width/2
-                                border.color:"black"
-                                border.width:5
-                                color:"transparent"
+
+                            Rectangle {
+                                width: 150
+                                height: 150
+                                anchors.centerIn: previewImage
+                                radius: width / 2
+                                border.color: "black"
+                                border.width: 5
+                                color: "transparent"
                             }
                         }
 
-                        Text{
-                            text:"Select a new profile picture:"
-                            font.pixelSize:16
-                            font.bold:true
-                            color:"#000000"
+                        Text {
+                            text: "Select a new profile picture:"
+                            font.pixelSize: 16
+                            font.bold: true
+                            color: "#000000"
                         }
-                        Rectangle{
-                            width:150
-                            height:40
-                            color:"#000000"
-                            radius: 20
-                            anchors.horizontalCenter:parent.horizontalCenter
 
-                            Text{
-                                text:"Choose File"
-                                color:"white"
-                                anchors.centerIn:parent
-                                font.pixelSize:14
-                                font.bold: true
-                            }
-
-                            MouseArea{
-                                anchors.fill:parent
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked:fileDialog.open()
-                            }
-                        }
-                        Rectangle{
+                        // Button to choose file
+                        Rectangle {
                             width: 150
                             height: 40
                             color: "#000000"
                             radius: 20
-                            anchors.horizontalCenter:parent.horizontalCenter
+                            anchors.horizontalCenter: parent.horizontalCenter
 
                             Text {
-                                text:"Set Profile Picture"
-                                color:"white"
-                                anchors.centerIn:parent
-                                font.pixelSize:14
-                                font.bold:true
+                                text: "Choose File"
+                                color: "white"
+                                anchors.centerIn: parent
+                                font.pixelSize: 14
+                                font.bold: true
                             }
+
                             MouseArea {
-                                anchors.fill:parent
+                                anchors.fill: parent
                                 cursorShape: Qt.PointingHandCursor
-                                onClicked:profDialog.accept()
+                                onClicked: fileDialog.open()
+                            }
+                        }
+
+                        // Confirm button
+                        Rectangle {
+                            width: 150
+                            height: 40
+                            color: "#000000"
+                            radius: 20
+                            anchors.horizontalCenter: parent.horizontalCenter
+
+                            Text {
+                                text: "Set Profile Picture"
+                                color: "white"
+                                anchors.centerIn: parent
+                                font.pixelSize: 14
+                                font.bold: true
+                            }
+
+                            MouseArea {
+                                anchors.fill: parent
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: profDialog.accept()
                             }
                         }
                     }
                 }
-                FileDialog{
-                    id:fileDialog
-                    title:"Select a Profile Picture"
-                    nameFilters:["Image files (*.png *.jpg *.jpeg *.bmp)"]
 
-                    onAccepted:{
-                        const dataUrl = imageUtils.imageFileToDataUrl(fileDialog.selectedFile)
-                        user.profilePic =dataUrl
-                        previewImage.source=user.profilePic
+                // FileDialog (for image selection)
+                FileDialog {
+                    id: fileDialog
+                    title: "Select a Profile Picture"
+                    nameFilters: ["Image files (*.png *.jpg *.jpeg *.bmp)"]
+                    onAccepted: {
+                        previewImage.source = fileDialog.selectedFile
+                        user.profilePic = fileDialog.selectedFile
+                        user.updateInSupabase()
                     }
                 }
             }
 
-            property int userBudget:0
+            property int userBudget: 0
 
             Rectangle {
                 id: changeMonthlyBudget
-                y:475
-                width:  250
-                height:50
-                color:"#000000"
-                radius:30
-                anchors.horizontalCenter:parent.horizontalCenter
+                y: 475
+                width: 250
+                height: 50
+                color: "#000000"
+                radius: 30
+                anchors.horizontalCenter: parent.horizontalCenter
 
                 Text {
                     id: setMonthlyBudget
@@ -476,14 +491,16 @@ Page {
 
                     onAccepted:
                     {
-                        if (isNaN(parseInt(monthlyBudgetText.text)))
+                        var budgetText = monthlyBudgetText.text.trim().replace(/[^0-9.]/g, "")
+                        if (budgetText === "" || isNaN(parseFloat(budgetText)))
                         {
-                           user.monthlyBudget=0
+                           user.monthlyBudget = "0"
                         }
                         else
                         {
-                            user.monthlyBudget = parseInt(monthlyBudgetText.text)    // store the new budget
+                            user.monthlyBudget = budgetText
                         }
+                        user.updateInSupabase()
                         budgetDialog.close()
                     }
 
@@ -498,7 +515,7 @@ Page {
                             placeholderText: "Monthly Budget ($)"
                             width: 200
 
-                            validator: IntValidator { bottom: 0 } // onlypos vals
+                            validator: IntValidator { bottom: 0 } // only allows non-negative integers
                         }
 
                         Rectangle {
@@ -535,10 +552,44 @@ Page {
                 y: 600
                 id: currentBudget
                 color: "black"
-                text: qsTr("Current Budget: $"+ user.monthlyBudget)
+                text: {
+                    var budget = user.monthlyBudget
+                    if (!budget || budget === "") {
+                        return qsTr("Current Budget: $0")
+                    }
+                    return qsTr("Current Budget: $") + budget
+                }
                 font.pixelSize: 20
                 font.bold: true
                 anchors.horizontalCenter: parent.horizontalCenter
+            }
+
+            // Log Out Button
+            Rectangle {
+                y: 650
+                width: 250
+                height: 50
+                color: "#e63030"
+                radius: 30
+                anchors.horizontalCenter: parent.horizontalCenter
+
+                Text {
+                    color: "#ffffff"
+                    text: qsTr("Log Out")
+                    font.pixelSize: 20
+                    font.bold: true
+                    anchors.centerIn: parent
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        auth.signOut()
+                        nav.clear()
+                        nav.push(Qt.resolvedUrl("LoginPage.qml"), { nav: nav })
+                    }
+                }
             }
 
         }

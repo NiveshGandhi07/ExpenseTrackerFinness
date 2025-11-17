@@ -96,7 +96,7 @@ Page {
 
             user.calendar.addPayment(name, desc, amt, start, end, prio, freq, ppl, isEssential)
 
-            // ✅ QML-safe logging (no template literals)
+            // QML-safe logging 
             console.log(
                 "[Payments] Added \"" + name +
                 "\" $" + amt.toFixed(2) +

@@ -10,7 +10,7 @@ set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
 # Qt
-find_package(Qt6 REQUIRED COMPONENTS Quick Qml)
+find_package(Qt6 REQUIRED COMPONENTS Quick Qml Network)
 
 # --- Sources ---
 set(SOURCES
@@ -21,6 +21,8 @@ set(SOURCES
     Backend/Model/user.cpp
     Backend/Model/day.cpp
     Backend/Model/report.cpp
+    Backend/Model/supabaseauth.cpp
+    Backend/Model/supabaseclient.cpp
 )
 
 set(HEADERS
@@ -30,6 +32,8 @@ set(HEADERS
     Backend/Model/calendar.h
     Backend/Model/user.h
     Backend/Model/report.h
+    Backend/Model/supabaseauth.h
+    Backend/Model/supabaseclient.h
 )
 
 add_executable(${PROJECT_NAME}
@@ -41,14 +45,13 @@ add_executable(${PROJECT_NAME}
     Backend/Model/dashboardbridge.h Backend/Model/dashboardbridge.cpp
     Backend/Model/pie.h Backend/Model/pie.cpp
     Frontend/finesse/pages/ProfilePage.qml
-    Backend/Model/imageutils.h Backend/Model/imageutils.cpp
 
 )
 
 # Make headers visible so main.cpp can do #include "paymentsmanager.h"
 target_include_directories(${PROJECT_NAME} PRIVATE Backend/Model)
 
-target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::Quick Qt6::Qml)
+target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::Quick Qt6::Qml Qt6::Network)
 
 # --- QML loading (from disk) ---
 set(QML_DIR ${CMAKE_CURRENT_SOURCE_DIR}/Frontend/finesse)
