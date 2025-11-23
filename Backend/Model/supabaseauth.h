@@ -35,6 +35,10 @@ public:
     QString errorMessage() const { return m_errorMessage; }
     QString accessToken() const { return m_accessToken; }
 
+    Q_INVOKABLE bool changePassword(const QString &newPassword);
+    Q_INVOKABLE bool reauthenticate(const QString &email, const QString &password);
+
+
 signals:
     void authenticationChanged();
     void authenticationSucceeded(const QString &userId, const QString &email);

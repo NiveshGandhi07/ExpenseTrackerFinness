@@ -918,6 +918,15 @@
 		"C:/Qt/6.9.3/mingw_64/lib/cmake/Qt6Qml/Qt6QmlPublicCMakeHelpers.cmake",
 		"C:/Qt/6.9.3/mingw_64/lib/cmake/Qt6Qml/Qt6QmlPlugins.cmake",
 		"C:/Qt/6.9.3/mingw_64/lib/cmake/Qt6Qml/Qt6QmlVersionlessAliasTargets.cmake",
+		"C:/Qt/6.9.3/mingw_64/lib/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake",
+		"C:/Qt/6.9.3/mingw_64/lib/cmake/Qt6Network/Qt6NetworkConfigVersionImpl.cmake",
+		"C:/Qt/6.9.3/mingw_64/lib/cmake/Qt6Network/Qt6NetworkConfig.cmake",
+		"C:/Program Files/CMake/share/cmake-3.30/Modules/CMakeFindDependencyMacro.cmake",
+		"C:/Qt/6.9.3/mingw_64/lib/cmake/Qt6Network/Qt6NetworkDependencies.cmake",
+		"C:/Qt/6.9.3/mingw_64/lib/cmake/Qt6Network/Qt6NetworkTargets.cmake",
+		"C:/Qt/6.9.3/mingw_64/lib/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake",
+		"C:/Qt/6.9.3/mingw_64/lib/cmake/Qt6Network/Qt6NetworkPlugins.cmake",
+		"C:/Qt/6.9.3/mingw_64/lib/cmake/Qt6Network/Qt6NetworkVersionlessAliasTargets.cmake",
 		"C:/Qt/6.9.3/mingw_64/lib/cmake/Qt6/Qt6ConfigVersion.cmake",
 		"C:/Qt/6.9.3/mingw_64/lib/cmake/Qt6/Qt6ConfigVersionImpl.cmake",
 		"C:/Qt/6.9.3/mingw_64/lib/cmake/Qt6/Qt6Config.cmake",
@@ -1041,6 +1050,30 @@
 			null
 		],
 		[
+			"C:/Queen's/ELEC 376/Elec376_F25_group12/Backend/Model/pie.h",
+			"MU",
+			"7NQ3YTGB6E/moc_pie.cpp",
+			null
+		],
+		[
+			"C:/Queen's/ELEC 376/Elec376_F25_group12/Backend/Model/report.h",
+			"MU",
+			"7NQ3YTGB6E/moc_report.cpp",
+			null
+		],
+		[
+			"C:/Queen's/ELEC 376/Elec376_F25_group12/Backend/Model/supabaseauth.h",
+			"MU",
+			"7NQ3YTGB6E/moc_supabaseauth.cpp",
+			null
+		],
+		[
+			"C:/Queen's/ELEC 376/Elec376_F25_group12/Backend/Model/supabaseclient.h",
+			"MU",
+			"7NQ3YTGB6E/moc_supabaseclient.cpp",
+			null
+		],
+		[
 			"C:/Queen's/ELEC 376/Elec376_F25_group12/Backend/Model/user.h",
 			"MU",
 			"7NQ3YTGB6E/moc_user.cpp",
@@ -1160,6 +1193,26 @@
 		],
 		[
 			"C:/Queen's/ELEC 376/Elec376_F25_group12/Backend/Model/paymentsmanager.cpp",
+			"MU",
+			null
+		],
+		[
+			"C:/Queen's/ELEC 376/Elec376_F25_group12/Backend/Model/pie.cpp",
+			"MU",
+			null
+		],
+		[
+			"C:/Queen's/ELEC 376/Elec376_F25_group12/Backend/Model/report.cpp",
+			"MU",
+			null
+		],
+		[
+			"C:/Queen's/ELEC 376/Elec376_F25_group12/Backend/Model/supabaseauth.cpp",
+			"MU",
+			null
+		],
+		[
+			"C:/Queen's/ELEC 376/Elec376_F25_group12/Backend/Model/supabaseclient.cpp",
 			"MU",
 			null
 		],

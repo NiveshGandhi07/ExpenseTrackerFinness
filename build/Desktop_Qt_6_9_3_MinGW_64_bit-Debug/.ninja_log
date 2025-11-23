@@ -1,32 +1,40 @@
 # ninja log v6
-595	2435	7847698827507849	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/day.cpp.obj	e113d42825caa095
-169	544	7847698823249398	Elec376_F25_group12_autogen/mocs_compilation.cpp	ad199fd2ee902be7
-110	150	7847698822612517	C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/CMakeFiles/cmake.verify_globs	4f1d075e5b81f343
-169	544	7847698823249398	Elec376_F25_group12_autogen/timestamp	ad199fd2ee902be7
-169	544	7847698823249398	C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/Elec376_F25_group12_autogen/timestamp	ad199fd2ee902be7
-169	544	7847698823249398	C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/Elec376_F25_group12_autogen/mocs_compilation.cpp	ad199fd2ee902be7
-562	1864	7847698827179276	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/Expense.cpp.obj	e0f676e74b73a38d
-6167	7360	7847698883234202	Elec376_F25_group12.exe	909de994a50bc31f
-587	4934	7847698827432147	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/user.cpp.obj	70d2c1cf78480b8e
-577	2351	7847698827324485	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/calendar.cpp.obj	5733e301d7549ebc
-610	4586	7847698827668608	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/dashboardbridge.cpp.obj	5934a612ff68f171
-569	4943	7847698827253553	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/paymentsmanager.cpp.obj	1240b7fa35f88341
-603	5481	7847698827588162	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/calendar_bridge.cpp.obj	cc749cabaa5ef5ab
-545	5849	7847698827017366	CMakeFiles/Elec376_F25_group12.dir/Elec376_F25_group12_autogen/mocs_compilation.cpp.obj	8abc2a705621675d
-554	6167	7847698827080662	CMakeFiles/Elec376_F25_group12.dir/Frontend/finesse/main.cpp.obj	810f55e1a91007c3
-80	1471	7847702960090606	build.ninja	1a767ade43b03b7e
-96	134	7847703233154237	C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/CMakeFiles/cmake.verify_globs	4f1d075e5b81f343
-151	525	7847703235757449	Elec376_F25_group12_autogen/timestamp	ad199fd2ee902be7
-151	525	7847703235757449	Elec376_F25_group12_autogen/mocs_compilation.cpp	ad199fd2ee902be7
-151	525	7847703235757449	C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/Elec376_F25_group12_autogen/timestamp	ad199fd2ee902be7
-151	525	7847703235757449	C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/Elec376_F25_group12_autogen/mocs_compilation.cpp	ad199fd2ee902be7
-539	1689	7847703237586057	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/Expense.cpp.obj	e0f676e74b73a38d
-551	2033	7847703237703672	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/calendar.cpp.obj	5733e301d7549ebc
-563	2090	7847703237819160	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/day.cpp.obj	e113d42825caa095
-576	3548	7847703237956871	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/dashboardbridge.cpp.obj	5934a612ff68f171
-545	4114	7847703237648405	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/paymentsmanager.cpp.obj	1240b7fa35f88341
-557	4158	7847703237777116	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/user.cpp.obj	70d2c1cf78480b8e
-570	4640	7847703237900158	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/calendar_bridge.cpp.obj	cc749cabaa5ef5ab
-527	5230	7847703237417672	CMakeFiles/Elec376_F25_group12.dir/Elec376_F25_group12_autogen/mocs_compilation.cpp.obj	8abc2a705621675d
-533	5356	7847703237480025	CMakeFiles/Elec376_F25_group12.dir/Frontend/finesse/main.cpp.obj	810f55e1a91007c3
-5357	6143	7847703285749473	Elec376_F25_group12.exe	909de994a50bc31f
+715	3397	7855674762320742	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/day.cpp.obj	e113d42825caa095
+730	8330	7855674762465398	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/supabaseauth.cpp.obj	27d6d780139032b0
+173	654	7855674756779402	Elec376_F25_group12_autogen/mocs_compilation.cpp	ad199fd2ee902be7
+90	145	7855674756000420	C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/CMakeFiles/cmake.verify_globs	4f1d075e5b81f343
+173	654	7855674756779402	Elec376_F25_group12_autogen/timestamp	ad199fd2ee902be7
+173	654	7855674756779402	C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/Elec376_F25_group12_autogen/timestamp	ad199fd2ee902be7
+173	654	7855674756779402	C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/Elec376_F25_group12_autogen/mocs_compilation.cpp	ad199fd2ee902be7
+680	2294	7855674761973224	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/Expense.cpp.obj	e0f676e74b73a38d
+15031	16936	7855674905433383	Elec376_F25_group12.exe	f3129a8f1ebdb01c
+708	10954	7855674762246150	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/user.cpp.obj	70d2c1cf78480b8e
+700	2841	7855674762168241	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/calendar.cpp.obj	5733e301d7549ebc
+2841	11769	7855674783583702	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/dashboardbridge.cpp.obj	5934a612ff68f171
+691	6949	7855674762080658	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/paymentsmanager.cpp.obj	1240b7fa35f88341
+2294	15030	7855674778109308	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/calendar_bridge.cpp.obj	cc749cabaa5ef5ab
+657	14696	7855674761704715	CMakeFiles/Elec376_F25_group12.dir/Elec376_F25_group12_autogen/mocs_compilation.cpp.obj	8abc2a705621675d
+668	13430	7855674761851316	CMakeFiles/Elec376_F25_group12.dir/Frontend/finesse/main.cpp.obj	810f55e1a91007c3
+132	2475	7855677419847934	build.ninja	1a767ade43b03b7e
+723	4146	7855674762398492	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/report.cpp.obj	c1b2ee4e433fb834
+737	8952	7855674762528708	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/supabaseclient.cpp.obj	a98533d9bf32d0e
+3397	13618	7855674789139144	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/pie.cpp.obj	df8980c6ee5b4274
+113	191	7855677432567026	C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/CMakeFiles/cmake.verify_globs	4f1d075e5b81f343
+215	766	7855677433589123	Elec376_F25_group12_autogen/timestamp	ad199fd2ee902be7
+215	766	7855677433589123	Elec376_F25_group12_autogen/mocs_compilation.cpp	ad199fd2ee902be7
+215	766	7855677433589123	C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/Elec376_F25_group12_autogen/timestamp	ad199fd2ee902be7
+215	766	7855677433589123	C:/Queen's/ELEC 376/Elec376_F25_group12/build/Desktop_Qt_6_9_3_MinGW_64_bit-Debug/Elec376_F25_group12_autogen/mocs_compilation.cpp	ad199fd2ee902be7
+783	3216	7855677439267485	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/Expense.cpp.obj	e0f676e74b73a38d
+814	4495	7855677439574250	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/day.cpp.obj	e113d42825caa095
+799	5041	7855677439421838	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/calendar.cpp.obj	5733e301d7549ebc
+822	5288	7855677439654251	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/report.cpp.obj	c1b2ee4e433fb834
+791	8896	7855677439341782	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/paymentsmanager.cpp.obj	1240b7fa35f88341
+837	11203	7855677439812068	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/supabaseclient.cpp.obj	a98533d9bf32d0e
+776	11576	7855677439187511	CMakeFiles/Elec376_F25_group12.dir/Frontend/finesse/main.cpp.obj	810f55e1a91007c3
+807	13072	7855677439501777	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/user.cpp.obj	70d2c1cf78480b8e
+830	13156	7855677439732174	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/supabaseauth.cpp.obj	27d6d780139032b0
+4495	13235	7855677476377094	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/dashboardbridge.cpp.obj	5934a612ff68f171
+768	14041	7855677439113646	CMakeFiles/Elec376_F25_group12.dir/Elec376_F25_group12_autogen/mocs_compilation.cpp.obj	8abc2a705621675d
+3216	15006	7855677463582536	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/calendar_bridge.cpp.obj	cc749cabaa5ef5ab
+5041	15266	7855677481833626	CMakeFiles/Elec376_F25_group12.dir/Backend/Model/pie.cpp.obj	df8980c6ee5b4274
+15267	17312	7855677584042263	Elec376_F25_group12.exe	f3129a8f1ebdb01c

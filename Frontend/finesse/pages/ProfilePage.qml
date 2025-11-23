@@ -206,10 +206,10 @@ Page {
 
                     property bool incorrectOldPassword: false
                     property bool newPasswordMismatch: false
+                    property bool weakPassword: false
 
                     onAccepted:
                     {
-                        user.password= newPassField.text
                         passDialog.close()
                     }
 
@@ -258,6 +258,16 @@ Page {
                             visible: passDialog.newPasswordMismatch
                         }
 
+
+                        Text {
+                            text: "Weak Passwords!"
+                            font.pixelSize: 15
+                            font.bold: true
+                            font.family: "Arial"
+                            color: "#e63030"
+                            visible: passDialog.weakPassword
+                        }
+
                         Rectangle {
                             id: changePassBtn2
                             width: 155
@@ -279,9 +289,23 @@ Page {
                                 anchors.fill: parent
                                 cursorShape: Qt.PointingHandCursor
                                 onClicked: {
-                                    if (newPassField.text === newPassMatchField.text && oldPassField.text === user.password)
+                                    var status=auth.reauthenticate(user.email, oldPassField.text);
+                                    console.log(status)
+                                    if (newPassField.text === newPassMatchField.text && status)
                                     {
-                                        passDialog.accept()
+                                        if (!auth.changePassword(newPassField.text))
+                                        {
+                                            passDialog.newPasswordMismatch=false
+                                            passDialog.incorrectOldPassword=false
+                                            passDialog.weakPassword=true
+                                        }
+                                        else
+                                        {
+                                            passDialog.newPasswordMismatch=false
+                                            passDialog.incorrectOldPassword=false
+                                            passDialog.weakPassword=false
+                                            passDialog.accept()
+                                        }
                                     }
                                     else
                                     {
@@ -293,7 +317,7 @@ Page {
                                         {
                                             passDialog.newPasswordMismatch=false
                                         }
-                                        if (oldPassField.text !== user.password)
+                                        if (!status)
                                         {
                                             passDialog.incorrectOldPassword=true
                                         }

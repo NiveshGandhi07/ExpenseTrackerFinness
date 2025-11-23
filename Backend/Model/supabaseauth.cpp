@@ -1,4 +1,5 @@
 #include "supabaseauth.h"
+#include <QEventLoop>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QNetworkRequest>
@@ -19,6 +20,77 @@ void SupabaseAuth::setSupabaseConfig(const QString &projectUrl, const QString &a
     m_anonKey = anonKey;
     qDebug() << "[SupabaseAuth] Config set - URL:" << m_projectUrl;
 }
+
+bool SupabaseAuth::reauthenticate(const QString &email, const QString &password)
+{
+    QUrl url(m_projectUrl + "/auth/v1/token?grant_type=password");
+    QNetworkRequest request(url);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+    request.setRawHeader("apikey", m_anonKey.toUtf8());
+
+    QJsonObject json;
+    json["email"] = email;
+    json["password"] = password;
+
+    QNetworkReply *reply = m_networkManager->post(request, QJsonDocument(json).toJson());
+
+    // Use event loop to wait synchronously
+    QEventLoop loop;
+    QObject::connect(reply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
+    loop.exec();
+
+    bool success = (reply->error() == QNetworkReply::NoError &&
+                    reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() < 400);
+
+    reply->deleteLater();
+    return success;
+}
+
+
+bool SupabaseAuth::changePassword(const QString &newPassword)
+{
+    if (m_accessToken.isEmpty()) {
+        m_errorMessage = "User is not authenticated.";
+        return false;
+    }
+
+    QUrl url(m_projectUrl + "/auth/v1/user");
+    QNetworkRequest request(url);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+    request.setRawHeader("apikey", m_anonKey.toUtf8());
+    request.setRawHeader("Authorization", ("Bearer " + m_accessToken).toUtf8());
+
+    QJsonObject json;
+    json["password"] = newPassword;
+    QByteArray data = QJsonDocument(json).toJson();
+
+    QNetworkReply *reply = m_networkManager->put(request, data);
+
+    // Wait synchronously
+    QEventLoop loop;
+    QObject::connect(reply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
+    loop.exec();
+
+    int httpStatus = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+    QByteArray responseData = reply->readAll();
+    reply->deleteLater();
+
+    bool success = (reply->error() == QNetworkReply::NoError && httpStatus < 400);
+
+    if (!success) {
+        QJsonDocument doc = QJsonDocument::fromJson(responseData);
+        if (doc.isObject() && doc.object().contains("msg"))
+            m_errorMessage = doc.object()["msg"].toString();
+        else if (doc.isObject() && doc.object().contains("message"))
+            m_errorMessage = doc.object()["message"].toString();
+        else
+            m_errorMessage = "Password change failed.";
+    }
+
+    return success;
+}
+
+
 
 //login or signup (if acc don't exist it will signup)
 void SupabaseAuth::signInOrSignUp(const QString &email, const QString &password) {
@@ -268,6 +340,10 @@ void SupabaseAuth::signOut() {
 }
 
 QString SupabaseAuth::extractErrorMessage(const QJsonObject &json) {
+
+    if (json.contains("msg")) {
+        return json["msg"].toString();  // <-- This is the Supabase error message
+    }
     if (json.contains("error_description")) {
         return json["error_description"].toString();
     }
@@ -281,6 +357,7 @@ QString SupabaseAuth::extractErrorMessage(const QJsonObject &json) {
         }
         return error;
     }
+
     return QString();
 }
 

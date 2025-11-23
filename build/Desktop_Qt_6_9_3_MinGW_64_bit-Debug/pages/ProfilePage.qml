@@ -121,9 +121,7 @@ Page {
                     onAccepted: {
                         user.firstName = firstNameField.text
                         user.lastName = lastNameField.text
-                        // console.log("First Name:", firstNameField.text)
-                        // console.log("Last Name:", lastNameField.text)
-                        // console.log("Last Name:", user.lastName)
+                        user.updateInSupabase()
                         nameDialog.close()
                     }
                     onRejected: nameDialog.close()
@@ -208,10 +206,10 @@ Page {
 
                     property bool incorrectOldPassword: false
                     property bool newPasswordMismatch: false
+                    property bool weakPassword: false
 
                     onAccepted:
                     {
-                        user.password= newPassField.text
                         passDialog.close()
                     }
 
@@ -225,18 +223,21 @@ Page {
                             id: oldPassField
                             placeholderText: "Old Password"
                             width: 200
+                            echoMode: TextField.Password
                         }
 
                         TextField {
                             id: newPassField
                             placeholderText: "New Password"
                             width: 200
+                            echoMode: TextField.Password
                         }
 
                         TextField {
                             id: newPassMatchField
                             placeholderText: "New Password Again"
                             width: 200
+                            echoMode: TextField.Password
                         }
 
                         Text {
@@ -255,6 +256,16 @@ Page {
                             font.family: "Arial"
                             color: "#e63030"
                             visible: passDialog.newPasswordMismatch
+                        }
+
+
+                        Text {
+                            text: "Weak Passwords!"
+                            font.pixelSize: 15
+                            font.bold: true
+                            font.family: "Arial"
+                            color: "#e63030"
+                            visible: passDialog.weakPassword
                         }
 
                         Rectangle {
@@ -278,9 +289,23 @@ Page {
                                 anchors.fill: parent
                                 cursorShape: Qt.PointingHandCursor
                                 onClicked: {
-                                    if (newPassField.text === newPassMatchField.text && oldPassField.text === user.password)
+                                    var status=auth.reauthenticate(user.email, oldPassField.text);
+                                    console.log(status)
+                                    if (newPassField.text === newPassMatchField.text && status)
                                     {
-                                        passDialog.accept()
+                                        if (!auth.changePassword(newPassField.text))
+                                        {
+                                            passDialog.newPasswordMismatch=false
+                                            passDialog.incorrectOldPassword=false
+                                            passDialog.weakPassword=true
+                                        }
+                                        else
+                                        {
+                                            passDialog.newPasswordMismatch=false
+                                            passDialog.incorrectOldPassword=false
+                                            passDialog.weakPassword=false
+                                            passDialog.accept()
+                                        }
                                     }
                                     else
                                     {
@@ -292,7 +317,7 @@ Page {
                                         {
                                             passDialog.newPasswordMismatch=false
                                         }
-                                        if (oldPassField.text !== user.password)
+                                        if (!status)
                                         {
                                             passDialog.incorrectOldPassword=true
                                         }
@@ -446,10 +471,9 @@ Page {
                     title: "Select a Profile Picture"
                     nameFilters: ["Image files (*.png *.jpg *.jpeg *.bmp)"]
                     onAccepted: {
-                        //profDialog.selectedFile = fileDialog.selectedFile
                         previewImage.source = fileDialog.selectedFile
-                        user.profilePic= fileDialog.selectedFile
-
+                        user.profilePic = fileDialog.selectedFile
+                        user.updateInSupabase()
                     }
                 }
             }
@@ -491,14 +515,16 @@ Page {
 
                     onAccepted:
                     {
-                        if (isNaN(parseInt(monthlyBudgetText.text)))
+                        var budgetText = monthlyBudgetText.text.trim().replace(/[^0-9.]/g, "")
+                        if (budgetText === "" || isNaN(parseFloat(budgetText)))
                         {
-                           user.monthlyBudget=0
+                           user.monthlyBudget = "0"
                         }
                         else
                         {
-                            user.monthlyBudget = parseInt(monthlyBudgetText.text)    // store the new budget
+                            user.monthlyBudget = budgetText
                         }
+                        user.updateInSupabase()
                         budgetDialog.close()
                     }
 
@@ -550,11 +576,46 @@ Page {
                 y: 600
                 id: currentBudget
                 color: "black"
-                text: qsTr("Current Budget: $"+ user.monthlyBudget)
+                text: {
+                    var budget = user.monthlyBudget
+                    if (!budget || budget === "") {
+                        return qsTr("Current Budget: $0")
+                    }
+                    return qsTr("Current Budget: $") + budget
+                }
                 font.pixelSize: 20
                 font.bold: true
                 anchors.horizontalCenter: parent.horizontalCenter
             }
+
+            // Log Out Button
+            Rectangle {
+                y: 650
+                width: 250
+                height: 50
+                color: "#e63030"
+                radius: 30
+                anchors.horizontalCenter: parent.horizontalCenter
+
+                Text {
+                    color: "#ffffff"
+                    text: qsTr("Log Out")
+                    font.pixelSize: 20
+                    font.bold: true
+                    anchors.centerIn: parent
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        auth.signOut()
+                        nav.clear()
+                        nav.push(Qt.resolvedUrl("LoginPage.qml"), { nav: nav })
+                    }
+                }
+            }
+
         }
 
         NavBar {

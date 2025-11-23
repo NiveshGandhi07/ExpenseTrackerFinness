@@ -2,4 +2,7 @@
 #include "7NQ3YTGB6E/moc_calendar_bridge.cpp"
 #include "7NQ3YTGB6E/moc_dashboardbridge.cpp"
 #include "7NQ3YTGB6E/moc_paymentsmanager.cpp"
+#include "7NQ3YTGB6E/moc_pie.cpp"
+#include "7NQ3YTGB6E/moc_supabaseauth.cpp"
+#include "7NQ3YTGB6E/moc_supabaseclient.cpp"
 #include "7NQ3YTGB6E/moc_user.cpp"

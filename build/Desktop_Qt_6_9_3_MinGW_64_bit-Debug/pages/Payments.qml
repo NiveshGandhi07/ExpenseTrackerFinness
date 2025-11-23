@@ -7,6 +7,21 @@ Page {
     id: payments
     objectName: "Payments"
 
+    // --- Month/day helper for converting UI -> day-of-year (1..365) ---
+    // Non-leap year month lengths, same as Calendar.qml
+    property var daysInMonth: [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+    // Convert (monthIndex 1..12, dayOfMonth) -> day-of-year (1..365)
+    function dayOfYearFromMD(m, d) {
+        m = Math.max(1, Math.min(12, parseInt(m, 10) || 1))
+        var dim = daysInMonth[m - 1]
+        d = Math.max(1, Math.min(parseInt(d, 10) || 1, dim))
+        var doy = 0
+        for (var i = 0; i < m - 1; ++i)
+            doy += daysInMonth[i]
+        return doy + d   // 1..365
+    }
+
     // -------- Helper Functions --------
     function uncheckAllExcept(target, list) {
         for (let i = 0; i < list.length; ++i)
@@ -18,46 +33,76 @@ Page {
         if (dailyChkBox.checked)   return "daily"
         if (weeklyChkBox.checked)  return "weekly"
         if (monthlyChkBox.checked) return "monthly"
-        if (yearlyChkBox.checked) {
-            console.warn("Yearly not supported in C++ yet; using monthly fallback")
-            return "monthly"
-        }
+        // fallback
         return "once"
     }
 
     function priorityValue() {
-        // Priority from explicit High/Medium/Low first:
+        // Priority from explicit High/Medium/Low:
         if (highPrioChkBox.checked)   return 3
         if (mediumPrioChkBox.checked) return 2
         if (lowPrioChkBox.checked)    return 1
-        // Otherwise derive from Essential / Non-Essential:
-        if (essentialChkBox.checked)    return 3
-        if (nonEssentialChkBox.checked) return 1
+        // Default to medium if none selected
         return 2
+    }
+    
+    function isEssentialValue() {
+        // Return true if Essential is checked, false if Non-Essential is checked
+        // Default to false if neither is checked (shouldn't happen with validation)
+        return essentialChkBox.checked
     }
 
     // Add Payment -> calls C++ CalendarBridge
     function addPaymentAction() {
+        // Validate that Essential or Non-Essential is selected
+        if (!essentialChkBox.checked && !nonEssentialChkBox.checked) {
+            // console.warn("[Payments] Please select either Essential or Non-Essential")
+            console.warn("[Payments] Please fill out all fields")
+            return
+        }
+        else if (!highPrioChkBox.checked && !mediumPrioChkBox.checked && !lowPrioChkBox.checked){
+            console.warn("[Payments] Please fill out all fields")
+            return
+        }
+
+        else if (!onetimeChkBox.checked && !dailyChkBox.checked && !weeklyChkBox.checked && !monthlyChkBox.checked){
+            console.warn("[Payments] Please fill out all fields")
+            return
+        }
+        
         if (amountInput.acceptableInput && amountInput.text.length > 0) {
             const amt  = Number(amountInput.text)
 
-            // force a simple "one-time on day 1, 1 person" test
             const name = nameInput.text || "Test Payment"
             const desc = descInput.text || "One-time"
-            const start = startDay.value
-            const end   = endDay.value            // ignored for "once"
+
+            // Convert UI month/day -> internal day-of-year indices
+            const start = dayOfYearFromMD(
+                              startMonthCombo.currentIndex + 1,
+                              startDaySpin.value
+                          )
+
+            const end = noEndCheck.checked
+                        ? -1
+                        : dayOfYearFromMD(
+                              endMonthCombo.currentIndex + 1,
+                              endDaySpin.value
+                          )
+
             const prio  = priorityValue()
             const freq  = frequencyString()
             const ppl   = people.value
+            const isEssential = isEssentialValue()
 
-            user.calendar.addPayment(name, desc, amt, start, end, prio, freq, ppl)
+            user.calendar.addPayment(name, desc, amt, start, end, prio, freq, ppl, isEssential)
 
-            // console feedback
-            console.log(`[Payments] Added "${name}" $${amt.toFixed(2)} to day ${start}`)
-
-            // (optional) peek what’s in day 1 now
-            const items = user.calendar.expensesForDay(1)
-            console.log("[Payments] Day 1 now has:", JSON.stringify(items))
+            // QML-safe logging 
+            console.log(
+                "[Payments] Added \"" + name +
+                "\" $" + amt.toFixed(2) +
+                " to DOY " + start +
+                ", end " + end
+            )
 
             // reset a few fields
             amountInput.text = ""
@@ -69,6 +114,7 @@ Page {
             amountInput.selectAll()
         }
     }
+
 
     implicitWidth: 6 * 70
     implicitHeight: 13 * 70
@@ -139,50 +185,117 @@ Page {
         CheckBox {
             id: onetimeChkBox
             x: 26; y: 160; tristate: false; checkState: Qt.Unchecked
-            onClicked: if (checked) uncheckAllExcept(onetimeChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox,yearlyChkBox])
+            onClicked: if (checked) uncheckAllExcept(onetimeChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox])
         }
         Text { x: 87; y: 160; text: "One-time"; font.pixelSize: 14 }
 
         CheckBox {
             id: dailyChkBox
             x: 26; y: 200; tristate: false; checkState: Qt.Unchecked
-            onClicked: if (checked) uncheckAllExcept(dailyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox,yearlyChkBox])
+            onClicked: if (checked) uncheckAllExcept(dailyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox])
         }
         Text { x: 87; y: 205; text: "Daily"; font.pixelSize: 14 }
 
         CheckBox {
             id: weeklyChkBox
             x: 26; y: 245; tristate: false; checkState: Qt.Unchecked
-            onClicked: if (checked) uncheckAllExcept(weeklyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox,yearlyChkBox])
+            onClicked: if (checked) uncheckAllExcept(weeklyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox])
         }
         Text { x: 87; y: 250; text: "Weekly"; font.pixelSize: 14 }
 
         CheckBox {
             id: monthlyChkBox
             x: 26; y: 292; tristate: false; checkState: Qt.Unchecked
-            onClicked: if (checked) uncheckAllExcept(monthlyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox,yearlyChkBox])
+            onClicked: if (checked) uncheckAllExcept(monthlyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox])
         }
         Text { x: 87; y: 297; text: "Monthly"; font.pixelSize: 14 }
 
-        CheckBox {
-            id: yearlyChkBox
-            x: 26; y: 336; tristate: false; checkState: Qt.Unchecked
-            onClicked: if (checked) uncheckAllExcept(yearlyChkBox, [onetimeChkBox,dailyChkBox,weeklyChkBox,monthlyChkBox,yearlyChkBox])
-        }
-        Text { x: 87; y: 341; text: "Yearly"; font.pixelSize: 14 }
-
         // --- Start/End/People ---
-        Row {
+        // --- Start/End/People ---
+        // --- Start/End (Month + Day) + People ---
+        Column {
             id: startEndDayContainer
-            x: 8; y: 382; width: 374; height: 34; spacing: 12
-            Label { color: "#000"; text: "Start" }
-            SpinBox { id: startDay; from: 1; to: 365; value: 1 }
-            Label { color: "#000"; text: "End (-1 none)" }
-            SpinBox { id: endDay; from: -1; to: 365; value: -1 }
+            x: 8
+            y: 382
+            spacing: 8
+
+            // ---- Start row ----
+            Row {
+                spacing: 8
+
+                Label {
+                    color: "#000"
+                    text: "Start"
+                }
+
+                ComboBox {
+                    id: startMonthCombo
+                    width: 80
+                    model: [ "Jan","Feb","Mar","Apr","May","Jun",
+                             "Jul","Aug","Sep","Oct","Nov","Dec" ]
+                    currentIndex: 0  // Jan by default
+
+                    onCurrentIndexChanged: {
+                        startDaySpin.to = daysInMonth[currentIndex]
+                        if (startDaySpin.value > startDaySpin.to)
+                            startDaySpin.value = startDaySpin.to
+                    }
+                }
+
+                SpinBox {
+                    id: startDaySpin
+                    width: 100
+                    from: 1
+                    to: daysInMonth[startMonthCombo.currentIndex]
+                    value: 1
+                }
+            }
+
+            // ---- End row ----
+            Row {
+                spacing: 8
+
+                Label {
+                    color: "#000"
+                    text: "End"
+                }
+
+                CheckBox {
+                    id: noEndCheck
+                    text: "None"
+                    checked: true
+                }
+
+                ComboBox {
+                    id: endMonthCombo
+                    width: 80
+                    enabled: !noEndCheck.checked
+                    model: startMonthCombo.model
+                    currentIndex: startMonthCombo.currentIndex
+
+                    onCurrentIndexChanged: {
+                        endDaySpin.to = daysInMonth[currentIndex]
+                        if (endDaySpin.value > endDaySpin.to)
+                            endDaySpin.value = endDaySpin.to
+                    }
+                }
+
+                SpinBox {
+                    id: endDaySpin
+                    width: 100
+                    enabled: !noEndCheck.checked
+                    from: 1
+                    to: daysInMonth[endMonthCombo.currentIndex]
+                    value: startDaySpin.value
+                }
+            }
         }
+
+
+
         Row {
             id: numbOfPeopleContainer
-            x: 8; y: 422; width: 287; height: 34; spacing: 12
+            x: 8; y: startEndDayContainer.y + startEndDayContainer.height + 8; width: 287; height: 34; spacing: 12
             Label { color: "#000"; text: "Number of People" }
             SpinBox { id: people; from: 1; to: 10; value: 1 ;font.bold: false }
         }
@@ -215,18 +328,6 @@ Page {
             Text { anchors.centerIn: parent; color: "#fff"; text: "Add Payment"; font.pixelSize: 16; font.bold: true }
             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: payments.addPaymentAction() }
         }
-    }
-
-    // ---- bottom Back button (StackView pop) ----
-    Button {
-        text: "Back"
-        onClicked: {
-            const view = nav || StackView.view
-            console.log("Back clicked. view:", view, "depth:", view ? view.depth : "n/a")
-            if (view && view.depth > 1) view.pop()
-            else console.warn("Back: no StackView or already at payments — cannot pop")
-        }
-
     }
 
     NavBar {

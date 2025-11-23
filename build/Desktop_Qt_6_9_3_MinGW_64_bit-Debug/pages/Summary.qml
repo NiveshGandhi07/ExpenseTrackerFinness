@@ -10,16 +10,127 @@ Page {
     implicitHeight: 13 * 70
     objectName: "Summary"
 
+    property var daysInMonth: [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+    // Convert month index to day of year
+    function dayOfYearFromMD(m, d) {
+        m = Math.max(1, Math.min(12, parseInt(m, 10) || 1))
+        var dim = daysInMonth[m - 1]
+        d = Math.max(1, Math.min(parseInt(d, 10) || 1, dim))
+        var doy = 0
+        for (var i = 0; i < m - 1; ++i)
+            doy += daysInMonth[i]
+        return doy + d
+    }
+
+    // Get the day ID of tomorrow
+    function tomorrowDayOfYear() {
+        var today = new Date()
+        // Get current month and day
+        var m = today.getMonth() + 1
+        var d = today.getDate() + 1
+
+        return dayOfYearFromMD(m, d)
+    }
+
+    function checkUpcomingPaymentsTomorrow() {
+
+        var doy = tomorrowDayOfYear()
+        var list = user.calendar.expensesForDay(doy)
+
+        // Do nothing if there are no upcoming payments
+        if (!list || list.length === 0)
+            return
+
+        // Loop to display well formatted message with list of payments
+        var msg = "You have " + list.length + " payment(s) due tomorrow:\n"
+        for (var i = 0; i < list.length; ++i) {
+            var p = list[i]
+            var name   = p["name"]
+            var amount = Number(p["amount"]).toFixed(2)
+
+            msg += "- " + name + " $" + amount + "\n"
+        }
+
+        upcomingPaymentText.text = msg
+        upcomingPaymentPopup.open()
+    }
+
+    Component.onCompleted: {
+        console.log("Summary page loaded, pieBridge available:")
+
+        //Check once on page load for payments due tomorrow
+        checkUpcomingPaymentsTomorrow()
+    }
+    
+    //change number format correctly to cad
+    function formatCurrency(amount) {
+        if (typeof amount === 'undefined' || amount === null || isNaN(amount)) {
+            return "$0.00"
+        }
+        return "$" +amount.toFixed(2)
+    }
+    
+    // Get Essential Payments total
+    function getEssentialPayments() {
+        if (!pieBridge || !pieBridge.slices) return 0.0
+        
+        var total = 0.0
+        for (var i = 0; i < pieBridge.slices.length; i++) {
+            var slice = pieBridge.slices[i]
+            // Look for "Essential" label
+            if (slice.label === "Essential") {
+                total += slice.value
+            }
+        }
+        return total
+    }
+    
+    // Get Non-Essential Payments total
+    function getNonEssentialPayments() {
+        if (!pieBridge||!pieBridge.slices) return 0.0
+        
+        var total =0.0
+        for (var i=0;i<pieBridge.slices.length;i++)
+        {
+            var slice = pieBridge.slices[i]
+            if (slice.label === "Non-Essential") {
+                total +=slice.value
+            }
+        }
+        return total
+    }
+    function getMonthlyBudget() {
+        if (!pieBridge) return 0.0
+        return pieBridge.totalFunds || 0.0
+    }
     Header {
         id: header
         x: 0
         y: 0
     }
+    ComboBox {
+        id: monthCombo
+        x: 20
+        y: header.height + 10
+        width: 120
+
+        model: [ "Jan","Feb","Mar","Apr","May","Jun",
+                 "Jul","Aug","Sep","Oct","Nov","Dec" ]
+
+        currentIndex: pieBridge ? (pieBridge.monthIndex >= 0 ? pieBridge.monthIndex : 0) : 0
+
+        onCurrentIndexChanged: {
+            if (pieBridge) {
+                pieBridge.monthIndex = currentIndex
+            }
+        }
+    }
 
     Rectangle {
         id: rectangle
         x: 20
-        y: 110
+        y: monthCombo.y + 40
         width: 380
         height: 658
         color: "#ffffff"
@@ -38,14 +149,124 @@ Page {
             radius: 99
         }
 
-        Rectangle {
-            id: pieChartContainer1
+        Canvas {
+            id: pieChartCanvas
             x: 103
             y: 89
             width: 148
             height: 148
-            color: "#ffffff"
-            radius: 99
+            z:1
+
+            Component.onCompleted: {
+              requestPaint()  // Force initial paint
+            }
+            
+            property var pieData: pieBridge ? (pieBridge.slices || []) : []
+            property real centerX: width / 2
+            property real centerY: height / 2
+            property real radius: Math.min(width, height) / 2 - 5
+            
+            Connections {
+                target: typeof pieBridge !== "undefined" ? pieBridge : null
+                enabled: typeof pieBridge !== "undefined"
+                function onSlicesChanged() {
+                    console.log("SlicesChanged signal received, new slices:", pieBridge.slices)
+                    pieChartCanvas.pieData = pieBridge.slices || []
+                    pieChartCanvas.requestPaint()
+                }
+                function onTotalFundsChanged() {
+                    pieChartCanvas.requestPaint()
+                }
+            }
+            
+            onPieDataChanged: {
+                console.log("Pie data property changed, slices count:", pieData ? pieData.length : 0)
+                requestPaint()
+            }
+            
+            onPaint: {
+                var ctx = getContext("2d")
+                ctx.clearRect(0, 0, width, height)
+                
+                console.log("Painting pie chart, pieData:", pieData, "length:", pieData ? pieData.length : 0)
+                
+                if (!pieData || pieData.length === 0) {
+                    console.log("No pie data to render")
+                    return
+                }
+                
+                // Calculate total and log all slices
+                var total = 0
+                console.log("All pie chart slices:")
+                for (var i = 0; i < pieData.length; i++) {
+                    var slice = pieData[i]
+                    console.log("  Slice", i, "- Label:", slice.label, "Value:", slice.value)
+                    total += slice.value
+                }
+                console.log("Total:", total)
+                
+                if (total === 0) return
+                
+                // Function to get color based on slice label
+                function getSliceColor(label) {
+                    if (label === "Funds Left") {
+                        return "#000000"  // Black for total budget
+                    } else if (label === "Essential") {
+                        return "#0024da"  // Blue for Essential payments
+                    } else if (label === "Non-Essential") {
+                        return "#da0000"  // Red for Non-Essential payments
+                    } else {
+                        return "#808080"  // Gray for other labels
+                    }
+                }
+                
+                // Separate slices: Essential/Non-Essential slices first, then "Funds Left" last
+                var expenseSlices = []
+                var fundsLeftSlice = null
+                
+                for (var i = 0; i < pieData.length; i++) {
+                    var slice = pieData[i]
+                    if (slice.label === "Funds Left") {
+                        fundsLeftSlice = slice
+                    } else if (slice.value > 0) {
+                        expenseSlices.push(slice)
+                    }
+                }
+                
+                var startAngle = -Math.PI / 2 // Start at top
+                
+                // Draw expense slices first (Essential and Non-Essential)
+                for (var i = 0; i < expenseSlices.length; i++) {
+                    var slice = expenseSlices[i]
+                    var sliceAngle = (slice.value / total) * 2 * Math.PI
+                    
+                    console.log("Drawing expense slice:", slice.label, "angle:", sliceAngle, "start:", startAngle)
+                    
+                    ctx.beginPath()
+                    ctx.moveTo(centerX, centerY)
+                    ctx.arc(centerX, centerY, radius, startAngle, startAngle + sliceAngle)
+                    ctx.closePath()
+                    
+                    ctx.fillStyle = getSliceColor(slice.label)
+                    ctx.fill()
+                    
+                    startAngle += sliceAngle
+                }
+                
+                // Draw "Funds Left" last (so it doesn't cover expense slices)
+                if (fundsLeftSlice && fundsLeftSlice.value > 0) {
+                    var sliceAngle = (fundsLeftSlice.value / total) * 2 * Math.PI
+                    console.log("Drawing Funds Left slice, angle:", sliceAngle, "start:", startAngle)
+                    
+                    ctx.beginPath()
+                    ctx.moveTo(centerX, centerY)
+                    ctx.arc(centerX, centerY, radius, startAngle, startAngle + sliceAngle)
+                    ctx.closePath()
+                    
+                    ctx.fillStyle = "#000000"
+                    ctx.fill()
+                }
+            }
         }
 
         Text {
@@ -57,7 +278,7 @@ Page {
             font.bold: true
         }
 
-        Rectangle {
+        Rectangle{//essentails slice
             id: rectangle1
             x: 94
             y: 359
@@ -67,7 +288,7 @@ Page {
             radius: 99
         }
 
-        Rectangle {
+        Rectangle{//non essential slcie
             id: rectangle2
             x: 94
             y: 442
@@ -77,7 +298,7 @@ Page {
             radius: 99
         }
 
-        Text {
+        Text{
             id: essentialTitle
             x: 133
             y: 359
@@ -85,7 +306,7 @@ Page {
             font.pixelSize: 12
         }
 
-        Text {
+        Text{
             id: nonessentialTitle
             x: 119
             y: 441
@@ -93,71 +314,144 @@ Page {
             font.pixelSize: 12
         }
 
-        Text {
+        Text{
             id: essentialValue
             x: 122
             y: 380
-            text: qsTr("$32.00")
-            font.pixelSize: 32
+            text: {
+                if (!pieBridge|| !pieBridge.slices) return "$0.00"
+                var total=0.0
+                for (var i= 0;i<pieBridge.slices.length;i++)
+                {
+                    if (pieBridge.slices[i].label==="Essential")
+                    {
+                        total += pieBridge.slices[i].value
+                    }
+                }
+                return formatCurrency(total)
+            }
+            font.pixelSize:32
+            font.bold:true
+        }
+        Text
+        {
+            id: remainingTitle
+            x: 120
+            y: 140
+            text: qsTr("ADD MONTHLY")
+            font.pixelSize: 15
             font.bold: true
         }
-
         Text {
-            id: remainingTitle
-            x: 150
-            y: 124
-            text: qsTr("Remaining")
-            font.pixelSize: 12
+            id: remainingTitle2
+            x: 145
+            y: 160
+            text: qsTr("BUDGET")
+            font.pixelSize: 15
+            font.bold: true
         }
-
         Text {
             id: nonessentialValue
             x: 119
             y: 465
-            text: qsTr("$32.00")
+            // Property binding: automatically updates when pieBridge.slices changes
+            text: {
+                if (!pieBridge || !pieBridge.slices) return "$0.00"
+                var total = 0.0
+                for (var i = 0; i < pieBridge.slices.length; i++)
+                {
+                    if (pieBridge.slices[i].label === "Non-Essential")
+                    {
+                        total += pieBridge.slices[i].value
+                    }
+                }
+                return formatCurrency(total)
+            }
             font.pixelSize: 32
             font.bold: true
         }
 
-        Text {
-            id: remainingValue
-            x: 119
-            y: 145
-            text: qsTr("$26.00")
-            font.pixelSize: 32
-            font.bold: true
-        }
+        // Text {
+        //     id: remainingValue
+        //     x: 119
+        //     y: 145
+        //     text: qsTr("$46er")
+        //     font.pixelSize: 32
+        //     font.bold: true
+        // }
 
+        Rectangle {
+            id: rectangle3
+            x: 94
+            y: 522
+            width: 13
+            height: 14
+            color: "#000000"
+            radius: 99
+        }
         Text {
-            id: monthlyBudgetTitle
+            id:monthlyBudgetTitle
             x: 133
             y: 522
             text: qsTr("Monthly Budget")
             font.pixelSize: 12
         }
-
         Text {
-            id: nonessentialValue1
+            id: monthlyBudgetValue
             x: 120
             y: 543
-            text: qsTr("$32.00")
+            text: formatCurrency(pieBridge ?(pieBridge.totalFunds||0.0):0.0)
             font.pixelSize: 32
             font.bold: true
         }
+    }
 
+    Popup {
+        id: upcomingPaymentPopup
+        modal: true
+        focus: true
+        x: (summary.width - width) / 2
+        y: header.height + 20
+        width: 300
+        padding: 16
 
+        background: Rectangle {
+            radius: 10
+            color: "white"
+            border.color: "#cccccc"
+            border.width: 1
+        }
 
+        Column {
+            anchors.fill: parent
+            anchors.margins: 8
+            spacing: 8
+
+            Text {
+                text: "Upcoming Payment Tomorrow"
+                font.bold: true
+                font.pixelSize: 16
+                wrapMode: Text.WordWrap
+            }
+
+            Text {
+                id: upcomingPaymentText
+                wrapMode: Text.WordWrap
+                font.pixelSize: 14
+            }
+
+            Button {
+                text: "OK"
+                anchors.horizontalCenter: parent.horizontalCenter
+                onClicked: upcomingPaymentPopup.close()
+            }
+        }
     }
 
     NavBar {
         id: navBar
         x: 0
         y: 811
-
         nav : summary.nav
     }
-
-
-
-
 }

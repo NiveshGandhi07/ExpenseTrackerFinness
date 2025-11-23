@@ -19,8 +19,8 @@ ApplicationWindow {
         anchors.fill: parent
 
         Component.onCompleted: {
-            // push LandingPage and pass the concrete stack object
-            stack.push(Qt.resolvedUrl("pages/LandingPage.qml"), { nav: stack })
+            // push LoginPage first and pass the concrete stack object
+            stack.push(Qt.resolvedUrl("pages/LoginPage.qml"), { nav: stack })
         }
     }
 }

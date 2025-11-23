@@ -4,10 +4,11 @@ import QtQuick.Controls 2.15
 import QtQuick.Controls.Basic 2.15
 import "components"
 
+
 Page {
     id: root
     property StackView nav
-    objectName: LandingPage
+    objectName: "LandingPage"
 
     // when the nav property changes, forward it immediately to internal navBar
     onNavChanged: {
@@ -29,7 +30,7 @@ Page {
     property real fallbackTotalSpent: 45.90
     property int  fallbackRemaining: 405
     property real fallbackRecent: 4.99
-    property string fallbackDateLabel: "Sept. 17, 2025"
+    property string fallbackDateLabel: "Jan 1st, 2025"
 
     function dollars(x, digits) {
         if (x === undefined || x === null) return "0"
@@ -42,7 +43,7 @@ Page {
     readonly property string totalSpentText:
         "$" + Number(hasDashboard ? dashboard.totalSpent : fallbackTotalSpent).toFixed(2)
     readonly property string remainingFundsText:
-        "$" + Number(hasDashboard ? dashboard.remainingFunds : fallbackRemaining).toFixed(0)
+        "$" + Number(hasDashboard ? dashboard.remainingFunds : fallbackRemaining).toFixed(2)
 
     readonly property string recentText:
         "Recent: $" + Number(hasDashboard ? dashboard.recentAmount : fallbackRecent).toFixed(2)
@@ -58,43 +59,51 @@ Page {
     readonly property int vGap: 14
     readonly property int hGap: 12
 
-    // ---- header (logo, avatar dot) ----
-    Rectangle {
+    // // ---- header (logo, avatar dot) ----
+    // Rectangle {
+    //     id: header
+    //     anchors {
+    //         top: parent.top
+    //         left: parent.left
+    //         right: parent.right
+    //     }
+    //     height: 64
+    //     color: "transparent"
+
+    //     // "Finesse" logo: "Fin" green, "esse" black
+    //     Row {
+    //         anchors.horizontalCenter: parent.horizontalCenter
+    //         anchors.verticalCenter: parent.verticalCenter
+    //         spacing: 0
+    //         Text {
+    //             text: "Fin"
+    //             color: "#2ea043"      // green
+    //             font.pixelSize: 28; font.bold: true
+    //         }
+    //         Text {
+    //             text: "esse"
+    //             color: "#000000"
+    //             font.pixelSize: 28; font.bold: true
+    //         }
+    //     }
+
+    //     // // avatar dot
+    //     // Rectangle {
+    //     //     id: avatar
+    //     //     width: 22; height: 22; radius: 11
+    //     //     color: "#000000"
+    //     //     anchors.right: parent.right
+    //     //     anchors.rightMargin: pagePadding
+    //     //     anchors.verticalCenter: parent.verticalCenter
+    //     // }
+    // }
+
+    Header {
         id: header
-        anchors {
-            top: parent.top
-            left: parent.left
-            right: parent.right
-        }
-        height: 64
-        color: "transparent"
-
-        // "Finesse" logo: "Fin" green, "esse" black
-        Row {
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 0
-            Text {
-                text: "Fin"
-                color: "#2ea043"      // green
-                font.pixelSize: 28; font.bold: true
-            }
-            Text {
-                text: "esse"
-                color: "#000000"
-                font.pixelSize: 28; font.bold: true
-            }
-        }
-
-        // avatar dot
-        Rectangle {
-            id: avatar
-            width: 22; height: 22; radius: 11
-            color: "#000000"
-            anchors.right: parent.right
-            anchors.rightMargin: pagePadding
-            anchors.verticalCenter: parent.verticalCenter
-        }
+        anchors.top: parent.top
+        width: parent.width
+        height: 80
+        nav: root.nav
     }
 
     // ---- main scroll area ----
@@ -136,7 +145,7 @@ Page {
                         anchors.fill: parent
                         anchors.margins: 14
                         spacing: 6
-                        Text { text: "Total Spent"; color: "#000000"
+                        Text { text: "Total Spent This Month"; color: "#000000"
                             font.pixelSize: 14; font.bold: true }
                         Text { text: totalSpentText; color: "#000000"
                             font.pixelSize: 26; font.bold: true }
@@ -183,7 +192,7 @@ Page {
                         anchors.horizontalCenter: parent.horizontalCenter
                     }
                     Text {
-                        text: fallbackDateLabel // swap to real date later
+                        text: dateLabel
                         font.pixelSize: 30; font.bold: true
                         color: "#000000"
                         horizontalAlignment: Text.AlignHCenter
@@ -292,7 +301,7 @@ Page {
                         MouseArea {
                             anchors.fill: parent; cursorShape: Qt.PointingHandCursor
                             onClicked: {
-                                if (root.nav) root.nav.push(Qt.resolvedUrl("Report.qml"), { nav: root.nav })
+                                if (root.nav) root.nav.push(Qt.resolvedUrl("Summary.qml"), { nav: root.nav })
                             }
                         }
                     }
@@ -307,24 +316,31 @@ Page {
         x: 0
         y: parent.height - implicitHeight
 
-        Component.onCompleted: {
-            console.log("LandingPage Component.onCompleted — nav:", nav, "StackView.view:", StackView.view)
-            // If nav was passed, assign once. or else try to grab StackView.view shortly after.
-            if (nav) {
-                navBar.nav = nav
-                console.log("[LandingPage] assigned nav to NavBar (passed parameter)")
-            } else {
-                Qt.callLater(function() {
-                    if (StackView.view) {
-                        // assign the real StackView view as nav
-                        nav = StackView.view
-                        navBar.nav = nav
-                        console.log("[LandingPage] captured StackView.view and assigned to NavBar")
-                    } else {
-                        console.warn("[LandingPage] still no nav; StackView.view not available")
-                    }
-                })
-            }
-        }
+        // Component.onCompleted: {
+        //     console.log("LandingPage Component.onCompleted — nav:", nav, "StackView.view:", StackView.view)
+        //     // If nav was passed, assign once. or else try to grab StackView.view shortly after.
+        //     if (nav) {
+        //         navBar.nav = nav
+        //         console.log("[LandingPage] assigned nav to NavBar (passed parameter)")
+        //     } else {
+        //         Qt.callLater(function() {
+        //             if (StackView.view) {
+        //                 // assign the real StackView view as nav
+        //                 nav = StackView.view
+        //                 navBar.nav = nav
+        //                 console.log("[LandingPage] captured StackView.view and assigned to NavBar")
+        //             } else {
+        //                 console.warn("[LandingPage] still no nav; StackView.view not available")
+        //             }
+        //         })
+        //     }
+        // }
+        nav: root.nav
+    }
+    Component.onCompleted: {
+        console.log("LandingPage: recentAmount =", dashboard.recentAmount,
+                    " recentDate =", dashboard.recentDate)
     }
 }
+
+
